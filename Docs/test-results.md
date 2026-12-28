@@ -47,3 +47,7 @@ Tested with RimWorld 1.7.5041, Yayo's Combat 3 1.7.1 and Combat Extended.
 | 26. Other faction: hauled urgently | ✅ | ✅ |
 | 27. Prioritized hunt stops | ✅ | ✅ |
 | 28. Force hunt, then downed | ✅ | ✅ |
+| 29. Rotten animal not hauled urgently | not run | not run |
+| 30. Animal that rots before it is hauled | not run | not run |
+| 31. Rotten animal hauled urgently | not run | not run |
+| 32. Animal that rots, still urgent | not run | not run |
