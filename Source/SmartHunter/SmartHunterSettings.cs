@@ -14,6 +14,8 @@ public class SmartHunterSettings : ModSettings
     public const bool DefaultCountDowned = true;
     public const bool DefaultLeaveDownedPrey = false;
     public const UrgentHaulingGroups DefaultUrgentHaulingGroups = UrgentHaulingDecision.DefaultGroups;
+    public const bool DefaultDoNotHaulRottenUrgently = true;
+    public const bool DefaultUnmarkWhenRotten = true;
 
     // Leave a prey that is bleeding out. When off, prey are hunted as in the vanilla game, and the next two settings have no
     // effect.
@@ -31,6 +33,13 @@ public class SmartHunterSettings : ModSettings
     // With Allow Tool, the groups whose corpses are hauled urgently.
     public UrgentHaulingGroups UrgentHaulingGroups = DefaultUrgentHaulingGroups;
 
+    // With Allow Tool, do not haul urgently the rotten corpses of these groups. When off, the next setting has no effect.
+    public bool DoNotHaulRottenUrgently = DefaultDoNotHaulRottenUrgently;
+
+    // Also remove the mark of a corpse that rots before it is hauled. When off, only a corpse that is already rotten when
+    // the creature dies is not hauled urgently.
+    public bool UnmarkWhenRotten = DefaultUnmarkWhenRotten;
+
     public void RestoreDefaults()
     {
         LeaveBleedingPrey = DefaultLeaveBleedingPrey;
@@ -38,6 +47,8 @@ public class SmartHunterSettings : ModSettings
         CountDowned = DefaultCountDowned;
         LeaveDownedPrey = DefaultLeaveDownedPrey;
         UrgentHaulingGroups = DefaultUrgentHaulingGroups;
+        DoNotHaulRottenUrgently = DefaultDoNotHaulRottenUrgently;
+        UnmarkWhenRotten = DefaultUnmarkWhenRotten;
     }
 
     public override void ExposeData()
@@ -48,6 +59,8 @@ public class SmartHunterSettings : ModSettings
         Scribe_Values.Look(ref CountDowned, "countDowned", DefaultCountDowned);
         Scribe_Values.Look(ref LeaveDownedPrey, "leaveDownedPrey", DefaultLeaveDownedPrey);
         ExposeUrgentHaulingGroups();
+        Scribe_Values.Look(ref DoNotHaulRottenUrgently, "doNotHaulRottenUrgently", DefaultDoNotHaulRottenUrgently);
+        Scribe_Values.Look(ref UnmarkWhenRotten, "unmarkWhenRotten", DefaultUnmarkWhenRotten);
 
         // The settings file can be edited by hand: keep the loaded value within the slider range.
         if (Scribe.mode == LoadSaveMode.LoadingVars)

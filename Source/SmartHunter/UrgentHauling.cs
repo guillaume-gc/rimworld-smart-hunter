@@ -43,12 +43,42 @@ public static class UrgentHauling
             return;
         }
 
+        if (!UrgentHaulingDecision.ShouldMarkCorpse(
+                SmartHunterMod.Settings.DoNotHaulRottenUrgently, isRotten: corpse.IsNotFresh()))
+        {
+            return;
+        }
+
         // Also allows the corpse, which the game may have forbidden. The game logs an error when a designation is added
         // twice.
         DesignationManager designations = corpse.Map.designationManager;
         if (designations.DesignationOn(corpse, HaulUrgently) == null)
         {
             designations.AddDesignation(new Designation(corpse, HaulUrgently));
+        }
+    }
+
+    // To be called when the corpse goes from one stage of rot to another. The mark does not tell who added it: one that the
+    // player added before the corpse rotted is removed too.
+    internal static void UnmarkIfRotten(Corpse corpse)
+    {
+        // Not on a map, such as in a caravan. A corpse that a colonist carries is still on their map, with its mark.
+        Map map = corpse.MapHeld;
+        Pawn creature = corpse.InnerPawn;
+        if (map == null || creature == null)
+        {
+            return;
+        }
+
+        SmartHunterSettings settings = SmartHunterMod.Settings;
+        if (UrgentHaulingDecision.ShouldUnmarkCorpse(
+                settings.UrgentHaulingGroups,
+                settings.DoNotHaulRottenUrgently,
+                settings.UnmarkWhenRotten,
+                hasJustRotted: corpse.GetRotStage() == RotStage.Rotting,
+                isAnimalOrWildMan: creature.RaceProps.Animal || creature.IsWildMan()))
+        {
+            map.designationManager.TryRemoveDesignationOn(corpse, HaulUrgently);
         }
     }
 }

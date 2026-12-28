@@ -271,6 +271,35 @@ public static class HuntingTestTools
         SendHunters(map);
     }
 
+    // As KillAnimal, but the corpse is rotten at once, as the game does after toxic buildup: the higher it is, the more
+    // likely, and always at its highest.
+    public static void KillAnimalByToxicBuildup()
+    {
+        Pawn animal = SpawnedAnimals.LastOrDefault();
+        if (IsInCurrentGame(animal) && !animal.Dead)
+        {
+            // Added without the game's checks, which would kill the animal before KillAnimal does.
+            Hediff toxicBuildup = HediffMaker.MakeHediff(HediffDefOf.ToxicBuildup, animal);
+            toxicBuildup.Severity = 1f;
+            animal.health.hediffSet.AddDirect(toxicBuildup);
+        }
+
+        KillAnimal();
+    }
+
+    // Rots the corpse of the last spawned animal at once, wherever it is, whatever the temperature.
+    public static void RotCorpse()
+    {
+        Corpse corpse = SpawnedAnimals.LastOrDefault()?.Corpse;
+        if (!IsInCurrentGame(corpse))
+        {
+            Messages.Message("SmartHunter.TestTools.TooLate".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+
+        corpse.GetComp<CompRottable>()?.RotImmediately();
+    }
+
     // Downs the last spawned prey by blood loss alone, whatever its hunter is doing, so that it dies in the given time.
     public static void DownPrey(float hoursLeft)
     {

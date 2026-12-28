@@ -11,7 +11,7 @@ namespace SmartHunter;
 public class SmartHunterMod : Mod
 {
     private const float ThresholdHoursStep = 0.25f;
-    private const float GroupIndent = 12f;
+    private const float SubSettingIndent = 12f;
 
     // The player's settings, which the game saves.
     private static SmartHunterSettings playerSettings;
@@ -132,17 +132,38 @@ public class SmartHunterMod : Mod
         DoGroupCheckbox(listing, UrgentHaulingGroups.ColonyAnimals, "SmartHunter.UrgentHauling.ColonyAnimals");
         DoGroupCheckbox(listing, UrgentHaulingGroups.Insectoids, "SmartHunter.UrgentHauling.Insectoids");
         DoGroupCheckbox(listing, UrgentHaulingGroups.OtherFactionAnimals, "SmartHunter.UrgentHauling.OtherFactionAnimals");
+
+        DoUrgentHaulingCheckbox(listing, "SmartHunter.UrgentHauling.DoNotHaulRotten", ref Settings.DoNotHaulRottenUrgently,
+            tooltipKey: "SmartHunter.UrgentHauling.DoNotHaulRotten.Tooltip");
+        if (Settings.DoNotHaulRottenUrgently)
+        {
+            DoUrgentHaulingCheckbox(listing, "SmartHunter.UrgentHauling.UnmarkWhenRotten", ref Settings.UnmarkWhenRotten,
+                SubSettingIndent, "SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip");
+        }
+    }
+
+    private static void DoGroupCheckbox(Listing_Standard listing, UrgentHaulingGroups group, string labelKey)
+    {
+        bool isOn = Settings.IsHauledUrgently(group);
+        DoUrgentHaulingCheckbox(listing, labelKey, ref isOn, SubSettingIndent);
+        Settings.SetHauledUrgently(group, isOn);
     }
 
     // Drawn without the listing's own checkbox, which cannot be disabled.
-    private static void DoGroupCheckbox(Listing_Standard listing, UrgentHaulingGroups group, string labelKey)
+    private static void DoUrgentHaulingCheckbox(
+        Listing_Standard listing, string labelKey, ref bool isOn, float indent = 0f, string tooltipKey = null)
     {
         bool isDisabled = !UrgentHauling.IsActive;
         Rect rect = listing.GetRect(Text.LineHeight);
-        rect.xMin += GroupIndent;
+        rect.xMin += indent;
         if (!isDisabled)
         {
             Widgets.DrawHighlightIfMouseover(rect);
+        }
+
+        if (tooltipKey != null)
+        {
+            TooltipHandler.TipRegion(rect, tooltipKey.Translate());
         }
 
         Color previousColor = GUI.color;
@@ -151,9 +172,7 @@ public class SmartHunterMod : Mod
             GUI.color = ColoredText.SubtleGrayColor;
         }
 
-        bool isOn = Settings.IsHauledUrgently(group);
         Widgets.CheckboxLabeled(rect, labelKey.Translate(), ref isOn, isDisabled);
-        Settings.SetHauledUrgently(group, isOn);
 
         GUI.color = previousColor;
         listing.Gap(listing.verticalSpacing);

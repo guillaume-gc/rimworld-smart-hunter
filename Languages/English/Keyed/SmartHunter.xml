@@ -19,6 +19,11 @@
   <SmartHunter.UrgentHauling.ColonyAnimals>Animals of the colony</SmartHunter.UrgentHauling.ColonyAnimals>
   <SmartHunter.UrgentHauling.Insectoids>Insectoids</SmartHunter.UrgentHauling.Insectoids>
   <SmartHunter.UrgentHauling.OtherFactionAnimals>Animals of other factions, such as visitors or raiders</SmartHunter.UrgentHauling.OtherFactionAnimals>
+  <SmartHunter.UrgentHauling.DoNotHaulRotten>Do not haul rotten animals urgently</SmartHunter.UrgentHauling.DoNotHaulRotten>
+  <SmartHunter.UrgentHauling.DoNotHaulRotten.Tooltip>On: a corpse that is already rotten when the animal dies is not hauled urgently, but as in the vanilla game.\n\nOff: corpses are hauled urgently even when they are rotten.</SmartHunter.UrgentHauling.DoNotHaulRotten.Tooltip>
+  <!-- Only shown when the setting above is on. -->
+  <SmartHunter.UrgentHauling.UnmarkWhenRotten>Also cancel urgent hauling when a corpse rots before it is hauled</SmartHunter.UrgentHauling.UnmarkWhenRotten>
+  <SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>On: a corpse marked to be hauled urgently loses its mark if it rots before it is hauled, even if you marked it yourself. It is then hauled as in the vanilla game.\n\nOff: a corpse that was fresh when it was marked keeps its mark, even once it is rotten.</SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>
   <SmartHunter.RestoreDefaults>Restore the default settings</SmartHunter.RestoreDefaults>
   <!-- {0} is a duration written by the game, such as "3 hours". -->
   <SmartHunter.BleedingOut>will be downed in about {0}</SmartHunter.BleedingOut>
@@ -108,6 +113,14 @@
   <SmartHunter.Test.PrioritizedHunt.Expected>The game is paused. Right-click the prey with a hunter selected: the menu offers to prioritize hunting it, not to force its hunt. Choose it, then unpause: the hunter shoots the prey, then stops as in test 1, although you gave the order.</SmartHunter.Test.PrioritizedHunt.Expected>
   <SmartHunter.Test.ForceHuntThenDowned>28. Force hunt, then downed</SmartHunter.Test.ForceHuntThenDowned>
   <SmartHunter.Test.ForceHuntThenDowned.Expected>Letting a downed prey die is turned on. No hunter takes the prey. Right-click it with a hunter selected, and choose to force its hunt: the prey is downed by itself once the hunt starts, and the hunter goes on and finishes it off. Keep this window open until then.</SmartHunter.Test.ForceHuntThenDowned.Expected>
+  <SmartHunter.Test.RottenNotHauled>29. Rotten animal not hauled urgently</SmartHunter.Test.RottenNotHauled>
+  <SmartHunter.Test.RottenNotHauled.Expected>Not hauling rotten animals urgently is turned on, as it is by default. A wild animal dies by itself after 1 second, and its corpse is already rotten: it is not marked to be hauled urgently. It is hauled or left as in the vanilla game.</SmartHunter.Test.RottenNotHauled.Expected>
+  <SmartHunter.Test.RotsBeforeHauled>30. Animal that rots before it is hauled</SmartHunter.Test.RotsBeforeHauled>
+  <SmartHunter.Test.RotsBeforeHauled.Expected>Canceling urgent hauling when a corpse rots is turned on, as it is by default. A wild animal dies at once, and its corpse is marked to be hauled urgently. It rots by itself after 2 seconds: the mark is then gone. A colonist who was already on the way still hauls it.</SmartHunter.Test.RotsBeforeHauled.Expected>
+  <SmartHunter.Test.RottenHauled>31. Rotten animal hauled urgently</SmartHunter.Test.RottenHauled>
+  <SmartHunter.Test.RottenHauled.Expected>Not hauling rotten animals urgently is turned off. A wild animal dies by itself after 1 second, and its corpse is already rotten: it is still marked to be hauled urgently, and a colonist carries it to storage before other work.</SmartHunter.Test.RottenHauled.Expected>
+  <SmartHunter.Test.RotsStillMarked>32. Animal that rots, still urgent</SmartHunter.Test.RotsStillMarked>
+  <SmartHunter.Test.RotsStillMarked.Expected>Canceling urgent hauling when a corpse rots is turned off. A wild animal dies at once, and its corpse is marked to be hauled urgently. It rots by itself after 2 seconds: it keeps its mark, and a colonist carries it to storage before other work.</SmartHunter.Test.RotsStillMarked.Expected>
   <SmartHunter.Test.NeedsIdeology>Needs the Ideology expansion.</SmartHunter.Test.NeedsIdeology>
   <SmartHunter.Test.NeedsNoAllowTool>Only runs without Allow Tool: disable it, then restart the game.</SmartHunter.Test.NeedsNoAllowTool>
   <SmartHunter.Test.NeedsAllowTool>Needs Allow Tool.</SmartHunter.Test.NeedsAllowTool>

@@ -19,6 +19,11 @@
   <SmartHunter.UrgentHauling.ColonyAnimals>Les animaux de la colonie</SmartHunter.UrgentHauling.ColonyAnimals>
   <SmartHunter.UrgentHauling.Insectoids>Les insectoïdes</SmartHunter.UrgentHauling.Insectoids>
   <SmartHunter.UrgentHauling.OtherFactionAnimals>Les animaux des autres factions, comme les visiteurs ou les pillards</SmartHunter.UrgentHauling.OtherFactionAnimals>
+  <SmartHunter.UrgentHauling.DoNotHaulRotten>Ne pas transporter en urgence les animaux pourris</SmartHunter.UrgentHauling.DoNotHaulRotten>
+  <SmartHunter.UrgentHauling.DoNotHaulRotten.Tooltip>Coché : un cadavre déjà pourri à la mort de l'animal n'est pas transporté en urgence, mais comme dans le jeu de base.\n\nDécoché : les cadavres sont transportés en urgence même s'ils sont pourris.</SmartHunter.UrgentHauling.DoNotHaulRotten.Tooltip>
+  <!-- Only shown when the setting above is on. -->
+  <SmartHunter.UrgentHauling.UnmarkWhenRotten>Annuler aussi le transport urgent d'un cadavre qui pourrit avant d'être transporté</SmartHunter.UrgentHauling.UnmarkWhenRotten>
+  <SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>Coché : un cadavre marqué à transporter en urgence perd sa marque s'il pourrit avant d'être transporté, même si vous l'avez marqué vous-même. Il est alors transporté comme dans le jeu de base.\n\nDécoché : un cadavre marqué quand il était frais garde sa marque, même une fois pourri.</SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>
   <SmartHunter.RestoreDefaults>Rétablir les réglages par défaut</SmartHunter.RestoreDefaults>
   <!-- {0} is a duration written by the game, such as "3 hours". -->
   <SmartHunter.BleedingOut>sera à terre dans environ {0}</SmartHunter.BleedingOut>
@@ -108,6 +113,14 @@
   <SmartHunter.Test.PrioritizedHunt.Expected>Le jeu est en pause. Clic droit sur la proie avec un chasseur sélectionné : le menu propose de la chasser en priorité, et non de forcer sa chasse. Choisissez-le, puis enlevez la pause : le chasseur tire sur la proie, puis s'arrête comme dans le test 1, même si vous avez donné l'ordre.</SmartHunter.Test.PrioritizedHunt.Expected>
   <SmartHunter.Test.ForceHuntThenDowned>28. Forcer la chasse, puis à terre</SmartHunter.Test.ForceHuntThenDowned>
   <SmartHunter.Test.ForceHuntThenDowned.Expected>Laisser mourir une proie à terre est activé. Aucun chasseur ne prend la proie. Clic droit dessus avec un chasseur sélectionné, puis choisissez de forcer sa chasse : la proie se retrouve à terre toute seule une fois la chasse commencée, et le chasseur continue et l'achève. Gardez cette fenêtre ouverte jusque-là.</SmartHunter.Test.ForceHuntThenDowned.Expected>
+  <SmartHunter.Test.RottenNotHauled>29. Animal pourri : sans urgence</SmartHunter.Test.RottenNotHauled>
+  <SmartHunter.Test.RottenNotHauled.Expected>Ne pas transporter en urgence les animaux pourris est activé, comme par défaut. Un animal sauvage meurt tout seul après 1 seconde, et son corps est déjà pourri : il n'est pas marqué à transporter en urgence. Il est transporté ou laissé comme dans le jeu de base.</SmartHunter.Test.RottenNotHauled.Expected>
+  <SmartHunter.Test.RotsBeforeHauled>30. Animal qui pourrit avant transport</SmartHunter.Test.RotsBeforeHauled>
+  <SmartHunter.Test.RotsBeforeHauled.Expected>Annuler le transport urgent d'un cadavre qui pourrit est activé, comme par défaut. Un animal sauvage meurt aussitôt, et son corps est marqué à transporter en urgence. Il pourrit tout seul après 2 secondes : la marque disparaît alors. Un colon déjà en route le transporte quand même.</SmartHunter.Test.RotsBeforeHauled.Expected>
+  <SmartHunter.Test.RottenHauled>31. Animal pourri : en urgence</SmartHunter.Test.RottenHauled>
+  <SmartHunter.Test.RottenHauled.Expected>Ne pas transporter en urgence les animaux pourris est désactivé. Un animal sauvage meurt tout seul après 1 seconde, et son corps est déjà pourri : il est quand même marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.RottenHauled.Expected>
+  <SmartHunter.Test.RotsStillMarked>32. Animal qui pourrit : en urgence</SmartHunter.Test.RotsStillMarked>
+  <SmartHunter.Test.RotsStillMarked.Expected>Annuler le transport urgent d'un cadavre qui pourrit est désactivé. Un animal sauvage meurt aussitôt, et son corps est marqué à transporter en urgence. Il pourrit tout seul après 2 secondes : il garde sa marque, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.RotsStillMarked.Expected>
   <SmartHunter.Test.NeedsIdeology>Nécessite l'extension Ideology.</SmartHunter.Test.NeedsIdeology>
   <SmartHunter.Test.NeedsNoAllowTool>Fonctionne seulement sans Allow Tool : désactivez-le, puis relancez le jeu.</SmartHunter.Test.NeedsNoAllowTool>
   <SmartHunter.Test.NeedsAllowTool>Nécessite Allow Tool.</SmartHunter.Test.NeedsAllowTool>

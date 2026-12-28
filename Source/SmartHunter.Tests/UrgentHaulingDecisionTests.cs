@@ -66,6 +66,50 @@ public class UrgentHaulingDecisionTests
             hasFaction));
     }
 
+    // With the setting off, a rotten corpse is marked like any other. A fresh one is always marked.
+    [Theory]
+    [InlineData(true, true, false)]
+    [InlineData(true, false, true)]
+    [InlineData(false, true, true)]
+    [InlineData(false, false, true)]
+    public void Corpse_IsNotMarked_OnlyWhenRottenWithTheSettingOn(bool doNotHaulRotten, bool isRotten, bool expected)
+    {
+        Assert.Equal(expected, UrgentHaulingDecision.ShouldMarkCorpse(doNotHaulRotten, isRotten));
+    }
+
+    [Theory]
+    [InlineData(UrgentHaulingDecision.DefaultGroups)]
+    [InlineData(UrgentHaulingGroups.DesignatedPrey)]
+    [InlineData(UrgentHaulingGroups.Insectoids)]
+    public void CorpseThatHasJustRotted_LosesItsMark(UrgentHaulingGroups groups)
+    {
+        Assert.True(UrgentHaulingDecision.ShouldUnmarkCorpse(
+            groups, doNotHaulRotten: true, unmarkWhenRotten: true, hasJustRotted: true, isAnimalOrWildMan: true));
+    }
+
+    [Theory]
+    // Rotten animals are hauled urgently, whatever the setting that depends on it.
+    [InlineData(UrgentHaulingGroups.All, false, true, true, true)]
+    [InlineData(UrgentHaulingGroups.All, false, false, true, true)]
+    // Only the corpses already rotten at death are not hauled urgently.
+    [InlineData(UrgentHaulingGroups.All, true, false, true, true)]
+    // The corpse was already rotten, and dries out.
+    [InlineData(UrgentHaulingGroups.All, true, true, false, true)]
+    // The corpse of a colonist or a visitor, which only the player can have marked.
+    [InlineData(UrgentHaulingGroups.All, true, true, true, false)]
+    // Hauling urgently is off: only the player can have marked the corpse.
+    [InlineData(UrgentHaulingGroups.None, true, true, true, true)]
+    public void Corpse_KeepsItsMark(
+        UrgentHaulingGroups groups,
+        bool doNotHaulRotten,
+        bool unmarkWhenRotten,
+        bool hasJustRotted,
+        bool isAnimalOrWildMan)
+    {
+        Assert.False(UrgentHaulingDecision.ShouldUnmarkCorpse(
+            groups, doNotHaulRotten, unmarkWhenRotten, hasJustRotted, isAnimalOrWildMan));
+    }
+
     [Theory]
     // The old default, never written in the settings file: it has to give the new default.
     [InlineData(OldUrgentHaulingScope.AllAnimals, UrgentHaulingDecision.DefaultGroups)]

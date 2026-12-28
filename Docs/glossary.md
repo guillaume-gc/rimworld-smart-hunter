@@ -50,6 +50,7 @@ Names that belong to the game, such as `Severity`, `lethalSeverity` or `setMax`,
 | leave a downed prey | Not kill a downed prey, because blood loss is expected to kill it. In UI text: "let a downed prey die". The threshold does not apply. | |
 | hunting designation | The player's order to hunt a creature. | hunting mark |
 | haul urgently | Haul before other work. This is Allow Tool's word: a corpse is "marked to be hauled urgently" when it has Allow Tool's designation. | priority hauling |
+| rotten | Said of a corpse that is no longer fresh, even dried out: the game's "rotting" and "dessicated" stages. In UI text, "rotten animals" are the corpses of animals that are rotten. | spoiled |
 
 ## Groups of animals
 

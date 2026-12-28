@@ -52,6 +52,21 @@ public static class UrgentHaulingDecision
         return (groups & group) != 0;
     }
 
+    // Whether a corpse of these groups is marked when the creature dies. It can already be rotten then, such as after toxic
+    // buildup.
+    public static bool ShouldMarkCorpse(bool doNotHaulRotten, bool isRotten) => !doNotHaulRotten || !isRotten;
+
+    // Whether a marked corpse loses its mark when it goes from one stage of rot to another. Only when it has just rotted: a
+    // corpse marked by the player once rotten keeps its mark when it dries out later. Without any group, this mod marks
+    // nothing, so it removes no mark either. unmarkWhenRotten has no effect without doNotHaulRotten.
+    public static bool ShouldUnmarkCorpse(
+        UrgentHaulingGroups groups,
+        bool doNotHaulRotten,
+        bool unmarkWhenRotten,
+        bool hasJustRotted,
+        bool isAnimalOrWildMan) =>
+        doNotHaulRotten && unmarkWhenRotten && hasJustRotted && isAnimalOrWildMan && groups != UrgentHaulingGroups.None;
+
     // The groups that keep what the player chose with the old setting. AllAnimals was its default, which was never written in
     // the settings file: it cannot be told from a player who chose nothing, and gives the default groups.
     public static UrgentHaulingGroups GroupsOf(OldUrgentHaulingScope scope) => scope switch

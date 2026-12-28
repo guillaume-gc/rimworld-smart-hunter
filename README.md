@@ -92,13 +92,17 @@ By default, this applies to every animal except insectoids, whatever the cause o
 - **Insectoids**, such as those of an infestation. Off by default, because colonists would go and get their corpses near the hives.
 - **Animals of other factions**, such as visitors or raiders.
 
-With every checkbox off, this feature is off.
+With all of them off, this feature is off.
+
+By default, rotten animals are not hauled urgently, since they give no meat or leather. Colonists haul them as in the vanilla game. This also applies to a corpse that rots while it waits to be hauled: it is then no longer hauled urgently. Two checkboxes turn this off, for every rotten animal or only for those that rot before they are hauled.
 
 #### Special cases
 
 - **Wild man designated for hunting**: counts as a prey designated for hunting.
 - **Insectoid of the colony**: counts as an animal of the colony. An insectoid designated for hunting counts as a prey.
 - **Corpse already in its best storage, or in a place not discovered yet**: not marked.
+- **Animal that is already rotten when it dies**, which can happen after toxic buildup or scaria: not marked, unless rotten animals are hauled urgently too.
+- **Corpse that you marked yourself with Allow Tool**: also loses its mark if it rots before it is hauled, unless "Also cancel urgent hauling when a corpse rots before it is hauled" is off. Mark it once it is rotten to have it hauled urgently.
 
 ### Settings
 
@@ -111,6 +115,8 @@ They are in Options > Mod options > Smart Hunter.
 | Also take into account when the prey is downed | On | When off, the time is estimated until the prey dies from blood loss instead, so hunters shoot longer. |
 | Let a downed prey die from blood loss | Off | When on, hunters do not kill a downed prey that blood loss is expected to kill. |
 | Haul urgently, when they die | All on, except insectoids | One checkbox for each group of animals whose corpses are hauled urgently: prey designated for hunting, other wild animals, animals of the colony, insectoids, and animals of other factions. |
+| Do not haul rotten animals urgently | On | When off, corpses are hauled urgently even when they are rotten. |
+| Also cancel urgent hauling when a corpse rots before it is hauled | On | When off, a corpse that was fresh when it was marked is hauled urgently even once it is rotten. |
 
 ## Known issues
 

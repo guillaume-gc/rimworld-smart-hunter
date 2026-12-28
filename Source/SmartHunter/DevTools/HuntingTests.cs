@@ -57,6 +57,9 @@ public static class HuntingTests
     // Long enough to see the animal alive: 1 second at normal speed.
     private const int TicksBeforeDeath = 60;
 
+    // Long enough to see the mark of the corpse, but too short for a colonist to store it: 2 seconds at normal speed.
+    private const int TicksBeforeRotten = 120;
+
     // Long enough to see that a hunter hunts the prey: 1 second at normal speed.
     private const int TicksBeforeDowned = 60;
 
@@ -193,6 +196,20 @@ public static class HuntingTests
             NextIsDue = ticks => ticks >= TicksBeforeDowned && PreyIsBeingHunted(),
             Next = () => DownPrey(DeadSoon),
         },
+
+        RottenAtDeathTest("SmartHunter.Test.RottenNotHauled", "SmartHunter.Test.RottenNotHauled.Expected",
+            doNotHaulRotten: true),
+
+        RotsAfterDeathTest("SmartHunter.Test.RotsBeforeHauled", "SmartHunter.Test.RotsBeforeHauled.Expected",
+            unmarkWhenRotten: true),
+
+        // The same situation as RottenNotHauled, with the setting off.
+        RottenAtDeathTest("SmartHunter.Test.RottenHauled", "SmartHunter.Test.RottenHauled.Expected",
+            doNotHaulRotten: false),
+
+        // The same situation as RotsBeforeHauled, with the setting off.
+        RotsAfterDeathTest("SmartHunter.Test.RotsStillMarked", "SmartHunter.Test.RotsStillMarked.Expected",
+            unmarkWhenRotten: false),
     ];
 
     private static HuntingTest pendingTest;
@@ -237,6 +254,40 @@ public static class HuntingTests
             UnavailableKey = withAllowTool ? "SmartHunter.Test.NeedsAllowTool" : "SmartHunter.Test.NeedsNoAllowTool",
         };
 
+    // A test in which a wild animal dies by itself, and its corpse is already rotten.
+    private static HuntingTest RottenAtDeathTest(string labelKey, string expectedKey, bool doNotHaulRotten) =>
+        new(labelKey, expectedKey,
+            map => Begin(map, PreyState.BleedingOut, UnderThreshold, role: AnimalRole.WildAnimal,
+                doNotHaulRotten: doNotHaulRotten))
+        {
+            NextIsDue = ticks => ticks >= TicksBeforeDeath,
+            Next = KillAnimalByToxicBuildup,
+            CanRun = () => UrgentHauling.IsActive,
+            UnavailableKey = "SmartHunter.Test.NeedsAllowTool",
+        };
+
+    // A test in which a wild animal dies, and its corpse rots a little later. The animal dies as soon as the test starts, so
+    // that the test only has to wait for its corpse to rot.
+    private static HuntingTest RotsAfterDeathTest(string labelKey, string expectedKey, bool unmarkWhenRotten) =>
+        new(labelKey, expectedKey,
+            map =>
+            {
+                if (!Begin(map, PreyState.BleedingOut, UnderThreshold, role: AnimalRole.WildAnimal,
+                        unmarkWhenRotten: unmarkWhenRotten))
+                {
+                    return false;
+                }
+
+                KillAnimal();
+                return true;
+            })
+        {
+            NextIsDue = ticks => ticks >= TicksBeforeRotten,
+            Next = RotCorpse,
+            CanRun = () => UrgentHauling.IsActive,
+            UnavailableKey = "SmartHunter.Test.NeedsAllowTool",
+        };
+
     // Resets everything, applies the settings of the test, spawns its animal and sends the hunters to work. With
     // waitForOrder, pauses the game instead, so that the player gives the first order. Returns false when there is no
     // hunter.
@@ -253,6 +304,8 @@ public static class HuntingTests
         bool leaveDownedPrey = SmartHunterSettings.DefaultLeaveDownedPrey,
         AnimalRole role = AnimalRole.DesignatedPrey,
         UrgentHaulingGroups urgentHaulingGroups = SmartHunterSettings.DefaultUrgentHaulingGroups,
+        bool doNotHaulRotten = SmartHunterSettings.DefaultDoNotHaulRottenUrgently,
+        bool unmarkWhenRotten = SmartHunterSettings.DefaultUnmarkWhenRotten,
         string kindName = null,
         bool waitForOrder = false)
     {
@@ -274,6 +327,8 @@ public static class HuntingTests
         SmartHunterMod.Settings.LeaveBleedingPrey = leaveBleedingPrey;
         SmartHunterMod.Settings.LeaveDownedPrey = leaveDownedPrey;
         SmartHunterMod.Settings.UrgentHaulingGroups = urgentHaulingGroups;
+        SmartHunterMod.Settings.DoNotHaulRottenUrgently = doNotHaulRotten;
+        SmartHunterMod.Settings.UnmarkWhenRotten = unmarkWhenRotten;
         if (waitForOrder)
         {
             // Before the prey is there: a hunter who is no longer drafted looks for work at once, and would hunt it.
