@@ -21,6 +21,13 @@ These two always come first. When another convention conflicts with them, they w
 - Prefer a Harmony postfix to a prefix that skips the original method or to a transpiler, to stay compatible with other mods and with game updates.
 - Cover each rule and edge case of `Logic/` with a unit test, and check changes to patches in game with `Docs/manual-tests.md`.
 - Test that a feature works, and also that it does not break what already existed. For each setting, the unit tests or the manual tests also cover the same situation with the setting off, and the cases that the feature must leave unchanged. A new manual test also gets its button in the test tools.
+- Keep the number of manual tests reasonable. Only add one for something important that the player can see, or that has a serious risk of bugs, and that the unit tests cannot cover.
+  - Test each patch or game mechanism once in game, not each variation of it: the unit tests cover the variations.
+  - The result is clear within about a minute, without relying on luck or on reading the log.
+  - Combine checks that share a situation.
+  - Run a test with both Combat Extended and Yayo's Combat 3 only when combat matters to it. Otherwise, run it once.
+  - When adding a test, review the list, and merge or remove those that have become redundant.
+  - The whole list takes about 30 minutes at most.
 - Only test what this mod decides, not the logic of another mod, even where this mod follows it. For example, test whose corpses the setting marks to be hauled urgently, but not which corpses Allow Tool accepts, such as one already stored, in a place not discovered yet, or forbidden.
 
 ## Conventions
