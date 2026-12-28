@@ -99,6 +99,15 @@ So an animal that dies from blood loss while still designated for hunting leaves
 - `RaceProperties.Insect` is true when the flesh type is `Insectoid`. The insectoids of hives belong to the faction `Faction.OfInsects`; others can have no faction, or belong to the colony.
 - The hunting order accepts an animal or wild man without a faction, or whose faction is not humanlike: an insectoid of a hive can be designated for hunting, but not an animal of the colony or of visitors.
 
+### Rot of a corpse
+
+`CompRottable` holds how far a corpse has rotted, and gives its stage: `Fresh`, `Rotting`, then `Dessicated`. `RottableUtility.IsNotFresh` is true for the last two.
+
+- When the stage changes, `CompRottable` calls `Corpse.RotStageChanged`, once per change. Loading a save does not call it. It gives the new stage, not the previous one.
+- `Pawn.Kill` can make the corpse rot at once, after placing it on the map: when the creature has toxic buildup, with a chance equal to its severity, or scaria, with a chance set by the difficulty. The corpse is therefore already rotten when `Pawn.Kill` returns.
+- A corpse does not rot when it is frozen. One that a colonist carries keeps its designations: they are on the map of the colonist (`Thing.MapHeld`).
+- Removing the designation of Allow Tool does not stop a colonist who is already hauling the corpse.
+
 ### Meat and leather
 
 The `MeatAmount` and `LeatherAmount` stats are multiplied by 0.66 when the creature has at least one wound that is not healed, however many there are (`StatPart_NotCarefullySlaughtered`). The cut that finishes off a downed prey does not count. They are also multiplied by the share of the body that is not missing (`StatPart_NaturalNotMissingBodyPartsCoverage`). This mod therefore does not avoid the first loss, and can only reduce the second one, by firing fewer shots.
