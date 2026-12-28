@@ -2,6 +2,14 @@
 
 What changes for players in each version. [CONTRIBUTING.md](CONTRIBUTING.md) says how to write it.
 
+## 1.4.0
+
+### Added
+
+- With Allow Tool, a new setting, "Do not haul rotten animals urgently", on by default: colonists no longer hurry to haul the corpse of an animal that is already rotten when it dies.
+- With it, "Also cancel urgent hauling when a corpse rots before it is hauled", also on by default: a corpse that rots before colonists get to it is no longer hauled urgently, even if you marked it yourself.
+- These two settings change how rotten corpses are hauled for you too: uncheck the first one to haul them urgently as before.
+
 ## 1.3.1
 
 ### Changed
