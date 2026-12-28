@@ -23,7 +23,7 @@
   <SmartHunter.UrgentHauling.DoNotHaulRotten.Tooltip>Coché : un cadavre déjà pourri à la mort de l'animal n'est pas transporté en urgence, mais comme dans le jeu de base.\n\nDécoché : les cadavres sont transportés en urgence même s'ils sont pourris.</SmartHunter.UrgentHauling.DoNotHaulRotten.Tooltip>
   <!-- Only shown when the setting above is on. -->
   <SmartHunter.UrgentHauling.UnmarkWhenRotten>Annuler aussi le transport urgent d'un cadavre qui pourrit avant d'être transporté</SmartHunter.UrgentHauling.UnmarkWhenRotten>
-  <SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>Coché : un cadavre marqué à transporter en urgence perd sa marque s'il pourrit avant d'être transporté, même si vous l'avez marqué vous-même. Il est alors transporté comme dans le jeu de base.\n\nDécoché : un cadavre marqué quand il était frais garde sa marque, même une fois pourri.</SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>
+  <SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>Coché : le cadavre d'un animal marqué à transporter en urgence perd sa marque s'il pourrit avant d'être transporté, même si vous l'avez marqué vous-même. Il reste autorisé : les colons peuvent toujours le transporter, mais plus avant tout autre travail.\n\nDécoché : un cadavre marqué quand il était frais garde sa marque, même une fois pourri.</SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>
   <SmartHunter.RestoreDefaults>Rétablir les réglages par défaut</SmartHunter.RestoreDefaults>
   <!-- {0} is a duration written by the game, such as "3 hours". -->
   <SmartHunter.BleedingOut>sera à terre dans environ {0}</SmartHunter.BleedingOut>

@@ -94,7 +94,7 @@ By default, this applies to every animal except insectoids, whatever the cause o
 
 With all of them off, this feature is off.
 
-By default, rotten animals are not hauled urgently, since they give no meat or leather. Colonists haul them as in the vanilla game. This also applies to a corpse that rots while it waits to be hauled: it is then no longer hauled urgently. Two checkboxes turn this off, for every rotten animal or only for those that rot before they are hauled.
+By default, rotten animals are not hauled urgently, since they give no meat or leather. Colonists haul them as in the vanilla game. This also applies to a corpse that rots while it waits to be hauled: it is then no longer hauled urgently, but it stays allowed, even outside the home area. Two checkboxes turn this off, for every rotten animal or only for those that rot before they are hauled.
 
 #### Special cases
 
@@ -102,7 +102,7 @@ By default, rotten animals are not hauled urgently, since they give no meat or l
 - **Insectoid of the colony**: counts as an animal of the colony. An insectoid designated for hunting counts as a prey.
 - **Corpse already in its best storage, or in a place not discovered yet**: not marked.
 - **Animal that is already rotten when it dies**, which can happen after toxic buildup or scaria: not marked, unless rotten animals are hauled urgently too.
-- **Corpse that you marked yourself with Allow Tool**: also loses its mark if it rots before it is hauled, unless "Also cancel urgent hauling when a corpse rots before it is hauled" is off. Mark it once it is rotten to have it hauled urgently.
+- **Animal's corpse that you marked yourself with Allow Tool**: also loses its mark if it rots before it is hauled, unless "Also cancel urgent hauling when a corpse rots before it is hauled" is off. Mark it once it is rotten to have it hauled urgently.
 
 ### Settings
 

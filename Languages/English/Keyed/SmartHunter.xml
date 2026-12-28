@@ -23,7 +23,7 @@
   <SmartHunter.UrgentHauling.DoNotHaulRotten.Tooltip>On: a corpse that is already rotten when the animal dies is not hauled urgently, but as in the vanilla game.\n\nOff: corpses are hauled urgently even when they are rotten.</SmartHunter.UrgentHauling.DoNotHaulRotten.Tooltip>
   <!-- Only shown when the setting above is on. -->
   <SmartHunter.UrgentHauling.UnmarkWhenRotten>Also cancel urgent hauling when a corpse rots before it is hauled</SmartHunter.UrgentHauling.UnmarkWhenRotten>
-  <SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>On: a corpse marked to be hauled urgently loses its mark if it rots before it is hauled, even if you marked it yourself. It is then hauled as in the vanilla game.\n\nOff: a corpse that was fresh when it was marked keeps its mark, even once it is rotten.</SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>
+  <SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>On: an animal's corpse marked to be hauled urgently loses its mark if it rots before it is hauled, even if you marked it yourself. It stays allowed, so colonists can still haul it, but no longer before other work.\n\nOff: a corpse that was fresh when it was marked keeps its mark, even once it is rotten.</SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>
   <SmartHunter.RestoreDefaults>Restore the default settings</SmartHunter.RestoreDefaults>
   <!-- {0} is a duration written by the game, such as "3 hours". -->
   <SmartHunter.BleedingOut>will be downed in about {0}</SmartHunter.BleedingOut>

@@ -59,7 +59,8 @@ public static class UrgentHauling
     }
 
     // To be called when the corpse goes from one stage of rot to another. The mark does not tell who added it: one that the
-    // player added before the corpse rotted is removed too.
+    // player added before the corpse rotted is removed too. The corpse stays allowed: nothing tells whether the mark or the
+    // player allowed it.
     internal static void UnmarkIfRotten(Corpse corpse)
     {
         // Not on a map, such as in a caravan. A corpse that a colonist carries is still on their map, with its mark.
