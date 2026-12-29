@@ -28,11 +28,11 @@ Tested with RimWorld 1.7.5041, Yayo's Combat 3 1.7.1 and Combat Extended.
 | 7. Force hunt | ✅ | ✅ |
 | 8. Prey without blood loss | ✅ | ✅ |
 | 9. Prioritized hunt stops | ✅ | ✅ |
-| 10. Rotten animal not hauled urgently | not run | n/a |
-| 11. Animal that rots before it is hauled | not run | n/a |
-| 12. Exploding animal: fatal cut | not run | n/a |
-| 13. Exploding animal: ordered | not run | n/a |
-| 14. Exploding animal: setting off | not run | n/a |
-| 15. Slaughter spot | not run | n/a |
-| 16. Slaughter spot: ordinary animals | not run | n/a |
-| 17. Slaughter spot: choice of animals | not run | n/a |
+| 10. Rotten animal not hauled urgently | ✅ | n/a |
+| 11. Animal that rots before it is hauled | ✅ | n/a |
+| 12. Exploding animal: fatal cut | ✅ | n/a |
+| 13. Exploding animal: ordered | ✅ | n/a |
+| 14. Exploding animal: setting off | ✅ | n/a |
+| 15. Slaughter spot | ✅ | n/a |
+| 16. Slaughter spot: ordinary animals | ✅ | n/a |
+| 17. Slaughter spot: choice of animals | ✅ | n/a |
