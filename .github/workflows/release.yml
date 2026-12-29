@@ -47,12 +47,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # The heading "## 1.5.0" of the changelog has the anchor #150, for 1.5.0-beta.1 too.
           version="${GITHUB_REF_NAME#v}"
-          anchor="${version%%-*}"
-          anchor="${anchor//./}"
+          if [[ "$version" == *-* ]]; then
+            notes="This pre-release is for testing purposes only."
+          else
+            # The heading "## 1.5.0" of the changelog has the anchor #150.
+            anchor="${version//./}"
+            notes="Read the [release notes](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/CHANGELOG.md#${anchor}) for more information about this version."
+          fi
           gh release create "$GITHUB_REF_NAME" "SmartHunter-${version}.zip" \
             --title "Smart Hunter ${version}" \
-            --notes "Read the [release notes](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/CHANGELOG.md#${anchor}) for more information about this version." \
+            --notes "$notes" \
             --verify-tag \
             --prerelease=${{ contains(github.ref_name, '-') }}
