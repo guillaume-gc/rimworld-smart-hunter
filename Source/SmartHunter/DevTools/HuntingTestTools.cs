@@ -381,6 +381,12 @@ public static class HuntingTestTools
     public static bool CorpseIsMarked() =>
         SpawnedAnimals.LastOrDefault()?.Corpse is { } corpse && UrgentHauling.IsMarked(corpse);
 
+    public static bool AnimalIsDead() => SpawnedAnimals.LastOrDefault() is { Dead: true };
+
+    // Whether the game recorded that a colonist slaughtered an animal in the last ticks: ideoligions react to this record.
+    public static bool WasRecordedAsSlaughter(int ticks) =>
+        Find.HistoryEventsManager.GetRecentCountWithinTicks(HistoryEventDefOf.SlaughteredAnimal, ticks) > 0;
+
     // Whether there is a corpse that nothing marks, whatever the mark.
     public static bool CorpseHasNoMarkAtAll() =>
         SpawnedAnimals.LastOrDefault()?.Corpse is { MapHeld: { } map } corpse

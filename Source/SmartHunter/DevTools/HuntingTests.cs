@@ -147,7 +147,18 @@ public static class HuntingTests
         },
 
         new("SmartHunter.Test.FatalCut", "SmartHunter.Test.FatalCut.Expected",
-            map => Begin(map, PreyState.Healthy, role: AnimalRole.SlaughteredAnimal, kindName: ExplodingAnimal)),
+            map => Begin(map, PreyState.Healthy, role: AnimalRole.SlaughteredAnimal, kindName: ExplodingAnimal))
+        {
+            // The game only records slaughters with Ideology.
+            NextIsDue = _ => AnimalIsDead(),
+            Next = () =>
+            {
+                if (ModsConfig.IdeologyActive)
+                {
+                    HasPassed = WasRecordedAsSlaughter(Find.TickManager.TicksGame - startTick);
+                }
+            },
+        },
 
         // Colonists do not run away while they follow an order: the handler has to get away before the second one.
         new("SmartHunter.Test.OrderedFatalCut", "SmartHunter.Test.OrderedFatalCut.Expected",
