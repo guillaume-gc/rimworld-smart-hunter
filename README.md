@@ -1,6 +1,6 @@
 # RimWorld Smart Hunter
 
-Makes hunting and slaughtering in RimWorld smarter. Each feature can be turned off in the settings.
+Makes animal hunting and handling in RimWorld smarter. Each feature can be turned off in the settings.
 
 - **Leave a prey that is bleeding out.** Hunters stop shooting a prey once it is losing enough blood to be downed soon, and move on. This saves time, and ammunition with a mod such as Combat Extended or Yayo's Combat 3.
 - **Let a downed prey die from blood loss.** Off by default. Hunters do not come back to kill a downed prey when its wounds are enough to kill it.
@@ -45,7 +45,7 @@ If the game was running, restart it.
 ## Known issues
 
 - A wounded prey can leave the map before it is downed, although this was rare in tests. It is then lost, as in the vanilla game when a wounded animal escapes. A lower threshold makes this less likely, because hunters shoot longer.
-- With Allow Tool, a corpse to haul urgently is also allowed, even far from the colony: colonists can go and get it in a dangerous place, during a raid or an infestation for example. Keeping only prey designated for hunting avoids most of these trips. Insectoids are off by default to avoid those to an infestation.
+- With Allow Tool, a corpse to haul urgently is also allowed, even far from the colony: undrafted colonists can go and get it in a dangerous place, during a raid or an infestation for example. Keeping only prey designated for hunting avoids most of these trips. Insectoids are off by default to avoid those to an infestation.
 - With Allow Tool, its alert about missing storage is shown when no storage accepts these corpses.
 
 ## Ideas for later

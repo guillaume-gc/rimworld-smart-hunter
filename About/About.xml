@@ -20,7 +20,7 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>Makes hunting smarter. Each feature can be turned off in the settings.
+  <description>Makes animal hunting and handling smarter. Each feature can be turned off in the settings.
 
 - Leave a prey that is bleeding out: in the vanilla game, hunters keep shooting a prey even when its wounds are already enough to down it. With this mod, they stop, move on to another prey or to other work, and come back to kill it once it is downed (unless you choose to let it die, see below). This saves time, and ammunition with a mod such as Combat Extended or Yayo's Combat 3.
 - Let a downed prey die from blood loss (off by default): hunters do not come back to kill a downed prey that is bleeding enough to die by itself. They still kill one that is not.
