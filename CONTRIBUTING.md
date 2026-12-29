@@ -32,7 +32,7 @@ dotnet test --solution SmartHunter.slnx
 
 The hunting logic lives in `Source/SmartHunter/Logic/`, which uses no game type: it works on plain values and on the `IHuntSituation` interface. The test project, `Source/SmartHunter.Tests/`, compiles these files directly, so the tests never load the game's assemblies and run in CI. The rest of the mod connects this logic to the game (see `HuntingRules.cs`) and can only be tested in game.
 
-`TranslationTests.cs` reads the mod's sources and `Languages/`: it checks that every text used by the code exists, and that every language has the same texts with the same parameters.
+`TranslationTests.cs` reads the mod's sources and `Languages/`: it checks that every text used by the code exists, and that every language has the same texts with the same parameters, the names and descriptions of `Defs/` included. `DefTests.cs` checks that the classes and textures named in `Defs/` exist.
 
 Keep any code that does not need the game in `Logic/`, with its tests. `global.json` makes `dotnet test` use Microsoft.Testing.Platform, which xUnit v3 relies on.
 
@@ -45,7 +45,7 @@ mkdir -p "$HOME/Library/Application Support/Steam/steamapps/common/RimWorld/RimW
 ln -s "$PWD" "$HOME/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app/Mods/SmartHunter"
 ```
 
-Enable Harmony, Smart Hunter, and Combat Extended or Yayo's Combat 3 in the mod list. With Yayo's Combat 3, turn its ammunition setting on. Test with each of the two, since they hunt with different job drivers.
+Enable Harmony, Smart Hunter, and Combat Extended or Yayo's Combat 3 in the mod list. With Yayo's Combat 3, turn its ammunition setting on. They hunt with different job drivers, so the tests that depend on combat run with each of the two.
 
 In development mode, the mod's settings window (Options > Mod options > Smart Hunter) has an "Open the test tools" button. It only works in a game with a map; elsewhere it is greyed out. The test tools change the current game, so a warning asks for confirmation the first time their window opens, and again after a save is loaded.
 
@@ -93,7 +93,7 @@ Releases are built by GitHub Actions (`.github/workflows/release.yml`) when a ve
 
 `--follow-tags` only pushes annotated tags that point to the pushed commits, so local lightweight tags stay local. GitHub does not trigger workflows when more than three tags are pushed at once.
 
-The workflow fails if the tag does not match `modVersion`, or if `CHANGELOG.md` has no section for that version. Otherwise it builds the mod, packages `About/`, `Languages/`, `LICENSE` and `1.7/Assemblies/SmartHunter.dll` into `SmartHunter-1.2.3.zip`, and creates the GitHub release with that section as its notes. Versions 0.x are published as pre-releases.
+The workflow fails if the tag does not match `modVersion`, or if `CHANGELOG.md` has no section for that version. Otherwise it builds the mod, packages `About/`, `Defs/`, `Languages/`, `Textures/`, `LICENSE` and `1.7/Assemblies/SmartHunter.dll` into `SmartHunter-1.2.3.zip`, and creates the GitHub release with that section as its notes. Versions 0.x are published as pre-releases.
 
 The Steam Workshop upload is manual:
 
