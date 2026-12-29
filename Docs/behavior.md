@@ -77,7 +77,7 @@ In the vanilla game, a handler slaughters a boomalope or a boomrat like any othe
 
 1. If a [slaughter spot](#slaughter-spot) is available, the handler brings the animal there. Otherwise, the animal is killed where it stands.
 2. The handler gives the animal a fatal cut, which downs it immediately.
-3. The handler and everyone nearby run away, and stay away until the animal is dead. A handler with queued orders also gets away first, and continues with them once the animal is dead.
+3. The handler and everyone nearby run away, and stay away until the animal is dead. The handler waits for that before doing anything else, queued orders included.
 4. The animal dies from the cut about 10 in-game minutes later, and explodes.
 
 The fatal cut does not reduce the meat and leather. It is final: cancelling the slaughter afterwards does not save the animal.
@@ -85,6 +85,7 @@ The fatal cut does not reduce the meat and leather. It is final: cancelling the 
 ### Special cases
 
 - **Animals kept close together**: without a slaughter spot, the explosion can burn the animals nearby, and make others explode. Animals do not run away, only people do. Use a slaughter spot to avoid this.
+- **Handler with little room to get away**: keeps looking for somewhere else while the explosion can reach them. A handler who is shut in with the animal stays there: open a door.
 - **Colonist who is drafted, or following another order from the player**: does not run away.
 - **Toxalope**, which releases toxic gas instead of exploding: slaughtered in the same way.
 

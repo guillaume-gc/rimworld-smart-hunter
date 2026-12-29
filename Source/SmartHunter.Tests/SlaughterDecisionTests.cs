@@ -27,7 +27,7 @@ public class SlaughterDecisionTests
         Assert.Equal(expected, SlaughterDecision.ShouldWarn(distance, knownDangerDistance, isGettingAway: false));
     }
 
-    // A warning would make the handler drop the job, and follow the queued orders before the explosion.
+    // A warning would make the handler drop the job, which can bring them back before the explosion.
     [Fact]
     public void HandlerAlreadyGettingAway_IsNotWarned()
     {
@@ -35,13 +35,12 @@ public class SlaughterDecisionTests
     }
 
     [Theory]
-    [InlineData(true, true, true)]
-    [InlineData(true, false, false)] // The animal is dead or gone: the queued orders follow.
-    [InlineData(false, true, false)] // The game's own reaction is enough.
-    [InlineData(false, false, false)]
-    public void Handler_StaysAwayBeforeQueuedOrders_UntilTheExplosion(
-        bool hasQueuedOrders, bool isAboutToExplode, bool expected)
+    [InlineData(1f, true)]
+    [InlineData(SlaughterSpotDecision.BlastRadius, true)]
+    [InlineData(SlaughterSpotDecision.BlastRadius + 0.1f, false)]
+    [InlineData(SlaughterDecision.SafeDistance, false)]
+    public void BlastRadius_IncludesItsEdge(float distance, bool expected)
     {
-        Assert.Equal(expected, SlaughterDecision.ShouldStayAway(hasQueuedOrders, isAboutToExplode));
+        Assert.Equal(expected, SlaughterDecision.IsWithinBlastRadius(distance));
     }
 }

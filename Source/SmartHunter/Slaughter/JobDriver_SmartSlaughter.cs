@@ -8,8 +8,9 @@ using Verse.Sound;
 namespace SmartHunter;
 
 // Slaughters an animal as the vanilla game does, with two differences. If a slaughter spot accepts the animal, the handler
-// brings it there first. An exploding animal gets a fatal cut instead of being killed. A handler with queued orders then
-// gets away before following them, because colonists do not run away while they follow an order.
+// brings it there first. An exploding animal gets a fatal cut instead of being killed. The handler then gets away, and
+// stays away until it is dead: the game's own reaction only makes a colonist run, who can then come back, and does nothing
+// while they follow an order.
 //
 // The game unties at once an animal led by a colonist whose job is not a JobDriver_RopeToDestination: this is why this class
 // is one, although it replaces all its steps, which are made to lead several animals and to leave them there.
@@ -22,6 +23,9 @@ public class JobDriver_SmartSlaughter : JobDriver_RopeToDestination
 
     // The cell to run to is a target of the job, so that the game saves it.
     private const TargetIndex SafeCell = TargetIndex.C;
+
+    // How often a handler who waits too close looks for another cell: as often as the game's own reaction.
+    private const int TicksBetweenEscapes = 30;
 
     private Pawn Victim => (Pawn)job.GetTarget(Animal).Thing;
 
@@ -43,7 +47,7 @@ public class JobDriver_SmartSlaughter : JobDriver_RopeToDestination
     public static bool IsGettingAwayFrom(Pawn animal, Pawn handler) =>
         handler.jobs?.curDriver is JobDriver_SmartSlaughter { IsGettingAway: true } driver && driver.Victim == animal;
 
-    // Otherwise, a handler who waits with queued orders would seem stuck.
+    // Otherwise, a handler who waits would seem stuck.
     public override string GetReport() =>
         IsGettingAway ? "SmartHunter.Slaughter.GettingAway".Translate(Victim.LabelShort) : base.GetReport();
 
@@ -80,8 +84,9 @@ public class JobDriver_SmartSlaughter : JobDriver_RopeToDestination
         yield return goToAnimal;
         yield return Toils_General.WaitWith(Animal, JobDriver_Slaughter.SlaughterDuration, useProgressBar: true);
         yield return Toils_General.Do(CutAnimal);
-        yield return GetAway();
-        yield return StayAway();
+        Toil getAway = GetAway();
+        yield return getAway;
+        yield return StayAway(getAway);
     }
 
     // Gone, or no longer to be slaughtered. The game never counts an animal that is being carried as one to slaughter.
@@ -170,9 +175,8 @@ public class JobDriver_SmartSlaughter : JobDriver_RopeToDestination
         Toil toil = ToilMaker.MakeToil(nameof(GetAway));
         toil.initAction = () =>
         {
-            // Without a queued order, the job ends here, and the game makes the handler run away. It also ends when there
-            // is nowhere to run.
-            if (!ShouldStayAway()
+            // The job also ends here when there is nowhere to run.
+            if (!IsAboutToExplode()
                 || !RCellFinder.TryFindDirectFleeDestination(
                     Victim.Position, SlaughterDecision.SafeDistance, pawn, out IntVec3 safeCell))
             {
@@ -188,25 +192,31 @@ public class JobDriver_SmartSlaughter : JobDriver_RopeToDestination
         return toil;
     }
 
-    // The job ends with this step, and the queued orders follow.
-    private Toil StayAway()
+    // The job ends with this step. The cell reached can be within the blast, when the game found none farther in sight.
+    private Toil StayAway(Toil getAway)
     {
         Toil toil = ToilMaker.MakeToil(nameof(StayAway));
-        toil.tickIntervalAction = _ =>
+        toil.tickIntervalAction = delta =>
         {
-            if (!ShouldStayAway())
+            if (!IsAboutToExplode())
             {
                 ReadyForNextToil();
+            }
+            else if (pawn.IsHashIntervalTick(TicksBetweenEscapes, delta) && IsInBlast())
+            {
+                JumpToToil(getAway);
             }
         };
         toil.defaultCompleteMode = ToilCompleteMode.Never;
         return toil;
     }
 
-    private bool ShouldStayAway() =>
-        SlaughterDecision.ShouldStayAway(
-            hasQueuedOrders: pawn.jobs.jobQueue.AnyPlayerForced,
-            isAboutToExplode: Victim.Spawned && SafeSlaughter.HasFatalCut(Victim));
+    private bool IsAboutToExplode() => Victim.Spawned && SafeSlaughter.HasFatalCut(Victim);
+
+    // Walls stop the explosion.
+    private bool IsInBlast() =>
+        SlaughterDecision.IsWithinBlastRadius(pawn.Position.DistanceTo(Victim.Position))
+        && GenSight.LineOfSight(Victim.Position, pawn.Position, Map, skipFirstCell: true);
 
     // The game only calls these from the steps that this class replaces.
     protected override bool HasRopeeArrived(Pawn ropee, bool roperWaitingAtDest) => ropee.Position == SpotCell;

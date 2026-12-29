@@ -99,7 +99,7 @@
   <SmartHunter.Test.NeedsNoAllowTool>Only runs without Allow Tool: disable it, then restart the game.</SmartHunter.Test.NeedsNoAllowTool>
   <SmartHunter.Test.NeedsAllowTool>Needs Allow Tool.</SmartHunter.Test.NeedsAllowTool>
   <SmartHunter.Test.FatalCut>12. Exploding animal: fatal cut</SmartHunter.Test.FatalCut>
-  <SmartHunter.Test.FatalCut.Expected>A colonist gives the boomalope a fatal cut: it is downed at once, and the colonist runs away. About 7 seconds later at normal speed, it dies and explodes. Nobody is hurt, no letter is sent, and its corpse, if it did not burn, is not forbidden.</SmartHunter.Test.FatalCut.Expected>
+  <SmartHunter.Test.FatalCut.Expected>A colonist gives the boomalope a fatal cut: it is downed at once, and the colonist runs away, then waits, "getting away from boomalope". About 7 seconds later at normal speed, it dies and explodes. Only then does the colonist do something else. Nobody is hurt, no letter is sent, and its corpse, if it did not burn, is not forbidden.</SmartHunter.Test.FatalCut.Expected>
   <SmartHunter.Test.OrderedFatalCut>13. Exploding animal: ordered</SmartHunter.Test.OrderedFatalCut>
   <SmartHunter.Test.OrderedFatalCut.Expected>A colonist is ordered to slaughter the boomalope, then to equip the knife next to it. Once the boomalope is downed, the colonist runs away, "getting away from boomalope", and the game pauses: save, load that save, then unpause. The colonist waits until the boomalope explodes, and only then equips the knife. Nobody is hurt. Keep this window open until you load the save.</SmartHunter.Test.OrderedFatalCut.Expected>
   <SmartHunter.Test.VanillaSlaughter>14. Exploding animal: setting off</SmartHunter.Test.VanillaSlaughter>
