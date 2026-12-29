@@ -13,7 +13,7 @@ Run them before a release, and after an update of RimWorld, Combat Extended or Y
 
 ## Tests
 
-Each test runs with one button of the test tools: press them in order, and check each result before starting the next test. The button resets everything, sets up the situation near the hunters just before what the test checks, sends the hunters to work, and shows the expected result in the window. Only some tests need more: tests 3, 7, 13 and 17 need saving and loading, tests 7 and 15 need the right-click menu, and test 17 needs the tab of the killing spot.
+Each test runs with one button of the test tools: press them in order, and check each result before starting the next test. The button resets everything, sets up the situation near the hunters just before what the test checks, sends the hunters to work, and shows the expected result in the window. Only some tests need more: tests 3, 7, 13 and 17 need saving and loading, tests 7 and 15 need the right-click menu, and test 17 needs the tab of the slaughter spot.
 
 Tests 4, 5, 10 and 11 check the mark of the corpse themselves: the window says whether they passed. In test 5, any mark on the corpse is a failure. The rest of what they describe is to be checked by eye.
 
@@ -37,15 +37,15 @@ In a creature's Health tab, the game only shows the time until death, which is m
 12. **Exploding animal: fatal cut.** A colonist gives a boomalope of the colony a fatal cut: it is downed at once, and the colonist runs away. About 7 seconds later at normal speed, it dies and explodes. Nobody is hurt, no letter is sent, and its corpse, if it did not burn, is not forbidden. The explosion can start a fire: run tests 12 to 15 away from the base.
 13. **Exploding animal: ordered.** A colonist is ordered to slaughter the boomalope, then to equip the knife next to it. Once the boomalope is downed, the colonist runs away, with "getting away from boomalope" as their activity, and the game pauses: save, load that save, then unpause. The colonist waits until the boomalope explodes, and only then equips the knife. Nobody is hurt. Keep this window open until you load the save.
 14. **Exploding animal: setting off.** As test 12, but the setting "Slaughter exploding animals safely" is turned off: the colonist kills the boomalope at once, as in the vanilla game, and is caught in the explosion.
-15. **Killing spot.** The setting "Wait for an available killing spot" is turned on. Two boomalopes of the colony are to be slaughtered, and a killing spot is placed nearby. A colonist leads one of them to the spot on a rope, gives it a fatal cut there, and runs away. After the explosion, right-click the other one with a colonist selected: it cannot be slaughtered while something burns near the spot, or while the corpse is on it, and the menu says why.
-16. **Killing spot: ordinary animals.** As test 15, with two elk, one of them downed. A colonist leads the healthy one to the spot and kills it at once, as in the vanilla game, without running away. Only then, a colonist carries the downed one to the spot and kills it there too. No letter is sent.
-17. **Killing spot: choice of animals.** An elk of the colony is to be slaughtered, a killing spot is placed nearby with wood next to it, and the game is paused. In the Animals tab of the spot, click "Clear all", then "Only exploding animals": a message warns about burnable materials. Save, then load that save: only the exploding animals are still selected. Unpause: a colonist kills the elk where it stands, not on the spot.
+15. **Slaughter spot.** The setting "Wait for an available slaughter spot" is turned on. Two boomalopes of the colony are to be slaughtered, and a slaughter spot is placed nearby. A colonist leads one of them to the spot on a rope, gives it a fatal cut there, and runs away. After the explosion, right-click the other one with a colonist selected: it cannot be slaughtered while something burns near the spot, or while the corpse is on it, and the menu says why.
+16. **Slaughter spot: ordinary animals.** As test 15, with two elk, one of them downed. A colonist leads the healthy one to the spot and kills it at once, as in the vanilla game, without running away. Only then, a colonist carries the downed one to the spot and kills it there too. No letter is sent.
+17. **Slaughter spot: choice of animals.** An elk of the colony is to be slaughtered, a slaughter spot is placed nearby with wood next to it, and the game is paused. In the Animals tab of the spot, click "Clear all", then "Only exploding animals": a message warns about burnable materials. Save, then load that save: only the exploding animals are still selected. Unpause: a colonist kills the elk where it stands, not on the spot.
 
 Tests 4, 10 and 11 need Allow Tool. When a corpse is not marked, a colonist may still haul it, as in the vanilla game.
 
 No button tests the checkboxes themselves, because the tests use their own settings. With Allow Tool enabled, restore the default settings, change every setting of the mod, starting from the bottom because some settings hide others, then restart the game: each one is as you left it. "Restore the default settings" then sets them all back.
 
-No button tests the warning about pens, which needs a fenced pen: place a killing spot by hand (Architect > Misc) in a pen with a boomalope. A message warns that other animals that explode are in the same pen.
+No button tests the warning about pens, which needs a fenced pen: place a slaughter spot by hand (Architect > Misc) in a pen with a boomalope. A message warns that other animals that explode are in the same pen.
 
 After a change to the texts, also look at the mod's settings and at the test tools in French: every text has to fit. A unit test already checks that no text is missing.
 
@@ -62,7 +62,7 @@ After a change to the texts, also look at the mod's settings and at the test too
 - **"Do not haul rotten animals urgently"**: on by default. On, a corpse that is already rotten when the animal dies is not marked. Off, rot changes nothing, and the next setting is hidden. It applies to the animals that die from then on. Without Allow Tool, it is greyed out like the checkboxes above it.
 - **"Also cancel urgent hauling when a corpse rots before it is hauled"**: on by default. On, a marked corpse loses its mark when it rots. Off, it keeps it. It applies to the corpses that rot from then on: changing it neither adds nor removes the mark of a corpse that is already rotten. Without Allow Tool, it is greyed out too.
 - **"Slaughter exploding animals safely"**: on by default. Off, exploding animals are slaughtered as in the vanilla game. It applies to the slaughters that start from then on.
-- **"Wait for an available killing spot"**: off by default. Off, an animal is slaughtered where it stands when no killing spot is available. It applies to the slaughters that start from then on.
+- **"Wait for an available slaughter spot"**: off by default. Off, an animal is slaughtered where it stands when no slaughter spot is available. It applies to the slaughters that start from then on.
 - **"Restore the default settings"**: sets every setting of the mod back to its default, at once and without asking.
 - **"Open the test tools"**: opens the window below, after a warning that is only shown once until a save is loaded. It is only shown in development mode, as its tooltip says, and greyed out outside a game with a map.
 

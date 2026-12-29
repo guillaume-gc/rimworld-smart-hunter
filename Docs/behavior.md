@@ -75,7 +75,7 @@ In the vanilla game, a handler slaughters a boomalope or a boomrat like any othe
 
 ### How a slaughter goes
 
-1. If a [killing spot](#killing-spot) is available, the handler brings the animal there. Otherwise, the animal is killed where it stands.
+1. If a [slaughter spot](#slaughter-spot) is available, the handler brings the animal there. Otherwise, the animal is killed where it stands.
 2. The handler gives the animal a fatal cut, which downs it immediately.
 3. The handler and everyone nearby run away, and stay away until the animal is dead. A handler with queued orders also gets away first, and continues with them once the animal is dead.
 4. The animal dies from the cut about 10 in-game minutes later, and explodes.
@@ -84,13 +84,13 @@ The fatal cut does not reduce the meat and leather. It is final: cancelling the 
 
 ### Special cases
 
-- **Animals kept close together**: without a killing spot, the explosion can burn the animals nearby, and make others explode. Animals do not run away, only people do. Use a killing spot to avoid this.
+- **Animals kept close together**: without a slaughter spot, the explosion can burn the animals nearby, and make others explode. Animals do not run away, only people do. Use a slaughter spot to avoid this.
 - **Colonist who is drafted, or following another order from the player**: does not run away.
 - **Toxalope**, which releases toxic gas instead of exploding: slaughtered in the same way.
 
-## Killing spot
+## Slaughter spot
 
-The killing spot is where handlers bring animals to slaughter them. It is optional, free, and placed like a building, from the Misc tab of the Architect menu.
+The slaughter spot is where handlers bring animals to slaughter them. It is optional, free, and placed like a building, from the Misc tab of the Architect menu.
 
 A new spot accepts every animal. Its Animals tab lists them, to choose which ones are killed there. A button selects only the exploding animals.
 
@@ -125,4 +125,4 @@ They are in Options > Mod options > Smart Hunter.
 | Do not haul rotten animals urgently | On | When off, corpses are hauled urgently even when they are rotten. |
 | Also cancel urgent hauling when a corpse rots before it is hauled | On | When off, a corpse that was fresh when it was marked is hauled urgently even once it is rotten. |
 | Slaughter exploding animals safely | On | When off, exploding animals are killed at once, as in the vanilla game. |
-| Wait for an available killing spot | Off | When on, an animal waits while no killing spot that accepts it is available, instead of being slaughtered where it stands. |
+| Wait for an available slaughter spot | Off | When on, an animal waits while no slaughter spot that accepts it is available, instead of being slaughtered where it stands. |

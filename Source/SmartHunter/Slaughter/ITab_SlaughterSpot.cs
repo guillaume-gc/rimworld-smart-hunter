@@ -4,8 +4,8 @@ using Verse;
 
 namespace SmartHunter;
 
-// The tab of a killing spot where the player chooses the animals to kill there, with the same list as the game's pens.
-public class ITab_KillingSpot : ITab
+// The tab of a slaughter spot where the player chooses the animals to kill there, with the same list as the game's pens.
+public class ITab_SlaughterSpot : ITab
 {
     private const float Padding = 10f;
     private const float ButtonHeight = 26f;
@@ -15,7 +15,7 @@ public class ITab_KillingSpot : ITab
 
     private readonly ThingFilterUI.UIState listState = new();
 
-    public ITab_KillingSpot()
+    public ITab_SlaughterSpot()
     {
         size = new Vector2(300f, 480f);
 
@@ -31,7 +31,7 @@ public class ITab_KillingSpot : ITab
 
     protected override void FillTab()
     {
-        if (SelThing is not Building_KillingSpot spot)
+        if (SelThing is not Building_SlaughterSpot spot)
         {
             return;
         }
@@ -41,13 +41,13 @@ public class ITab_KillingSpot : ITab
         Rect rect = new Rect(Vector2.zero, size).ContractedBy(Padding);
         rect.yMin += TopMargin;
         var button = new Rect(rect.x, rect.y, rect.width, ButtonHeight);
-        if (Widgets.ButtonText(button, "SmartHunter.KillingSpot.OnlyExploding".Translate()))
+        if (Widgets.ButtonText(button, "SmartHunter.SlaughterSpot.OnlyExploding".Translate()))
         {
             spot.AcceptOnlyFireAnimals();
         }
 
         rect.yMin = button.yMax + Padding;
-        ThingFilterUI.DoThingFilterConfigWindow(rect, listState, spot.AcceptedAnimals, KillingSpot.EveryAnimal,
+        ThingFilterUI.DoThingFilterConfigWindow(rect, listState, spot.AcceptedAnimals, SlaughterSpot.EveryAnimal,
             forceHideHitPointsConfig: true, forceHideQualityConfig: true, map: spot.Map);
 
         // Only once, not at each box that is ticked.

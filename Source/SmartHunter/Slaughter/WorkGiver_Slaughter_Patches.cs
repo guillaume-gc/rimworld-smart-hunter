@@ -24,7 +24,7 @@ public static class WorkGiver_Slaughter_HasJobOnThing_Patch
         SlaughterRefusal refusal = SlaughterRefusal.AlreadyCut;
         if (!SafeSlaughter.HasFatalCut(animal))
         {
-            KillingSpot.Find(pawn, animal, out refusal);
+            SlaughterSpot.Find(pawn, animal, out refusal);
         }
 
         if (refusal == SlaughterRefusal.None)
@@ -51,7 +51,7 @@ public static class WorkGiver_Slaughter_HasJobOnThing_Patch
     };
 }
 
-// Slaughters exploding animals with a fatal cut, and brings animals to a killing spot if one accepts them. Any other
+// Slaughters exploding animals with a fatal cut, and brings animals to a slaughter spot if one accepts them. Any other
 // slaughter stays the vanilla one.
 [HarmonyPatch(typeof(WorkGiver_Slaughter), nameof(WorkGiver_Slaughter.JobOnThing))]
 public static class WorkGiver_Slaughter_JobOnThing_Patch
@@ -64,7 +64,7 @@ public static class WorkGiver_Slaughter_JobOnThing_Patch
             return;
         }
 
-        Building_KillingSpot spot = KillingSpot.Find(pawn, animal, out SlaughterRefusal refusal);
+        Building_SlaughterSpot spot = SlaughterSpot.Find(pawn, animal, out SlaughterRefusal refusal);
         if (refusal != SlaughterRefusal.None)
         {
             // Only when another mod asks for the job without checking first that there is one.

@@ -6,7 +6,7 @@ using Verse;
 namespace SmartHunter;
 
 // The spot that the player places, with the animals that it accepts: all of them at first.
-public class Building_KillingSpot : Building
+public class Building_SlaughterSpot : Building
 {
     private ThingFilter acceptedAnimals = new();
 
@@ -19,7 +19,7 @@ public class Building_KillingSpot : Building
     {
         get
         {
-            foreach (ThingDef def in KillingSpot.FireAnimals)
+            foreach (ThingDef def in SlaughterSpot.FireAnimals)
             {
                 if (acceptedAnimals.Allows(def))
                 {
@@ -35,7 +35,7 @@ public class Building_KillingSpot : Building
     public override void PostMake()
     {
         base.PostMake();
-        acceptedAnimals.CopyAllowancesFrom(KillingSpot.EveryAnimal);
+        acceptedAnimals.CopyAllowancesFrom(SlaughterSpot.EveryAnimal);
     }
 
     public override void ExposeData()
@@ -47,7 +47,7 @@ public class Building_KillingSpot : Building
     public void AcceptOnlyFireAnimals()
     {
         acceptedAnimals.SetDisallowAll();
-        foreach (ThingDef def in KillingSpot.FireAnimals)
+        foreach (ThingDef def in SlaughterSpot.FireAnimals)
         {
             acceptedAnimals.SetAllow(def, allow: true);
         }
@@ -64,12 +64,12 @@ public class Building_KillingSpot : Building
 
         if (IsInPenOfFireAnimals())
         {
-            Warn("SmartHunter.KillingSpot.InPen".Translate());
+            Warn("SmartHunter.SlaughterSpot.InPen".Translate());
         }
 
         if (IsNearSomethingFlammable())
         {
-            Warn("SmartHunter.KillingSpot.NearFlammable".Translate());
+            Warn("SmartHunter.SlaughterSpot.NearFlammable".Translate());
         }
     }
 
@@ -85,7 +85,7 @@ public class Building_KillingSpot : Building
             if (region != null && pen is { Enclosed: true } && pen.ContainsConnectedRegion(region))
             {
                 return Map.mapPawns.AllPawnsSpawned.Any(animal =>
-                    KillingSpot.FireAnimals.Contains(animal.def) && pen.ContainsConnectedRegion(animal.GetRegion()));
+                    SlaughterSpot.FireAnimals.Contains(animal.def) && pen.ContainsConnectedRegion(animal.GetRegion()));
             }
         }
 
@@ -95,7 +95,7 @@ public class Building_KillingSpot : Building
     // Walls stop the explosion.
     private bool IsNearSomethingFlammable()
     {
-        foreach (IntVec3 cell in GenRadial.RadialCellsAround(Position, KillingSpotDecision.BlastRadius, useCenter: true))
+        foreach (IntVec3 cell in GenRadial.RadialCellsAround(Position, SlaughterSpotDecision.BlastRadius, useCenter: true))
         {
             if (cell.InBounds(Map)
                 && FireUtility.ChanceToStartFireIn(cell, Map) > 0f

@@ -7,7 +7,7 @@ using Verse.Sound;
 
 namespace SmartHunter;
 
-// Slaughters an animal as the vanilla game does, with two differences. If a killing spot accepts the animal, the handler
+// Slaughters an animal as the vanilla game does, with two differences. If a slaughter spot accepts the animal, the handler
 // brings it there first. An exploding animal gets a fatal cut instead of being killed. A handler with queued orders then
 // gets away before following them, because colonists do not run away while they follow an order.
 //
@@ -31,7 +31,7 @@ public class JobDriver_SmartSlaughter : JobDriver_RopeToDestination
 
     private bool IsGettingAway => job.GetTarget(SafeCell).IsValid;
 
-    public static void UseSpot(Job job, Building_KillingSpot spot)
+    public static void UseSpot(Job job, Building_SlaughterSpot spot)
     {
         job.SetTarget(Spot, spot);
 
@@ -90,7 +90,7 @@ public class JobDriver_SmartSlaughter : JobDriver_RopeToDestination
             ? !job.ignoreDesignations && !Victim.ShouldBeSlaughtered()
             : pawn.carryTracker.CarriedThing != Victim;
 
-    private bool IsSpotLost() => UsesSpot && !(job.GetTarget(Spot).Thing is Building_KillingSpot { Spawned: true } spot && spot.Accepts(Victim));
+    private bool IsSpotLost() => UsesSpot && !(job.GetTarget(Spot).Thing is Building_SlaughterSpot { Spawned: true } spot && spot.Accepts(Victim));
 
     // At the animal's pace, as the game does. The rope breaks when the animal cannot follow: the job then ends.
     private Toil LeadToSpot()

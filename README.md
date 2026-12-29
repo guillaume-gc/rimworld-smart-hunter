@@ -6,7 +6,7 @@ Makes hunting and slaughtering in RimWorld smarter. Each feature can be turned o
 - **Let a downed prey die from blood loss.** Off by default. Hunters do not come back to kill a downed prey when its wounds are enough to kill it.
 - **Haul corpses urgently.** With [Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485), the corpses of animals are hauled before other work, so they are less likely to rot where they died.
 - **Slaughter exploding animals safely.** Boomalopes and boomrats explode a few minutes after the handler's cut, so that everyone has time to get away.
-- **Choose where animals are slaughtered.** Place a killing spot, and handlers bring the animals there.
+- **Choose where animals are slaughtered.** Place a slaughter spot, and handlers bring the animals there.
 
 [Docs/behavior.md](Docs/behavior.md) describes how each feature works, its special cases and its settings.
 
@@ -55,7 +55,7 @@ If the game was running, restart it.
 
 ## Use of AI
 
-This mod was written with the help of an AI assistant. The code has been reviewed by its author, and is checked by automated tests and by [tests in game](Docs/test-results.md). The icon of the killing spot was also made with it.
+This mod was written with the help of an AI assistant. The code has been reviewed by its author, and is checked by automated tests and by [tests in game](Docs/test-results.md). The icon of the slaughter spot was also made with it.
 
 ## License
 

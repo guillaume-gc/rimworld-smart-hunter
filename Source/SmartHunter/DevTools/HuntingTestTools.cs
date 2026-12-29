@@ -71,7 +71,7 @@ public static class HuntingTestTools
         SlaughteredAnimal,
     }
 
-    // Removes what could keep a test from running: what the tools added, the wild animals, the killing spots, the fires, the
+    // Removes what could keep a test from running: what the tools added, the wild animals, the slaughter spots, the fires, the
     // time of day, and the wounds, mental states and schedules of the colonists. Then applies the mod's default settings, without changing the
     // player's, and sets up the hunters. Returns false, after telling the player why, when there is no hunter.
     public static bool Reset(Map map, bool showResult = false)
@@ -90,7 +90,7 @@ public static class HuntingTestTools
         GivenItems.Clear();
         NeutralizedPrey.Clear();
         RemoveWildAnimals(map);
-        DestroyAll(map, SmartHunterDefOf.SmartHunter_KillingSpot);
+        DestroyAll(map, SmartHunterDefOf.SmartHunter_SlaughterSpot);
 
         // The explosion of an animal can start some. This includes the fires on creatures.
         DestroyAll(map, ThingDefOf.Fire);
@@ -112,9 +112,9 @@ public static class HuntingTestTools
     public static IEnumerable<Pawn> Hunters(Map map) =>
         map.mapPawns.FreeColonistsSpawned.Where(colonist => !colonist.WorkTypeIsDisabled(WorkTypeDefOf.Hunting));
 
-    // Places a killing spot between the hunters and the animals, and removes the plants around it, so that the fire is soon
+    // Places a slaughter spot between the hunters and the animals, and removes the plants around it, so that the fire is soon
     // out.
-    public static void PlaceKillingSpot(Map map)
+    public static void PlaceSlaughterSpot(Map map)
     {
         IntVec3 root = Hunters(map).FirstOrDefault()?.Position ?? map.Center;
         if (!CellFinder.TryFindRandomCellNear(root, map, MaxSpotDistance,
@@ -126,7 +126,7 @@ public static class HuntingTestTools
             spotCell = root;
         }
 
-        foreach (IntVec3 cell in GenRadial.RadialCellsAround(spotCell, KillingSpotDecision.BlastRadius, useCenter: true))
+        foreach (IntVec3 cell in GenRadial.RadialCellsAround(spotCell, SlaughterSpotDecision.BlastRadius, useCenter: true))
         {
             if (cell.InBounds(map))
             {
@@ -134,15 +134,15 @@ public static class HuntingTestTools
             }
         }
 
-        Thing spot = ThingMaker.MakeThing(SmartHunterDefOf.SmartHunter_KillingSpot);
+        Thing spot = ThingMaker.MakeThing(SmartHunterDefOf.SmartHunter_SlaughterSpot);
         spot.SetFactionDirect(Faction.OfPlayer);
         GenSpawn.Spawn(spot, spotCell, map);
     }
 
-    // Next to the killing spot: something that an explosion could burn.
-    public static void PlaceWoodNearKillingSpot(Map map)
+    // Next to the slaughter spot: something that an explosion could burn.
+    public static void PlaceWoodNearSlaughterSpot(Map map)
     {
-        Thing spot = map.listerThings.ThingsOfDef(SmartHunterDefOf.SmartHunter_KillingSpot).First();
+        Thing spot = map.listerThings.ThingsOfDef(SmartHunterDefOf.SmartHunter_SlaughterSpot).First();
         Thing wood = ThingMaker.MakeThing(ThingDefOf.WoodLog);
         GivenItems.Add(wood);
         GenPlace.TryPlaceThing(wood, spot.Position + IntVec3.East, map, ThingPlaceMode.Near);

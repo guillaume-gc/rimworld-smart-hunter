@@ -69,9 +69,9 @@ public static class GameValueCheck
 
         MethodInfo explode = AccessTools.Method(
             typeof(DeathActionWorker_BigExplosion), nameof(DeathActionWorker_BigExplosion.PawnDied));
-        if (!UsesNumber(explode, KillingSpotDecision.BlastRadius))
+        if (!UsesNumber(explode, SlaughterSpotDecision.BlastRadius))
         {
-            yield return $"radius of the largest explosion of an animal, expected {KillingSpotDecision.BlastRadius}";
+            yield return $"radius of the largest explosion of an animal, expected {SlaughterSpotDecision.BlastRadius}";
         }
     }
 

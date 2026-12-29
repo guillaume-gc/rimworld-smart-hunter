@@ -59,11 +59,11 @@ Names that belong to the game, such as `Severity`, `lethalSeverity` or `setMax`,
 | handler | The colonist who slaughters an animal of the colony. | hunter, for a slaughter |
 | exploding animal | An animal that explodes when it dies, such as a boomalope or a boomrat. | explosive animal |
 | fatal cut | The wound that the handler gives to an exploding animal: it downs the animal at once, and kills it a little later. | lethal wound |
-| killing spot | The place, chosen by the player, where handlers bring the animals it accepts to kill them. | slaughter spot, safe spot |
+| slaughter spot | The place, chosen by the player, where handlers bring the animals it accepts to kill them. | killing spot, safe spot |
 | blast radius | How far the largest explosion of an animal reaches: 4.9 cells. In UI text: "near the spot". | |
 | safe distance | How far everyone runs from an animal that is about to explode: 9 cells. | |
-| accept | Said of a killing spot: the player chose to have this animal killed there. | allow |
-| available | Said of a killing spot where an animal can be brought and killed now. | free |
+| accept | Said of a slaughter spot: the player chose to have this animal killed there. | allow |
+| available | Said of a slaughter spot where an animal can be brought and killed now. | free |
 
 ## Groups of animals
 

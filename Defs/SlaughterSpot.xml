@@ -2,12 +2,12 @@
 <Defs>
   <!-- Modelled on the game's caravan hitching spot. -->
   <ThingDef ParentName="BuildingBase">
-    <defName>SmartHunter_KillingSpot</defName>
-    <thingClass>SmartHunter.Building_KillingSpot</thingClass>
-    <label>killing spot</label>
+    <defName>SmartHunter_SlaughterSpot</defName>
+    <thingClass>SmartHunter.Building_SlaughterSpot</thingClass>
+    <label>slaughter spot</label>
     <description>Handlers bring the animals to slaughter to this spot. Choose which animals in its Animals tab. The circle shows how far the explosion of a boomalope reaches: if you kill animals that explode here, keep everything that can burn out of it.</description>
     <graphicData>
-      <texPath>SmartHunter/KillingSpot</texPath>
+      <texPath>SmartHunter/SlaughterSpot</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <altitudeLayer>FloorEmplacement</altitudeLayer>
@@ -20,13 +20,13 @@
     <designationCategory>Misc</designationCategory>
     <uiOrder>2011</uiOrder>
     <passability>Standable</passability>
-    <!-- The largest explosion of an animal: KillingSpotDecision.BlastRadius. -->
+    <!-- The largest explosion of an animal: SlaughterSpotDecision.BlastRadius. -->
     <specialDisplayRadius>4.9</specialDisplayRadius>
     <placeWorkers>
-      <li>SmartHunter.PlaceWorker_KillingSpot</li>
+      <li>SmartHunter.PlaceWorker_SlaughterSpot</li>
     </placeWorkers>
     <inspectorTabs>
-      <li>SmartHunter.ITab_KillingSpot</li>
+      <li>SmartHunter.ITab_SlaughterSpot</li>
     </inspectorTabs>
     <building>
       <sowTag>SupportPlantsOnly</sowTag>

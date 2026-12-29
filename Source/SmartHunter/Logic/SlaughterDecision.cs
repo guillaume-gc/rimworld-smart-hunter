@@ -6,7 +6,7 @@ public enum SlaughterRefusal
     None,
     AlreadyCut,
 
-    // The killing spot is not available.
+    // The slaughter spot is not available.
     SpotReserved,
     SpotHoldsCorpse,
     SpotNearFire,
@@ -15,7 +15,7 @@ public enum SlaughterRefusal
 public static class SlaughterDecision
 {
     // In cells. Copied from the game: how far colonists run from something about to explode. It is more than the blast
-    // radius: see KillingSpotDecision.
+    // radius: see SlaughterSpotDecision.
     public const float SafeDistance = 9f;
 
     public static bool UsesFatalCut(bool isEnabled, bool isExploding) => isEnabled && isExploding;

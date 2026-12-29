@@ -2,9 +2,9 @@
 
 namespace SmartHunter.Logic;
 
-// What the decision needs to know about a killing spot, for one handler and one animal. Each member is only read when the
+// What the decision needs to know about a slaughter spot, for one handler and one animal. Each member is only read when the
 // decision needs it, the cheapest first.
-public interface IKillingSpotSituation
+public interface ISlaughterSpotSituation
 {
     // By another handler, or for an animal that is about to explode on it.
     bool IsReserved { get; }
@@ -14,7 +14,7 @@ public interface IKillingSpotSituation
     bool IsNearFire { get; }
 }
 
-public static class KillingSpotDecision
+public static class SlaughterSpotDecision
 {
     // In cells. Copied from the game: the largest explosion of an animal.
     public const float BlastRadius = 4.9f;
@@ -22,7 +22,7 @@ public static class KillingSpotDecision
     // Why the spot is not available, if there is a reason. isExploding is about the animal to kill. Generic so that a struct
     // situation is not boxed.
     public static SlaughterRefusal Refusal<TSituation>(TSituation situation, bool isExploding)
-        where TSituation : IKillingSpotSituation
+        where TSituation : ISlaughterSpotSituation
     {
         if (situation.IsReserved)
         {
@@ -40,7 +40,7 @@ public static class KillingSpotDecision
 }
 
 // Finds the closest available spot among those that the handler can reach. A struct, so that a search allocates nothing.
-public struct KillingSpotSearch<TSpot>
+public struct SlaughterSpotSearch<TSpot>
     where TSpot : class
 {
     private float closestDistance;

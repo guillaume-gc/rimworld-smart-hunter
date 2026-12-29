@@ -47,7 +47,7 @@ public static class HuntingTests
     // Hours until a prey that is already downed dies.
     private const float DeadSoon = 1f;
 
-    // Long enough for a colonist to bring another animal to the killing spot first.
+    // Long enough for a colonist to bring another animal to the slaughter spot first.
     private const float DeadLater = 6f;
 
     // Long enough to see the animal alive: 1 second at normal speed.
@@ -164,26 +164,26 @@ public static class HuntingTests
             map => Begin(map, PreyState.Healthy, role: AnimalRole.SlaughteredAnimal, kindName: ExplodingAnimal,
                 slaughterSafely: false)),
 
-        new("SmartHunter.Test.KillingSpot", "SmartHunter.Test.KillingSpot.Expected",
+        new("SmartHunter.Test.SlaughterSpot", "SmartHunter.Test.SlaughterSpot.Expected",
             map => Begin(map, PreyState.Healthy, role: AnimalRole.SlaughteredAnimal, kindName: ExplodingAnimal,
-                withKillingSpot: true, waitForKillingSpot: true, otherAnimal: PreyState.Healthy)),
+                withSlaughterSpot: true, waitForSlaughterSpot: true, otherAnimal: PreyState.Healthy)),
 
         // One animal is led to the spot, and the other one is carried. Both are killed as in the vanilla game.
-        new("SmartHunter.Test.OrdinaryKillingSpot", "SmartHunter.Test.OrdinaryKillingSpot.Expected",
+        new("SmartHunter.Test.OrdinarySlaughterSpot", "SmartHunter.Test.OrdinarySlaughterSpot.Expected",
             map => Begin(map, PreyState.Healthy, DeadLater, role: AnimalRole.SlaughteredAnimal,
-                withKillingSpot: true, waitForKillingSpot: true, otherAnimal: PreyState.DownedBleedingOut)),
+                withSlaughterSpot: true, waitForSlaughterSpot: true, otherAnimal: PreyState.DownedBleedingOut)),
 
         // Paused, so that the player can choose the animals of the spot before the slaughter.
-        new("SmartHunter.Test.KillingSpotChoice", "SmartHunter.Test.KillingSpotChoice.Expected",
+        new("SmartHunter.Test.SlaughterSpotChoice", "SmartHunter.Test.SlaughterSpotChoice.Expected",
             map =>
             {
                 if (!Begin(map, PreyState.Healthy, role: AnimalRole.SlaughteredAnimal, waitForOrder: true,
-                        withKillingSpot: true))
+                        withSlaughterSpot: true))
                 {
                     return false;
                 }
 
-                PlaceWoodNearKillingSpot(map);
+                PlaceWoodNearSlaughterSpot(map);
                 return true;
             }),
     ];
@@ -271,8 +271,8 @@ public static class HuntingTests
         bool slaughterSafely = SmartHunterSettings.DefaultSlaughterSafely,
         string kindName = null,
         bool waitForOrder = false,
-        bool withKillingSpot = false,
-        bool waitForKillingSpot = SmartHunterSettings.DefaultWaitForKillingSpot,
+        bool withSlaughterSpot = false,
+        bool waitForSlaughterSpot = SmartHunterSettings.DefaultWaitForSlaughterSpot,
         PreyState? otherAnimal = null)
     {
         if (!Reset(map))
@@ -283,7 +283,7 @@ public static class HuntingTests
         SmartHunterMod.Settings.LeaveDownedPrey = leaveDownedPrey;
         SmartHunterMod.Settings.UrgentHaulingGroups = urgentHaulingGroups;
         SmartHunterMod.Settings.SlaughterSafely = slaughterSafely;
-        SmartHunterMod.Settings.WaitForKillingSpot = waitForKillingSpot;
+        SmartHunterMod.Settings.WaitForSlaughterSpot = waitForSlaughterSpot;
         if (waitForOrder)
         {
             // Before the prey is there: a hunter who is no longer drafted looks for work at once, and would hunt it.
@@ -291,9 +291,9 @@ public static class HuntingTests
             Find.TickManager.Pause();
         }
 
-        if (withKillingSpot)
+        if (withSlaughterSpot)
         {
-            PlaceKillingSpot(map);
+            PlaceSlaughterSpot(map);
         }
 
         if (role == AnimalRole.SlaughteredAnimal)

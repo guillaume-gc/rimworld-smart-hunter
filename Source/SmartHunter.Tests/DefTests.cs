@@ -49,10 +49,10 @@ public partial class DefTests
 
     // The circle that the player sees.
     [Fact]
-    public void KillingSpot_ShowsTheBlastRadius()
+    public void SlaughterSpot_ShowsTheBlastRadius()
     {
         string radius = Defs.Descendants("specialDisplayRadius").Single().Value;
-        Assert.Equal(KillingSpotDecision.BlastRadius, float.Parse(radius, CultureInfo.InvariantCulture));
+        Assert.Equal(SlaughterSpotDecision.BlastRadius, float.Parse(radius, CultureInfo.InvariantCulture));
     }
 
     private static string[] Files(string folder, string pattern) =>

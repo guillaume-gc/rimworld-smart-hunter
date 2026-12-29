@@ -7,8 +7,8 @@ using Verse.AI;
 
 namespace SmartHunter;
 
-// Connects the killing spot decision in SmartHunter.Logic to the game: finds the spot where a handler brings an animal.
-public static class KillingSpot
+// Connects the slaughter spot decision in SmartHunter.Logic to the game: finds the spot where a handler brings an animal.
+public static class SlaughterSpot
 {
     // Every animal that a spot can accept: those listed in its tab.
     public static readonly ThingFilter EveryAnimal = FilterOf(DefDatabase<ThingDef>.AllDefs.Where(def =>
@@ -21,25 +21,25 @@ public static class KillingSpot
 
     // The closest available spot that accepts this animal. Without one, null: the animal is killed where it stands, unless
     // there is a reason to wait.
-    public static Building_KillingSpot Find(Pawn handler, Pawn animal, out SlaughterRefusal refusal)
+    public static Building_SlaughterSpot Find(Pawn handler, Pawn animal, out SlaughterRefusal refusal)
     {
-        List<Thing> spots = animal.Map.listerThings.ThingsOfDef(SmartHunterDefOf.SmartHunter_KillingSpot);
-        var search = new KillingSpotSearch<Building_KillingSpot>();
+        List<Thing> spots = animal.Map.listerThings.ThingsOfDef(SmartHunterDefOf.SmartHunter_SlaughterSpot);
+        var search = new SlaughterSpotSearch<Building_SlaughterSpot>();
         for (int i = 0; i < spots.Count; i++)
         {
-            if (spots[i] is Building_KillingSpot spot && spot.Accepts(animal) && CanBringTo(spot, handler, animal))
+            if (spots[i] is Building_SlaughterSpot spot && spot.Accepts(animal) && CanBringTo(spot, handler, animal))
             {
                 search.Add(spot, spot.Position.DistanceTo(animal.Position), Refusal(spot, handler, animal));
             }
         }
 
-        refusal = search.ReasonToWait(SmartHunterMod.Settings.WaitForKillingSpot);
+        refusal = search.ReasonToWait(SmartHunterMod.Settings.WaitForSlaughterSpot);
         return search.Spot;
     }
 
     // Why the handler cannot kill this animal on this spot now, if there is a reason.
-    private static SlaughterRefusal Refusal(Building_KillingSpot spot, Pawn handler, Pawn animal) =>
-        KillingSpotDecision.Refusal(new Situation(spot, handler), SafeSlaughter.IsExploding(animal.RaceProps));
+    private static SlaughterRefusal Refusal(Building_SlaughterSpot spot, Pawn handler, Pawn animal) =>
+        SlaughterSpotDecision.Refusal(new Situation(spot, handler), SafeSlaughter.IsExploding(animal.RaceProps));
 
     private static ThingFilter FilterOf(IEnumerable<ThingDef> defs)
     {
@@ -92,7 +92,7 @@ public static class KillingSpot
         List<Thing> fires = spot.Map.listerThings.ThingsOfDef(ThingDefOf.Fire);
         for (int i = 0; i < fires.Count; i++)
         {
-            if (fires[i].Position.InHorDistOf(spot.Position, KillingSpotDecision.BlastRadius))
+            if (fires[i].Position.InHorDistOf(spot.Position, SlaughterSpotDecision.BlastRadius))
             {
                 return true;
             }
@@ -101,13 +101,13 @@ public static class KillingSpot
         return false;
     }
 
-    private readonly struct Situation(Building_KillingSpot spot, Pawn handler) : IKillingSpotSituation
+    private readonly struct Situation(Building_SlaughterSpot spot, Pawn handler) : ISlaughterSpotSituation
     {
         // A forced slaughter does not take the spot from another handler either.
         public bool IsReserved => !handler.CanReserve(spot) || HoldsDyingAnimal(spot);
 
-        public bool HoldsCorpse => KillingSpot.HoldsCorpse(spot);
+        public bool HoldsCorpse => SlaughterSpot.HoldsCorpse(spot);
 
-        public bool IsNearFire => KillingSpot.IsNearFire(spot);
+        public bool IsNearFire => SlaughterSpot.IsNearFire(spot);
     }
 }

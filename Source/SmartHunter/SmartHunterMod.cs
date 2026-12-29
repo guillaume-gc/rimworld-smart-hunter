@@ -62,8 +62,8 @@ public class SmartHunterMod : Mod
 
         listing.CheckboxLabeled("SmartHunter.SlaughterSafely".Translate(), ref Settings.SlaughterSafely,
             "SmartHunter.SlaughterSafely.Tooltip".Translate());
-        listing.CheckboxLabeled("SmartHunter.WaitForKillingSpot".Translate(), ref Settings.WaitForKillingSpot,
-            "SmartHunter.WaitForKillingSpot.Tooltip".Translate());
+        listing.CheckboxLabeled("SmartHunter.WaitForSlaughterSpot".Translate(), ref Settings.WaitForSlaughterSpot,
+            "SmartHunter.WaitForSlaughterSpot.Tooltip".Translate());
         listing.GapLine();
 
         if (listing.ButtonText("SmartHunter.RestoreDefaults".Translate()))

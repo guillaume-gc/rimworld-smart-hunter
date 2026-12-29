@@ -21,7 +21,7 @@ These two always come first. When another convention conflicts with them, they w
 - Know how often the code runs. Treat as a hot path anything that runs every tick, for every job, or for each creature when a colonist looks for work. For example:
   - The conditions added to a job, checked every tick for every hunter, and `Hediff_FatalCut.TickInterval`.
   - The patch of `JobDriver.SetupToils`, which runs for every job in the game.
-  - The patches of `HasJobOnThing`, for hunting and for slaughter, and what they call, such as `KillingSpot.Find`.
+  - The patches of `HasJobOnThing`, for hunting and for slaughter, and what they call, such as `SlaughterSpot.Find`.
 - In a hot path, do not allocate memory: no LINQ, no boxing, no string building, no closure created on each call. Check the cheapest conditions first, and return as soon as the answer is known.
 - Compute once, at startup, what does not change during a game, such as values read from defs.
 - Read values from the game rather than copying them. When a value has to be copied, add it to `GameValueCheck`, which warns at startup if the game changes it.
