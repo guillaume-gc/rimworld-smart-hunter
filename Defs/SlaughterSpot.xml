@@ -5,7 +5,7 @@
     <defName>SmartHunter_SlaughterSpot</defName>
     <thingClass>SmartHunter.Building_SlaughterSpot</thingClass>
     <label>slaughter spot</label>
-    <description>Handlers bring the animals to slaughter to this spot. Choose which animals in its Animals tab. The circle shows how far the explosion of a boomalope reaches: if you kill animals that explode here, keep everything that can burn out of it.</description>
+    <description>Handlers bring animals here to slaughter them.\n\nThe circle shows the biggest explosion radius of a vanilla animal when killed (boomalope). Anything inside it that can burn could catch fire.</description>
     <graphicData>
       <texPath>SmartHunter/SlaughterSpot</texPath>
       <graphicClass>Graphic_Single</graphicClass>
