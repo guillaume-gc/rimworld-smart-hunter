@@ -139,15 +139,6 @@ public static class HuntingTestTools
         GenSpawn.Spawn(spot, spotCell, map);
     }
 
-    // Next to the slaughter spot: something that an explosion could burn.
-    public static void PlaceWoodNearSlaughterSpot(Map map)
-    {
-        Thing spot = map.listerThings.ThingsOfDef(SmartHunterDefOf.SmartHunter_SlaughterSpot).First();
-        Thing wood = ThingMaker.MakeThing(ThingDefOf.WoodLog);
-        GivenItems.Add(wood);
-        GenPlace.TryPlaceThing(wood, spot.Position + IntVec3.East, map, ThingPlaceMode.Near);
-    }
-
     // So that the hunters also slaughter without an order. After hunting, which the other tests need first.
     public static void EnableHandling(Map map)
     {

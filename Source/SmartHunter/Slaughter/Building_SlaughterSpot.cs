@@ -14,24 +14,6 @@ public class Building_SlaughterSpot : Building
 
     public bool Accepts(Pawn animal) => acceptedAnimals.Allows(animal.def);
 
-    // How many of the accepted animals can start a fire by exploding.
-    public int AcceptedFireAnimalCount
-    {
-        get
-        {
-            int count = 0;
-            foreach (ThingDef def in SlaughterSpot.FireAnimals)
-            {
-                if (acceptedAnimals.Allows(def))
-                {
-                    count++;
-                }
-            }
-
-            return count;
-        }
-    }
-
     // Not called when a save is loaded.
     public override void PostMake()
     {
@@ -54,15 +36,10 @@ public class Building_SlaughterSpot : Building
         }
     }
 
-    // Tells the player what makes this place dangerous for the exploding animals that it accepts. To be called when the spot
-    // is placed, and when the player adds some.
+    // Tells the player what makes this place dangerous for exploding animals. To be called when the spot is placed: it then
+    // accepts every animal.
     public void WarnAboutExplosions()
     {
-        if (AcceptedFireAnimalCount == 0)
-        {
-            return;
-        }
-
         if (IsInPenOfFireAnimals())
         {
             Warn("SmartHunter.SlaughterSpot.InPen".Translate());

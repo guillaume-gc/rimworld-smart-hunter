@@ -186,17 +186,8 @@ public static class HuntingTests
 
         // Paused, so that the player can choose the animals of the spot before the slaughter.
         new("SmartHunter.Test.SlaughterSpotChoice", "SmartHunter.Test.SlaughterSpotChoice.Expected",
-            map =>
-            {
-                if (!Begin(map, PreyState.Healthy, role: AnimalRole.SlaughteredAnimal, waitForOrder: true,
-                        withSlaughterSpot: true))
-                {
-                    return false;
-                }
-
-                PlaceWoodNearSlaughterSpot(map);
-                return true;
-            }),
+            map => Begin(map, PreyState.Healthy, role: AnimalRole.SlaughteredAnimal, waitForOrder: true,
+                withSlaughterSpot: true)),
     ];
 
     private static HuntingTest pendingTest;

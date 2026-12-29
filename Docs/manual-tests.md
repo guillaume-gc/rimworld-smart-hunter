@@ -39,13 +39,13 @@ In a creature's Health tab, the game only shows the time until death, which is m
 14. **Exploding animal: setting off.** As test 12, but the setting "Slaughter exploding animals safely" is turned off: the colonist kills the boomalope at once, as in the vanilla game, and is caught in the explosion.
 15. **Slaughter spot.** The setting "Wait for an available slaughter spot" is turned on. Two boomalopes of the colony are to be slaughtered, and a slaughter spot is placed nearby. A colonist leads one of them to the spot on a rope, gives it a fatal cut there, and runs away. After the explosion, right-click the other one with a colonist selected: it cannot be slaughtered while something burns near the spot, and the menu says why.
 16. **Slaughter spot: ordinary animals.** As test 15, with two elk, one of them downed. A colonist leads the healthy one to the spot and kills it at once, as in the vanilla game, without running away. Only then, a colonist carries the downed one to the spot and kills it there too. No letter is sent.
-17. **Slaughter spot: choice of animals.** An elk of the colony is to be slaughtered, a slaughter spot is placed nearby with wood next to it, and the game is paused. This test checks the Animals tab, so make the choice yourself. In the tab, click "Only exploding animals": a message warns about burnable materials. Untick the boomalope, then tick it again: the warning flashes, or comes back if it was gone. Save, then load that save: only the exploding animals are still selected. Unpause: a colonist kills the elk where it stands, not on the spot.
+17. **Slaughter spot: choice of animals.** An elk of the colony is to be slaughtered, a slaughter spot is placed nearby, and the game is paused. This test checks the Animals tab, so make the choice yourself. In the tab, click "Only exploding animals". Save, then load that save: only the exploding animals are still selected. Unpause: a colonist kills the elk where it stands, not on the spot.
 
 Tests 4, 10 and 11 need Allow Tool. When a corpse is not marked, a colonist may still haul it, as in the vanilla game.
 
 No button tests the checkboxes themselves, because the tests use their own settings. With Allow Tool enabled, restore the default settings, change every setting of the mod, starting from the bottom because some settings hide others, then restart the game: each one is as you left it. "Restore the default settings" then sets them all back.
 
-No button tests the warning about pens, which needs a fenced pen: place a slaughter spot by hand (Architect > Misc) in a pen with a boomalope. A message warns that other animals that explode are in the same pen.
+No button tests the warnings of the slaughter spot, which are shown when it is placed by hand: place one (Architect > Misc) in a fenced pen with a boomalope and some wood. Messages warn that animals that explode are in the same pen, and that there are burnable materials nearby.
 
 After a change to the texts, also look at the mod's settings and at the test tools in French: every text has to fit. A unit test already checks that no text is missing.
 

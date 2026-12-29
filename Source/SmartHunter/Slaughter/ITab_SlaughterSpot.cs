@@ -43,18 +43,10 @@ public class ITab_SlaughterSpot : ITab
         if (Widgets.ButtonText(button, "SmartHunter.SlaughterSpot.OnlyExploding".Translate()))
         {
             spot.AcceptOnlyFireAnimals();
-            spot.WarnAboutExplosions();
         }
 
         rect.yMin = button.yMax + Padding;
-        int fireAnimalsBefore = spot.AcceptedFireAnimalCount;
         ThingFilterUI.DoThingFilterConfigWindow(rect, listState, spot.AcceptedAnimals, SlaughterSpot.EveryAnimal,
             forceHideHitPointsConfig: true, forceHideQualityConfig: true, map: spot.Map);
-
-        // The game does not repeat a message that is still on screen.
-        if (spot.AcceptedFireAnimalCount > fireAnimalsBefore)
-        {
-            spot.WarnAboutExplosions();
-        }
     }
 }
