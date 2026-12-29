@@ -15,6 +15,10 @@ public static class UrgentHauling
 
     internal static bool IsActive => HaulUrgently != null;
 
+    // For the test tools. A corpse that a colonist carries keeps its mark.
+    internal static bool IsMarked(Corpse corpse) =>
+        IsActive && corpse.MapHeld?.designationManager.DesignationOn(corpse, HaulUrgently) != null;
+
     // To be called before the creature dies: the game then removes its hunting designation.
     internal static bool ShouldMarkCorpseOf(Pawn creature)
     {
