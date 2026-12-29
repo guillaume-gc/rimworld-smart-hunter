@@ -1,11 +1,11 @@
 # CLAUDE.md
 
-Smart Hunter is a RimWorld mod that makes hunting and slaughtering smarter, with features that can each be turned off. Its principles and its expected behaviour are described in `README.md`.
+Smart Hunter is a RimWorld mod that makes hunting and slaughtering smarter, with features that can each be turned off. Its principles are described in `README.md`, and its expected behavior in `Docs/behavior.md`.
 
 ## Rules
 
 - Before proposing or adding a feature, check that it fits the "Philosophy" section of `README.md`. If it does not, say so first.
-- Only implement what the "Behaviour" section of `README.md` describes. Items under "Ideas for later" are not in scope until the user moves them. When the user asks for a new behaviour, update that section in the same change.
+- Only implement what `Docs/behavior.md` describes. Items under "Ideas for later" in `README.md` are not in scope until the user moves them. When the user asks for a new behavior, update that file in the same change.
 - Keep it simple (KISS): choose the simplest solution that meets the need, for the player as well as in the code.
   - Each rule, setting or special case makes the mod harder to understand and to maintain: only add one when nothing simpler meets the need.
   - Reuse what the game, or a mod that the feature already relies on, provides before making something new: its jobs, designations, UI and textures. For example, people run away from a fatal cut with the game's own reaction to grenades, and corpses are hauled urgently with Allow Tool's designation.
@@ -50,7 +50,8 @@ These two always come first. When another convention conflicts with them, they w
 - Name a class after what it does. In `Logic/`, the class that holds the rules of a feature ends with `Decision` (`UrgentHaulingDecision`). The class that connects it to the game is named after the feature, without `Rules` (`UrgentHauling`).
 - A text shown to the player says what the problem is and what it can lead to, in one or two short sentences, without explaining how the mod works.
 - Apply every change to the texts of `Languages/` to both English and French, in the same commit: a text that is added, reworded or removed in one is also added, reworded or removed in the other.
-- Keep `README.md` to what players need to know: what the mod does, its rules and special cases, and what each setting changes. Leave out minor details of any part of the mod, such as the version shown in the settings, or a button that is greyed out: when they need checking in game, they belong in `Docs/manual-tests.md`.
+- Keep `README.md` short: what the mod does, in a sentence or two for each feature, and what players need to know before installing it. The rules, special cases and settings of each feature go in `Docs/behavior.md`.
+- Leave minor details out of both, such as the version shown in the settings, or a button that is greyed out: when they need checking in game, they belong in `Docs/manual-tests.md`.
 - Split calculations that combine several concepts into explaining variables: one step per line, each result named after what it means, with its unit when it has one (`bloodLossLeft`, then `daysLeft`).
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): message`, one intention per commit, no body.
 - Versions follow [Semantic Versioning](https://semver.org/): major when an update breaks something for existing players, such as their saves or settings; minor for new features; patch for fixes only.
