@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <SmartHunter_SlaughterSpot.label>emplacement d'abattage</SmartHunter_SlaughterSpot.label>
-  <SmartHunter_SlaughterSpot.description>Les dresseurs amènent ici les animaux à abattre.\n\nLe cercle montre le plus grand rayon d'explosion d'un animal du jeu de base à sa mort (boomalope). Tout ce qui peut brûler à l'intérieur risque de prendre feu.</SmartHunter_SlaughterSpot.description>
+  <SmartHunter_SlaughterSpot.description>Les dresseurs amènent ici les animaux à abattre.\n\nCet emplacement permet d'abattre sans danger les animaux qui explosent. Le cercle montre le plus grand rayon d'explosion d'un animal du jeu de base à sa mort (boomalope). Tout ce qui peut brûler à l'intérieur risque de prendre feu.</SmartHunter_SlaughterSpot.description>
 </LanguageData>
