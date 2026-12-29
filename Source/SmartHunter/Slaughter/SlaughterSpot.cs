@@ -29,7 +29,7 @@ public static class SlaughterSpot
         {
             if (spots[i] is Building_SlaughterSpot spot && spot.Accepts(animal) && CanBringTo(spot, handler, animal))
             {
-                search.Add(spot, spot.Position.DistanceTo(animal.Position), Refusal(spot, handler, animal));
+                search.Add(spot, spot.Position.DistanceTo(animal.Position), Refusal(spot, handler));
             }
         }
 
@@ -37,9 +37,9 @@ public static class SlaughterSpot
         return search.Spot;
     }
 
-    // Why the handler cannot kill this animal on this spot now, if there is a reason.
-    private static SlaughterRefusal Refusal(Building_SlaughterSpot spot, Pawn handler, Pawn animal) =>
-        SlaughterSpotDecision.Refusal(new Situation(spot, handler), SafeSlaughter.IsExploding(animal.RaceProps));
+    // Why the handler cannot kill an animal on this spot now, if there is a reason.
+    private static SlaughterRefusal Refusal(Building_SlaughterSpot spot, Pawn handler) =>
+        SlaughterSpotDecision.Refusal(new Situation(spot, handler));
 
     private static ThingFilter FilterOf(IEnumerable<ThingDef> defs)
     {
@@ -73,20 +73,6 @@ public static class SlaughterSpot
         return false;
     }
 
-    private static bool HoldsCorpse(Thing spot)
-    {
-        List<Thing> things = spot.Map.thingGrid.ThingsListAt(spot.Position);
-        for (int i = 0; i < things.Count; i++)
-        {
-            if (things[i] is Corpse)
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
     private static bool IsNearFire(Thing spot)
     {
         List<Thing> fires = spot.Map.listerThings.ThingsOfDef(ThingDefOf.Fire);
@@ -105,8 +91,6 @@ public static class SlaughterSpot
     {
         // A forced slaughter does not take the spot from another handler either.
         public bool IsReserved => !handler.CanReserve(spot) || HoldsDyingAnimal(spot);
-
-        public bool HoldsCorpse => SlaughterSpot.HoldsCorpse(spot);
 
         public bool IsNearFire => SlaughterSpot.IsNearFire(spot);
     }

@@ -9,8 +9,6 @@ public interface ISlaughterSpotSituation
     // By another handler, or for an animal that is about to explode on it.
     bool IsReserved { get; }
 
-    bool HoldsCorpse { get; }
-
     bool IsNearFire { get; }
 }
 
@@ -19,20 +17,13 @@ public static class SlaughterSpotDecision
     // In cells. Copied from the game: the largest explosion of an animal.
     public const float BlastRadius = 4.9f;
 
-    // Why the spot is not available, if there is a reason. isExploding is about the animal to kill. Generic so that a struct
-    // situation is not boxed.
-    public static SlaughterRefusal Refusal<TSituation>(TSituation situation, bool isExploding)
+    // Why the spot is not available, if there is a reason. Generic so that a struct situation is not boxed.
+    public static SlaughterRefusal Refusal<TSituation>(TSituation situation)
         where TSituation : ISlaughterSpotSituation
     {
         if (situation.IsReserved)
         {
             return SlaughterRefusal.SpotReserved;
-        }
-
-        // The explosion would destroy it.
-        if (isExploding && situation.HoldsCorpse)
-        {
-            return SlaughterRefusal.SpotHoldsCorpse;
         }
 
         return situation.IsNearFire ? SlaughterRefusal.SpotNearFire : SlaughterRefusal.None;

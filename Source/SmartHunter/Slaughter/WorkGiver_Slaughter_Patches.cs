@@ -45,7 +45,6 @@ public static class WorkGiver_Slaughter_HasJobOnThing_Patch
     {
         SlaughterRefusal.AlreadyCut => "SmartHunter.Slaughter.AlreadyCut",
         SlaughterRefusal.SpotReserved => "SmartHunter.Slaughter.SpotReserved",
-        SlaughterRefusal.SpotHoldsCorpse => "SmartHunter.Slaughter.SpotHoldsCorpse",
         SlaughterRefusal.SpotNearFire => "SmartHunter.Slaughter.SpotNearFire",
         _ => throw new ArgumentOutOfRangeException(nameof(refusal), refusal, null),
     };

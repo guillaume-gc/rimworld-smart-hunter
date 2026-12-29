@@ -9,36 +9,22 @@ public class SlaughterSpotDecisionTests
     private sealed class FakeSituation : ISlaughterSpotSituation
     {
         public bool IsReserved { get; init; }
-        public bool HoldsCorpse { get; init; }
         public bool IsNearFire { get; init; }
     }
 
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void Spot_IsAvailable_WhenNothingPreventsIt(bool isExploding)
+    [Fact]
+    public void Spot_IsAvailable_WhenNothingPreventsIt()
     {
-        Assert.Equal(SlaughterRefusal.None, SlaughterSpotDecision.Refusal(new FakeSituation(), isExploding));
+        Assert.Equal(SlaughterRefusal.None, SlaughterSpotDecision.Refusal(new FakeSituation()));
     }
 
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void Spot_IsNotAvailable_WhenReservedOrDangerous(bool isExploding)
+    [Fact]
+    public void Spot_IsNotAvailable_WhenReservedOrDangerous()
     {
         Assert.Equal(SlaughterRefusal.SpotReserved,
-            SlaughterSpotDecision.Refusal(new FakeSituation { IsReserved = true }, isExploding));
+            SlaughterSpotDecision.Refusal(new FakeSituation { IsReserved = true }));
         Assert.Equal(SlaughterRefusal.SpotNearFire,
-            SlaughterSpotDecision.Refusal(new FakeSituation { IsNearFire = true }, isExploding));
-    }
-
-    // Only an explosion would destroy it.
-    [Theory]
-    [InlineData(true, SlaughterRefusal.SpotHoldsCorpse)]
-    [InlineData(false, SlaughterRefusal.None)]
-    public void Corpse_OnlyDelaysExplodingAnimals(bool isExploding, SlaughterRefusal expected)
-    {
-        Assert.Equal(expected, SlaughterSpotDecision.Refusal(new FakeSituation { HoldsCorpse = true }, isExploding));
+            SlaughterSpotDecision.Refusal(new FakeSituation { IsNearFire = true }));
     }
 
     [Fact]
@@ -83,13 +69,13 @@ public class SlaughterSpotDecisionTests
     }
 
     [Theory]
-    [InlineData(true, SlaughterRefusal.SpotHoldsCorpse)] // The reason of the closest one.
+    [InlineData(true, SlaughterRefusal.SpotNearFire)] // The reason of the closest one.
     [InlineData(false, SlaughterRefusal.None)] // The animal is killed where it stands.
     public void WhenEverySpotIsUnavailable_AnimalOnlyWaits_IfTheSettingIsOn(bool waitsForSpot, SlaughterRefusal expected)
     {
         var search = new SlaughterSpotSearch<string>();
-        search.Add("far", 9f, SlaughterRefusal.SpotNearFire);
-        search.Add("close", 1f, SlaughterRefusal.SpotHoldsCorpse);
+        search.Add("far", 9f, SlaughterRefusal.SpotReserved);
+        search.Add("close", 1f, SlaughterRefusal.SpotNearFire);
         search.Add("farther", 20f, SlaughterRefusal.SpotReserved);
         Assert.Null(search.Spot);
         Assert.Equal(expected, search.ReasonToWait(waitsForSpot));

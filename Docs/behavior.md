@@ -103,7 +103,7 @@ When no spot is available, the animal is slaughtered where it stands. A setting 
 
 Place the spot away from anything that can burn, on bare stone or concrete for example. The circle around it shows how far the explosion of a boomalope reaches.
 
-For exploding animals and toxalopes, a spot is not available either while a corpse is on it, because the explosion would destroy it. Keep the other animals away from the spot: the explosion could make them explode too.
+A corpse left on a spot does not make it unavailable. Keep the other animals away from the spot: the explosion could make them explode too.
 
 If the spot accepts exploding animals, a message warns you when others are in the same pen, or when there are burnable materials near the spot. It is shown when you place the spot, or when you change its animals so that it accepts them.
 

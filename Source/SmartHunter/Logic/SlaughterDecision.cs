@@ -8,7 +8,6 @@ public enum SlaughterRefusal
 
     // The slaughter spot is not available.
     SpotReserved,
-    SpotHoldsCorpse,
     SpotNearFire,
 }
 
