@@ -47,6 +47,9 @@ public static class HuntingTests
     // Hours until a prey that is already downed dies.
     private const float DeadSoon = 1f;
 
+    // Long enough for a colonist to bring another animal to the killing spot first.
+    private const float DeadLater = 6f;
+
     // Long enough to see the animal alive: 1 second at normal speed.
     private const int TicksBeforeDeath = 60;
 
@@ -163,11 +166,26 @@ public static class HuntingTests
 
         new("SmartHunter.Test.KillingSpot", "SmartHunter.Test.KillingSpot.Expected",
             map => Begin(map, PreyState.Healthy, role: AnimalRole.SlaughteredAnimal, kindName: ExplodingAnimal,
-                withKillingSpot: true, waitForKillingSpot: true)),
+                withKillingSpot: true, waitForKillingSpot: true, otherAnimal: PreyState.Healthy)),
 
-        // The handler leads the animal as in KillingSpot, but kills it as in the vanilla game.
+        // One animal is led to the spot, and the other one is carried. Both are killed as in the vanilla game.
         new("SmartHunter.Test.OrdinaryKillingSpot", "SmartHunter.Test.OrdinaryKillingSpot.Expected",
-            map => Begin(map, PreyState.Healthy, role: AnimalRole.SlaughteredAnimal, withKillingSpot: true)),
+            map => Begin(map, PreyState.Healthy, DeadLater, role: AnimalRole.SlaughteredAnimal,
+                withKillingSpot: true, waitForKillingSpot: true, otherAnimal: PreyState.DownedBleedingOut)),
+
+        // Paused, so that the player can choose the animals of the spot before the slaughter.
+        new("SmartHunter.Test.KillingSpotChoice", "SmartHunter.Test.KillingSpotChoice.Expected",
+            map =>
+            {
+                if (!Begin(map, PreyState.Healthy, role: AnimalRole.SlaughteredAnimal, waitForOrder: true,
+                        withKillingSpot: true))
+                {
+                    return false;
+                }
+
+                PlaceWoodNearKillingSpot(map);
+                return true;
+            }),
     ];
 
     private static HuntingTest pendingTest;
@@ -239,7 +257,8 @@ public static class HuntingTests
         };
 
     // Resets everything, applies the settings of the test, spawns its animal and sends the hunters to work. With
-    // waitForOrder, pauses the game instead, so that an order can be given first. Returns false when there is no
+    // waitForOrder, pauses the game instead, so that an order can be given first. otherAnimal is the state of a second
+    // animal, if any, spawned before the main one. Returns false when there is no
     // hunter, or none who can slaughter the animal of a slaughter test.
     private static bool Begin(
         Map map,
@@ -253,7 +272,8 @@ public static class HuntingTests
         string kindName = null,
         bool waitForOrder = false,
         bool withKillingSpot = false,
-        bool waitForKillingSpot = SmartHunterSettings.DefaultWaitForKillingSpot)
+        bool waitForKillingSpot = SmartHunterSettings.DefaultWaitForKillingSpot,
+        PreyState? otherAnimal = null)
     {
         if (!Reset(map))
         {
@@ -276,10 +296,14 @@ public static class HuntingTests
             PlaceKillingSpot(map);
         }
 
-        if (withKillingSpot && kindName == ExplodingAnimal)
+        if (role == AnimalRole.SlaughteredAnimal)
         {
-            // A second one, which has to wait.
-            SpawnAnimalNearHunters(map, state, temper, hoursLeft, role, kindName);
+            EnableHandling(map);
+        }
+
+        if (otherAnimal is { } otherState)
+        {
+            SpawnAnimalNearHunters(map, otherState, temper, hoursLeft, role, kindName);
         }
 
         SpawnAnimalNearHunters(map, state, temper, hoursLeft, role, kindName);

@@ -30,10 +30,10 @@ public static class HuntingTestTools
     // From a hunter too: the animals are then out of range of an explosion on the spot.
     private const int MaxSpotDistance = 8;
 
-    // The animals spawned and the weapons given since the last reset. Not saved: after loading a save, the weapons and the
-    // corpses of the animals stay in the game.
+    // The animals spawned, and the weapons and wood given since the last reset. Not saved: after loading a save, the items
+    // and the corpses of the animals stay in the game.
     private static readonly List<Pawn> SpawnedAnimals = [];
-    private static readonly List<Thing> GivenWeapons = [];
+    private static readonly List<Thing> GivenItems = [];
 
     // The hour at which a new game starts.
     private const int StartHour = 6;
@@ -81,13 +81,13 @@ public static class HuntingTestTools
             DestroyIfPresent(animal.Dead ? animal.Corpse : animal);
         }
 
-        foreach (Thing weapon in GivenWeapons)
+        foreach (Thing item in GivenItems)
         {
-            DestroyIfPresent(weapon);
+            DestroyIfPresent(item);
         }
 
         SpawnedAnimals.Clear();
-        GivenWeapons.Clear();
+        GivenItems.Clear();
         NeutralizedPrey.Clear();
         RemoveWildAnimals(map);
         DestroyAll(map, SmartHunterDefOf.SmartHunter_KillingSpot);
@@ -137,6 +137,27 @@ public static class HuntingTestTools
         Thing spot = ThingMaker.MakeThing(SmartHunterDefOf.SmartHunter_KillingSpot);
         spot.SetFactionDirect(Faction.OfPlayer);
         GenSpawn.Spawn(spot, spotCell, map);
+    }
+
+    // Next to the killing spot: something that an explosion could burn.
+    public static void PlaceWoodNearKillingSpot(Map map)
+    {
+        Thing spot = map.listerThings.ThingsOfDef(SmartHunterDefOf.SmartHunter_KillingSpot).First();
+        Thing wood = ThingMaker.MakeThing(ThingDefOf.WoodLog);
+        GivenItems.Add(wood);
+        GenPlace.TryPlaceThing(wood, spot.Position + IntVec3.East, map, ThingPlaceMode.Near);
+    }
+
+    // So that the hunters also slaughter without an order. After hunting, which the other tests need first.
+    public static void EnableHandling(Map map)
+    {
+        foreach (Pawn hunter in Hunters(map))
+        {
+            if (!hunter.WorkTypeIsDisabled(WorkTypeDefOf.Handling))
+            {
+                hunter.workSettings?.SetPriority(WorkTypeDefOf.Handling, 2);
+            }
+        }
     }
 
     // Spawns an animal near a hunter.
@@ -204,7 +225,7 @@ public static class HuntingTestTools
         }
 
         Thing knife = ThingMaker.MakeThing(knifeDef, GenStuff.DefaultStuffFor(knifeDef));
-        GivenWeapons.Add(knife);
+        GivenItems.Add(knife);
         GenPlace.TryPlaceThing(knife, SpawnedAnimals.Last().Position, map, ThingPlaceMode.Near);
         handler.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.Equip, knife), requestQueueing: true);
         return true;
@@ -524,7 +545,7 @@ public static class HuntingTestTools
         var weapon = (ThingWithComps)ThingMaker.MakeThing(weaponDef, GenStuff.DefaultStuffFor(weaponDef));
         hunter.equipment.MakeRoomFor(weapon);
         hunter.equipment.AddEquipment(weapon);
-        GivenWeapons.Add(weapon);
+        GivenItems.Add(weapon);
         return true;
     }
 
