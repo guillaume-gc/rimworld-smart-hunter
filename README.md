@@ -66,7 +66,7 @@ If the game was running, restart it.
 
 ## Use of AI
 
-This mod was written with the help of an AI assistant. The code has been reviewed by its author, and is checked by automated tests and by [tests in game](Docs/test-results.md). The icon of the slaughter spot was also made with it.
+This mod was written with the help of an AI assistant. The code has been reviewed by its author, and is checked by automated tests and by [tests in game](Docs/test-results.md). No generative AI art was used.
 
 ## License
 
