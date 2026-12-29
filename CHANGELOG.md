@@ -2,6 +2,14 @@
 
 What changes for players in each version. [CONTRIBUTING.md](CONTRIBUTING.md) says how to write it.
 
+## 1.5.0
+
+### Added
+
+- Boomalopes, boomrats and other animals that explode are now slaughtered safely: the handler gives them a fatal cut, then everyone nearby runs away before the explosion, about 10 in-game minutes later. This is on by default, so it changes how you slaughter these animals too: uncheck "Slaughter exploding animals safely" in the settings to go back to the vanilla behavior.
+- You can now choose where your animals are slaughtered: place a killing spot, from the Misc tab of the Architect menu, and handlers bring the animals there, one at a time. Its Animals tab lets you choose which ones.
+- A new setting, "Wait for an available killing spot", off by default: animals wait for a killing spot instead of being slaughtered where they stand when none is available.
+
 ## 1.4.0
 
 ### Added
