@@ -4,56 +4,31 @@ on:
   push:
     tags: ['v*']
 
-permissions: {}
+permissions:
+  contents: write
 
 jobs:
-  # Builds and packages the mod with read-only access: no step that runs the build can write to the repository.
-  build:
+  release:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    outputs:
-      version: ${{ steps.version.outputs.version }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+
+      - name: Install .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: 10.0.x
 
-      # About/About.xml is the only source of the version: the tag must match it.
-      - name: Check the tag against the mod version
-        id: version
+      - name: Check the tag
         run: |
-          version=$(python3 -c 'import xml.etree.ElementTree as ET; print(ET.parse("About/About.xml").findtext("modVersion") or "")')
-          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::modVersion in About/About.xml must look like 1.2.3, got '${version}'."
-            exit 1
-          fi
-          if [ "$GITHUB_REF_NAME" != "v${version}" ]; then
-            echo "::error::The tag ${GITHUB_REF_NAME} does not match modVersion ${version} in About/About.xml: tag v${version} instead."
-            exit 1
-          fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
+          grep -qF "<modVersion>${GITHUB_REF_NAME#v}</modVersion>" About/About.xml ||
+            { echo "::error::The tag must be v<modVersion>, as in About/About.xml."; exit 1; }
 
-      # CHANGELOG.md is the only source of the release notes: it must have a section for this version.
-      - name: Read the release notes
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          mkdir -p dist
-          awk -v heading="## ${VERSION}" '$0 == heading { found = 1; next } /^## / { found = 0 } found' CHANGELOG.md > dist/notes.md
-          if ! grep -q '[^[:space:]]' dist/notes.md; then
-            echo "::error::CHANGELOG.md has no notes under '## ${VERSION}'."
-            exit 1
-          fi
-
-      # Packages must match packages.lock.json.
-      - name: Restore
+      - name: Download the packages
         run: dotnet restore SmartHunter.slnx --locked-mode
 
-      # The build stamps the version from About/About.xml on the assembly.
       - name: Build
         run: dotnet build SmartHunter.slnx -c Release --no-restore
 
@@ -61,47 +36,19 @@ jobs:
         run: dotnet test --solution SmartHunter.slnx -c Release --no-build
 
       - name: Package
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          mod="dist/SmartHunter"
-          mkdir -p "$mod/1.7/Assemblies"
-          cp -r About Defs Languages Textures LICENSE "$mod/"
-          cp 1.7/Assemblies/SmartHunter.dll "$mod/1.7/Assemblies/"
-          (cd dist && zip -r "SmartHunter-${VERSION}.zip" SmartHunter)
+          mkdir -p SmartHunter/1.7/Assemblies
+          cp -r About Defs Languages Textures LICENSE SmartHunter/
+          cp 1.7/Assemblies/SmartHunter.dll SmartHunter/1.7/Assemblies/
+          zip -r "SmartHunter-${GITHUB_REF_NAME#v}.zip" SmartHunter
 
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: package
-          path: |
-            dist/SmartHunter-${{ steps.version.outputs.version }}.zip
-            dist/notes.md
-          if-no-files-found: error
-
-  # Only this job can write to the repository, and it runs no code from it.
-  release:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: package
-
-      # Versions 0.x are test versions: they are published as pre-releases.
+      # A version with a suffix, such as 1.5.0-beta.1, is a pre-release.
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          VERSION: ${{ needs.build.outputs.version }}
         run: |
-          prerelease=()
-          if [[ "$VERSION" == 0.* ]]; then
-            prerelease=(--prerelease)
-          fi
-          gh release create "$GITHUB_REF_NAME" "SmartHunter-${VERSION}.zip" \
-            --title "Smart Hunter ${VERSION}" \
-            --notes-file notes.md \
+          gh release create "$GITHUB_REF_NAME" "SmartHunter-${GITHUB_REF_NAME#v}.zip" \
+            --title "Smart Hunter ${GITHUB_REF_NAME#v}" \
+            --notes "[What changes in this version](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/CHANGELOG.md)" \
             --verify-tag \
-            ${prerelease[@]+"${prerelease[@]}"}
+            --prerelease=${{ contains(github.ref_name, '-') }}

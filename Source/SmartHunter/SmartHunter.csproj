@@ -26,7 +26,8 @@
     </XmlPeek>
     <Error Condition="'$(ModVersion)' == ''" Text="About/About.xml has no modVersion." />
     <PropertyGroup>
-      <FileVersion>$(ModVersion)</FileVersion>
+      <!-- Only accepts numbers: without the suffix of a pre-release, such as -beta.1. -->
+      <FileVersion>$(ModVersion.Split('-')[0])</FileVersion>
       <InformationalVersion>$(ModVersion)</InformationalVersion>
     </PropertyGroup>
   </Target>

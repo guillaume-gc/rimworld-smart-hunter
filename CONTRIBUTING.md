@@ -70,7 +70,7 @@ What has been learnt from these sources is written in [Docs/game-internals.md](D
 
 ## Changelog
 
-[CHANGELOG.md](CHANGELOG.md) tells players what changes in each version. The section of a version is also its release notes on GitHub.
+[CHANGELOG.md](CHANGELOG.md) tells players what changes in each version. The release notes on GitHub link to it.
 
 - Only write what players can notice: new features, changes and fixes. Leave out documentation, tests, refactoring, the build and the test tools.
 - Say what changes in the game, in simple words, without names from the code.
@@ -79,10 +79,15 @@ What has been learnt from these sources is written in [Docs/game-internals.md](D
 
 ## Release
 
-Releases are built by GitHub Actions (`.github/workflows/release.yml`) when a version tag is pushed.
+Releases are built by GitHub Actions (`.github/workflows/release.yml`) when a version tag is pushed. There are two kinds:
 
-1. Run the tests of [Docs/manual-tests.md](Docs/manual-tests.md). Write their results in [Docs/test-results.md](Docs/test-results.md).
-2. Check that `CHANGELOG.md` has a complete section for the new version, and that the description in `About/About.xml` matches the features in `README.md`.
+- **Pre-release**, such as `1.5.0-beta.1`: a test version, which is not sent to the Steam Workshop. Any version with a suffix is one.
+- **Release**, such as `1.5.0`: the version sent to the Steam Workshop.
+
+`modVersion` in `About/About.xml` is the only place where the version is written, suffix included.
+
+1. Except for a pre-release, run the tests of [Docs/manual-tests.md](Docs/manual-tests.md). Write their results in [Docs/test-results.md](Docs/test-results.md).
+2. Check that `CHANGELOG.md` has a complete section for the new version (`## 1.5.0` for `1.5.0-beta.1` too), and that the description in `About/About.xml` matches the features in `README.md`.
 3. Set the new version in `modVersion` in `About/About.xml`, and commit it.
 4. Tag that commit with the same version, as an annotated tag, and push it with the branch:
 
@@ -93,12 +98,12 @@ Releases are built by GitHub Actions (`.github/workflows/release.yml`) when a ve
 
 `--follow-tags` only pushes annotated tags that point to the pushed commits, so local lightweight tags stay local. GitHub does not trigger workflows when more than three tags are pushed at once.
 
-The workflow fails if the tag does not match `modVersion`, or if `CHANGELOG.md` has no section for that version. Otherwise it builds the mod, packages `About/`, `Defs/`, `Languages/`, `Textures/`, `LICENSE` and `1.7/Assemblies/SmartHunter.dll` into `SmartHunter-1.2.3.zip`, and creates the GitHub release with that section as its notes. Versions 0.x are published as pre-releases.
+The workflow fails if the tag does not match `modVersion`. Otherwise it builds the mod, packages `About/`, `Defs/`, `Languages/`, `Textures/`, `LICENSE` and `1.7/Assemblies/SmartHunter.dll` into `SmartHunter-1.2.3.zip`, and creates the GitHub release, with a link to `CHANGELOG.md` as its notes.
 
 The Steam Workshop upload is manual:
 
 1. Remove the development link from the game's `Mods` folder, so that the game does not see two mods with the same package id.
-2. Unzip the release into the `Mods` folder, turn on development mode, and upload it from the mod list. Use the entry of this version in [Docs/workshop-changelog.txt](Docs/workshop-changelog.txt) as the change notes. Not every version is uploaded: write this entry first, with everything in `CHANGELOG.md` that players can notice since the last upload, and commit it.
+2. Unzip the release into the `Mods` folder, turn on development mode, and upload it from the mod list. Use the entry of this version in [Docs/workshop-changelog.txt](Docs/workshop-changelog.txt) as the change notes. Write this entry first, with everything in `CHANGELOG.md` that players can notice since the last upload, and commit it.
 3. If the features, compatibility or known issues in `README.md` changed, update [Docs/workshop-description.txt](Docs/workshop-description.txt), which uses Steam's formatting tags, and commit it. After the first upload, and whenever this file changes, paste it as the description of the Workshop page.
 4. The first upload creates `About/PublishedFileId.txt` in the unzipped copy. Copy it into the repository and commit it, so later uploads update the same Workshop item.
 5. Remove the unzipped copy and put the development link back.
