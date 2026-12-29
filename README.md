@@ -3,10 +3,21 @@
 Makes animal hunting and handling in RimWorld smarter. Each feature can be turned off in the settings.
 
 - **Leave a prey that is bleeding out.** Hunters stop shooting a prey once it is losing enough blood to be downed soon, and move on. This saves time, and ammunition with a mod such as Combat Extended or Yayo's Combat 3.
+
+  ![A hunter stops shooting a bleeding elk and walks away. The elk will collapse soon.](https://raw.githubusercontent.com/guillaume-gc/rimworld-smart-hunter/main/Docs/Assets/SmartHunterDemo1.gif)
+
 - **Let a downed prey die from blood loss.** Off by default. Hunters do not come back to kill a downed prey when its wounds are enough to kill it.
 - **Haul corpses urgently.** With [Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485), the corpses of animals are hauled before other work, so they are less likely to rot where they died.
+
+  ![An elk bleeds out and dies, and its corpse is marked to be hauled urgently.](https://raw.githubusercontent.com/guillaume-gc/rimworld-smart-hunter/main/Docs/Assets/SmartHunterDemo2.gif)
+
 - **Slaughter exploding animals safely.** Boomalopes and boomrats explode a few minutes after the handler's cut, so that everyone has time to get away.
+
+  ![A colonist cuts a boomalope, then gets away before it explodes.](https://raw.githubusercontent.com/guillaume-gc/rimworld-smart-hunter/main/Docs/Assets/SmartHunterDemo3.gif)
+
 - **Choose where animals are slaughtered.** Place a slaughter spot, and handlers bring the animals there to kill them. It is not the game's butcher spot, where corpses are cut into meat and leather.
+
+  ![A colonist leads a boomalope to a slaughter spot, cuts it there, then gets away before it explodes.](https://raw.githubusercontent.com/guillaume-gc/rimworld-smart-hunter/main/Docs/Assets/SmartHunterDemo4.gif)
 
 [Docs/behavior.md](Docs/behavior.md) describes how each feature works, its special cases and its settings.
 
