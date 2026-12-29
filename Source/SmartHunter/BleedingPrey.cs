@@ -9,7 +9,7 @@ namespace SmartHunter;
 // Connects the hunting decision in SmartHunter.Logic to the game's pawns. Static data is read from the defs,
 // which are loaded before this class is initialized.
 [StaticConstructorOnStartup]
-public static class HuntingRules
+public static class BleedingPrey
 {
     // Minimum blood loss that downs, on its own, a creature that can lose consciousness.
     internal static readonly float MinBloodLossToDown;
@@ -21,7 +21,7 @@ public static class HuntingRules
     // races that have a HediffGiver_Bleeding.
     private static readonly HashSet<ThingDef> RacesWithoutBloodLoss;
 
-    static HuntingRules()
+    static BleedingPrey()
     {
         RacesWithoutBloodLoss = DefDatabase<ThingDef>.AllDefs
             .Where(def => def.race != null && !HasBloodLoss(def.race))
@@ -131,9 +131,9 @@ public static class HuntingRules
 
         public bool HunterHasRangedWeapon => hunter.equipment?.Primary?.def.IsRangedWeapon == true;
 
-        public int TicksLeft => HuntingRules.TicksLeft(prey);
+        public int TicksLeft => BleedingPrey.TicksLeft(prey);
 
-        public int TicksUntilDeath => HuntingRules.TicksUntilDeath(prey);
+        public int TicksUntilDeath => BleedingPrey.TicksUntilDeath(prey);
 
         public bool PreyIsHostileToHunter => prey.HostileTo(hunter);
     }

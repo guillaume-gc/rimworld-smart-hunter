@@ -15,7 +15,7 @@ public static class WorkGiver_HunterHunt_HasJobOnThing_Patch
     public static bool Prefix(Pawn pawn, Thing t, bool forced, ref bool __result)
     {
         // The player decides in the right-click menu, which always asks with forced on: see ForcedHunt.
-        if (forced || !HuntingRules.ShouldLeave(t as Pawn, pawn))
+        if (forced || !BleedingPrey.ShouldLeave(t as Pawn, pawn))
         {
             return true;
         }

@@ -24,7 +24,7 @@ public static class WorkGiver_HunterHunt_JobOnThing_Patch
     // Harmony matches these parameters by name: they cannot be renamed.
     public static void Postfix(Pawn pawn, Thing t, bool forced, Job __result)
     {
-        if (forced && __result != null && HuntingRules.ShouldLeave(t as Pawn, pawn))
+        if (forced && __result != null && BleedingPrey.ShouldLeave(t as Pawn, pawn))
         {
             ForcedHunt.Mark(__result);
         }
@@ -40,12 +40,12 @@ public static class FloatMenuOptionProvider_WorkGivers_GetWorkGiverOption_Patch
     public static void Postfix(Pawn pawn, WorkGiverDef workGiver, LocalTargetInfo target, FloatMenuOption __result)
     {
         if (__result is not { Disabled: false } || workGiver.Worker is not WorkGiver_HunterHunt
-            || target.Thing is not Pawn prey || !HuntingRules.ShouldLeave(prey, pawn))
+            || target.Thing is not Pawn prey || !BleedingPrey.ShouldLeave(prey, pawn))
         {
             return;
         }
 
-        __result.Label = "SmartHunter.ForceHunt".Translate(prey.LabelShort, HuntingRules.LeaveReason(prey));
+        __result.Label = "SmartHunter.ForceHunt".Translate(prey.LabelShort, BleedingPrey.LeaveReason(prey));
         __result.tooltip = "SmartHunter.ForceHunt.Tooltip".Translate();
 
         // Adds back who else is already hunting the prey, if anyone.

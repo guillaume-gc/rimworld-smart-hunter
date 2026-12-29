@@ -266,13 +266,13 @@ public static class HuntingTestTools
         switch (state)
         {
             case PreyState.BleedingOut:
-                MakeBleedOut(animal, HuntingRules.MinBloodLossToDown, hoursLeft);
+                MakeBleedOut(animal, BleedingPrey.MinBloodLossToDown, hoursLeft);
                 break;
             case PreyState.DownedBleedingOut:
                 // Downed by its blood loss alone. An animal can die at random when it is downed: this flag of the game
                 // prevents it.
                 animal.health.forceDowned = true;
-                MakeBleedOut(animal, HuntingRules.LethalBloodLoss, hoursLeft);
+                MakeBleedOut(animal, BleedingPrey.LethalBloodLoss, hoursLeft);
                 animal.health.forceDowned = false;
                 break;
         }
@@ -675,8 +675,8 @@ public static class HuntingTestTools
 
     private static void Report(Pawn animal, AnimalRole role, PreyState state)
     {
-        string downed = Delay(HuntingRules.TicksUntilDowned(animal));
-        string death = Delay(HuntingRules.TicksUntilDeath(animal));
+        string downed = Delay(BleedingPrey.TicksUntilDowned(animal));
+        string death = Delay(BleedingPrey.TicksUntilDeath(animal));
         Log.Message($"[Smart Hunter] Spawned {state} {role} {animal.LabelShort}: " +
                     $"bleed rate {animal.health.hediffSet.BleedRateTotal:0.###}/day, downed {animal.Downed}, dead {animal.Dead}, " +
                     $"expected to be downed {downed}, to die {death}.");
