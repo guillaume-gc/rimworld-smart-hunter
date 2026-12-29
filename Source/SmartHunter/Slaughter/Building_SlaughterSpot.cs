@@ -14,20 +14,21 @@ public class Building_SlaughterSpot : Building
 
     public bool Accepts(Pawn animal) => acceptedAnimals.Allows(animal.def);
 
-    // Whether an explosion can start a fire here.
-    public bool AcceptsFireAnimals
+    // How many of the accepted animals can start a fire by exploding.
+    public int AcceptedFireAnimalCount
     {
         get
         {
+            int count = 0;
             foreach (ThingDef def in SlaughterSpot.FireAnimals)
             {
                 if (acceptedAnimals.Allows(def))
                 {
-                    return true;
+                    count++;
                 }
             }
 
-            return false;
+            return count;
         }
     }
 
@@ -54,10 +55,10 @@ public class Building_SlaughterSpot : Building
     }
 
     // Tells the player what makes this place dangerous for the exploding animals that it accepts. To be called when the spot
-    // is placed, and when it starts to accept some.
+    // is placed, and when the player adds some.
     public void WarnAboutExplosions()
     {
-        if (!AcceptsFireAnimals)
+        if (AcceptedFireAnimalCount == 0)
         {
             return;
         }

@@ -105,7 +105,7 @@ Place the spot away from anything that can burn, on bare stone or concrete for e
 
 A corpse left on a spot does not make it unavailable. Keep the other animals away from the spot: the explosion could make them explode too.
 
-If the spot accepts exploding animals, a message warns you when others are in the same pen, or when there are burnable materials near the spot. It is shown when you place the spot, or when you change its animals so that it accepts them.
+If the spot accepts exploding animals, a message warns you when others are in the same pen, or when there are burnable materials near the spot. It is shown when you place the spot, when you tick an exploding animal in its Animals tab, or when you click the button that selects them.
 
 ### Special cases
 

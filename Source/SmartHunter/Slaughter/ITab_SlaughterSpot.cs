@@ -36,8 +36,6 @@ public class ITab_SlaughterSpot : ITab
             return;
         }
 
-        bool acceptedFireAnimals = spot.AcceptsFireAnimals;
-
         Rect rect = new Rect(Vector2.zero, size).ContractedBy(Padding);
         rect.yMin += TopMargin;
         var button = new Rect(rect.x, rect.y, rect.width, ButtonHeight);
@@ -45,14 +43,16 @@ public class ITab_SlaughterSpot : ITab
         if (Widgets.ButtonText(button, "SmartHunter.SlaughterSpot.OnlyExploding".Translate()))
         {
             spot.AcceptOnlyFireAnimals();
+            spot.WarnAboutExplosions();
         }
 
         rect.yMin = button.yMax + Padding;
+        int fireAnimalsBefore = spot.AcceptedFireAnimalCount;
         ThingFilterUI.DoThingFilterConfigWindow(rect, listState, spot.AcceptedAnimals, SlaughterSpot.EveryAnimal,
             forceHideHitPointsConfig: true, forceHideQualityConfig: true, map: spot.Map);
 
-        // Only once, not at each box that is ticked.
-        if (!acceptedFireAnimals && spot.AcceptsFireAnimals)
+        // The game does not repeat a message that is still on screen.
+        if (spot.AcceptedFireAnimalCount > fireAnimalsBefore)
         {
             spot.WarnAboutExplosions();
         }
