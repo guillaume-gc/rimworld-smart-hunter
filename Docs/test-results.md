@@ -9,9 +9,9 @@ Update the results before each release.
 | ✅ | Passed. |
 | ❌ | Failed, followed by what went wrong. |
 | not run | Not tested. |
-| n/a | Does not apply to this column. |
+| n/a | Does not apply to this column, or not needed there. |
 
-The vanilla game shares a column with Yayo's Combat 3, and is not tested separately. Yayo's Combat 3 keeps the vanilla hunt driver, and only adds its ammunition on top, so a test passed with it also covers the code that the vanilla game runs. Combat Extended replaces the hunt driver with its own: it needs its own results. [game-internals.md](game-internals.md) describes both.
+The vanilla game shares a column with Yayo's Combat 3, and is not tested separately. Yayo's Combat 3 keeps the vanilla hunt driver, and only adds its ammunition on top, so a test passed with it also covers the code that the vanilla game runs. Combat Extended replaces the hunt driver with its own: it needs its own results, except for the tests that do not depend on combat: these run once, with either mod. [game-internals.md](game-internals.md) describes both.
 
 ## Latest major
 
@@ -19,35 +19,18 @@ Tested with RimWorld 1.7.5041, Yayo's Combat 3 1.7.1 and Combat Extended.
 
 | Test | Vanilla and Yayo's Combat 3 | Combat Extended |
 |---|---|---|
-| 1. Left when bleeding out | ✅ | ✅ |
-| 2. Not hunted until downed | ✅ | ✅ |
-| 3. Hunted again when bleeding slows | ✅ | ✅ |
-| 4. Hunted with minor bleeding | ✅ | ✅ |
-| 5. Hunted when downed | ✅ | ✅ |
-| 6. Hostile prey still shot | ✅ | ✅ |
-| 7. Melee hunting | n/a | ✅ |
-| 8. Threshold | ✅ | ✅ |
-| 9. Loading a save | ✅ | ✅ |
-| 10. Out of ammunition | ✅ | ✅ |
-| 11. Only death counts | ✅ | ✅ |
-| 12. Prey hauled urgently | ✅ | ✅ |
-| 13. Bleeding prey not left | ✅ | ✅ |
-| 14. Prey not hauled urgently | ✅ | ✅ |
-| 15. Wild animal hauled urgently | ✅ | ✅ |
-| 16. Colony animal hauled urgently | ✅ | ✅ |
-| 17. No urgent hauling without Allow Tool | ✅ | ✅ |
-| 18. Downed prey left to die | ✅ | ✅ |
-| 19. Downed prey not bleeding | ✅ | ✅ |
-| 20. Downed prey not left to die | ✅ | ✅ |
-| 21. Prey downed during the hunt | ✅ | ✅ |
-| 22. Force hunt | ✅ | ✅ |
-| 23. Force hunt a downed prey | ✅ | ✅ |
-| 24. Prey without blood loss | ✅ | ✅ |
-| 25. Insectoid hauled urgently | ✅ | ✅ |
-| 26. Other faction: hauled urgently | ✅ | ✅ |
-| 27. Prioritized hunt stops | ✅ | ✅ |
-| 28. Force hunt, then downed | ✅ | ✅ |
-| 29. Rotten animal not hauled urgently | not run | not run |
-| 30. Animal that rots before it is hauled | not run | not run |
-| 31. Rotten animal hauled urgently | not run | not run |
-| 32. Animal that rots, still urgent | not run | not run |
+| 1. Not hunted until downed | ✅ | ✅ |
+| 2. Hostile prey still shot | ✅ | ✅ |
+| 3. Loading a save | ✅ | ✅ |
+| 4. Prey hauled urgently | ✅ | ✅ |
+| 5. No urgent hauling without Allow Tool | ✅ | ✅ |
+| 6. Downed prey left to die | ✅ | ✅ |
+| 7. Force hunt | ✅ | ✅ |
+| 8. Prey without blood loss | ✅ | ✅ |
+| 9. Prioritized hunt stops | ✅ | ✅ |
+| 10. Rotten animal not hauled urgently | not run | n/a |
+| 11. Animal that rots before it is hauled | not run | n/a |
+| 12. Exploding animal: fatal cut | not run | n/a |
+| 13. Exploding animal: ordered | not run | n/a |
+| 14. Exploding animal: setting off | not run | n/a |
+| 15. Exploding animals: killing spot | not run | n/a |
