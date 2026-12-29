@@ -7,7 +7,7 @@ using Verse;
 
 namespace SmartHunter.DevTools;
 
-// Fills or empties the weapons of hunters, for the ammunition mods that this mod supports. Each one is recognized
+// Fills the weapons of hunters, for the ammunition mods that this mod supports. Each one is recognized
 // by the comp it adds to weapons: without any of them, as in the vanilla game, nothing is done.
 public static class HunterAmmunition
 {
@@ -19,17 +19,6 @@ public static class HunterAmmunition
 
     // Combat Extended is not referenced by the build, so its comp is read by reflection. Null without that mod.
     private static readonly Type CombatExtendedComp = GenTypes.GetTypeInAnyAssembly("CombatExtended.CompAmmoUser");
-
-    public static bool UsesCombatExtended => CombatExtendedComp != null;
-
-    // Whether an ammunition mod makes this weapon use ammunition.
-    public static bool IsUsedBy(string weaponDefName)
-    {
-        ThingDef weaponDef = DefDatabase<ThingDef>.GetNamedSilentFail(weaponDefName);
-        return weaponDef != null && weaponDef.comps.Exists(comp =>
-            typeof(CompApparelReloadable).IsAssignableFrom(comp.compClass)
-            || (CombatExtendedComp != null && CombatExtendedComp.IsAssignableFrom(comp.compClass)));
-    }
 
     // Returns whether the hunter's equipped weapon, or their reserve, needed ammunition.
     public static bool Refill(Pawn hunter)
@@ -46,67 +35,13 @@ public static class HunterAmmunition
             : RefillReloadable(weapon.GetComp<CompApparelReloadable>());
     }
 
-    // Leaves a single shot in the hunter's weapon, and nothing in reserve: without any, the hunt would not start.
-    public static void LeaveOneShot(Pawn hunter)
-    {
-        ThingWithComps weapon = hunter.equipment?.Primary;
-        if (weapon == null)
-        {
-            return;
-        }
-
-        ThingComp combatExtendedComp = FindCombatExtendedComp(weapon);
-        if (combatExtendedComp != null)
-        {
-            LeaveOneShotCombatExtended(hunter, combatExtendedComp);
-            return;
-        }
-
-        CompApparelReloadable reloadable = weapon.GetComp<CompApparelReloadable>();
-        if (reloadable == null)
-        {
-            return;
-        }
-
-        for (int shots = reloadable.RemainingCharges; shots > 1; shots--)
-        {
-            reloadable.UsedOnce();
-        }
-
-        // Yayo's Combat 3 reloads from the inventory.
-        RemoveFromInventory(hunter, reloadable.AmmoDef);
-    }
-
     private static ThingComp FindCombatExtendedComp(ThingWithComps weapon) =>
         CombatExtendedComp == null
             ? null
             : weapon.AllComps.Find(comp => CombatExtendedComp.IsInstanceOfType(comp));
 
-    private static void LeaveOneShotCombatExtended(Pawn hunter, ThingComp comp)
-    {
-        PropertyInfo shotsInMagazine = AccessTools.Property(CombatExtendedComp, "CurMagCount");
-        PropertyInfo selectedAmmo = AccessTools.Property(CombatExtendedComp, "SelectedAmmo");
-        if (shotsInMagazine == null || selectedAmmo == null)
-        {
-            WarnCombatExtendedChanged();
-            return;
-        }
-
-        shotsInMagazine.SetValue(comp, Mathf.Min(1, (int)shotsInMagazine.GetValue(comp)));
-        RemoveFromInventory(hunter, selectedAmmo.GetValue(comp) as ThingDef);
-    }
-
-    private static void RemoveFromInventory(Pawn hunter, ThingDef ammunitionDef)
-    {
-        int count = ammunitionDef == null ? 0 : hunter.inventory?.Count(ammunitionDef) ?? 0;
-        if (count > 0)
-        {
-            hunter.inventory.RemoveCount(ammunitionDef, count);
-        }
-    }
-
     private static void WarnCombatExtendedChanged() =>
-        Log.Warning("[Smart Hunter] Combat Extended has changed: the test tools cannot change its ammunition.");
+        Log.Warning("[Smart Hunter] Combat Extended has changed: the test tools cannot refill its weapons.");
 
     // Yayo's Combat 3 gives weapons the game's own reloadable comp, empty when a weapon is made during a game.
     private static bool RefillReloadable(CompApparelReloadable reloadable)
@@ -145,23 +80,43 @@ public static class HunterAmmunition
             return false;
         }
 
-        // False when Combat Extended's ammunition setting is off.
-        if (!(bool)useAmmo.GetValue(comp) || selectedAmmo.GetValue(comp) is not ThingDef ammunitionDef)
+        // A value of another type, or none, also means that Combat Extended has changed. Each value is only read once it is
+        // needed: Combat Extended cannot calculate the size of a magazine without ammunition.
+        if (useAmmo.GetValue(comp) is not bool usesAmmunition || hasMagazine.GetValue(comp) is not bool weaponHasMagazine)
+        {
+            WarnCombatExtendedChanged();
+            return false;
+        }
+
+        // Combat Extended's ammunition setting can be off.
+        if (!usesAmmunition || selectedAmmo.GetValue(comp) is not ThingDef ammunitionDef)
         {
             return false;
         }
 
         bool refilled = false;
         int reserve = ReserveWithoutMagazine;
-        if ((bool)hasMagazine.GetValue(comp))
+        if (weaponHasMagazine)
         {
-            if (!(bool)fullMagazine.GetValue(comp))
+            if (fullMagazine.GetValue(comp) is not bool magazineIsFull)
+            {
+                WarnCombatExtendedChanged();
+                return false;
+            }
+
+            if (!magazineIsFull)
             {
                 fillMagazine.Invoke(comp, [ammunitionDef]);
                 refilled = true;
             }
 
-            reserve = Mathf.Max(1, (int)ammunitionPerMagazine.GetValue(comp)) * ReserveMagazines;
+            if (ammunitionPerMagazine.GetValue(comp) is not int magazineSize)
+            {
+                WarnCombatExtendedChanged();
+                return refilled;
+            }
+
+            reserve = Mathf.Max(1, magazineSize) * ReserveMagazines;
         }
 
         if (hunter.inventory == null)
