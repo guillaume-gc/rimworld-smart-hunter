@@ -21,7 +21,7 @@ In the vanilla game, a handler who slaughters a boomalope or a boomrat is caught
 With this mod, the handler gives it a fatal cut, then everyone nearby runs away before it dies and explodes. You keep the meat and leather.
 
 [h2]Choose where animals are slaughtered[/h2]
-Place a slaughter spot (Architect > Misc), and handlers bring the animals there. You can choose which animals each spot accepts. Place it away from anything that can burn if you use it for exploding animals.
+Place a slaughter spot (Architect > Misc), and handlers bring the animals there. You can choose which animals each spot accepts. It is not the game's butcher spot: animals are killed on a slaughter spot, and their corpses are cut into meat and leather on a butcher spot or table. Place it away from anything that can burn if you use it for exploding animals.
 
 [h2]Compatibility[/h2]
 [list]
