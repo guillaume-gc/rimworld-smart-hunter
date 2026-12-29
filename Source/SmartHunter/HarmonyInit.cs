@@ -20,7 +20,7 @@ public static class HarmonyInit
         catch
         {
             // The patches only work together: with only one of them, hunters could stop and restart the same hunt in a
-            // loop. Remove them all to fall back to the vanilla behaviour, and let the game log the error.
+            // loop. Remove them all to fall back to the vanilla behavior, and let the game log the error.
             harmony.UnpatchAll(ModId);
             throw;
         }
