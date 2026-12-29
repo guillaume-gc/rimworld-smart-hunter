@@ -5,6 +5,11 @@ Smart Hunter is a RimWorld mod that makes hunting smarter, with features that ca
 ## Rules
 
 - Only implement what the "Behaviour" section of `README.md` describes. Items under "Ideas for later" are not in scope until the user moves them.
+- Keep it simple (KISS): choose the simplest solution that meets the need, for the player as well as in the code.
+  - Do not add a rule, check, setting, warning or special case that the user did not ask for. If one seems needed, say why in a sentence and let the user decide.
+  - When the player can avoid a problem, prefer a short warning to a mechanism that prevents it.
+  - A text shown to the player says what the problem is and what it can lead to, in one or two short sentences, without explaining how the mod works.
+  - Before presenting a design or a change, look for what can be removed from it.
 - No game files, decompiled game code or other mods' assets are committed to this repository.
 - Before changing or adding a Harmony patch, read `Docs/game-internals.md`. After an update of RimWorld, Combat Extended or Yayo's Combat 3, check the facts you rely on against the current code before using them, and update that file when something changed or when you learn something new.
 
