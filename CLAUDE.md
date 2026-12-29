@@ -11,6 +11,7 @@ Smart Hunter is a RimWorld mod that makes hunting and slaughtering smarter, with
   - Reuse what the game, or a mod that the feature already relies on, provides before making something new: its jobs, designations, UI and textures. For example, people run away from a fatal cut with the game's own reaction to grenades, and corpses are hauled urgently with Allow Tool's designation.
   - When the player can avoid a problem, prefer a short warning to a mechanism that prevents it.
   - Before presenting a design or a change, look for what can be removed from it.
+- Keep the rules of this file as short as possible: merge, shorten or remove rules before adding one.
 - No game files, decompiled game code or other mods' assets are committed to this repository.
 - Before changing or adding a Harmony patch, read `Docs/game-internals.md`. After an update of RimWorld, Combat Extended or Yayo's Combat 3, check the facts you rely on against the current code before using them, and update that file when something changed or when you learn something new.
 
@@ -24,7 +25,7 @@ These two always come first. When another convention conflicts with them, they w
   - The patches of `HasJobOnThing`, for hunting and for slaughter, and what they call, such as `SlaughterSpot.Find`.
 - In a hot path, do not allocate memory: no LINQ, no boxing, no string building, no closure created on each call. Check the cheapest conditions first, and return as soon as the answer is known.
 - Compute once, at startup, what does not change during a game, such as values read from defs.
-- Read values from the game rather than copying them. When a value has to be copied, add it to `GameValueCheck`, which warns at startup if the game changes it.
+  - Read values from the game rather than copying them. When a value has to be copied, add it to `GameValueCheck`, which warns at startup if the game changes it.
 - An error in a patch can break hunting for the whole colony. Handle what the game or another mod can leave missing (a despawned prey, a hunter without equipment, a def without stages), and fall back to the vanilla behavior.
 - Do not hide errors with an empty or catch-all `catch`: handle the case that causes them, so that real problems still reach the log. A `catch` that cleans up and rethrows is fine.
 - Prefer a Harmony postfix to a prefix that skips the original method or to a transpiler, to stay compatible with other mods and with game updates.
@@ -48,7 +49,13 @@ These two always come first. When another convention conflicts with them, they w
 - Code, comments, docs and commits are in English.
 - Use the words defined in `Docs/glossary.md`, in code, comments, docs and UI text: one word per concept, and one concept per word. When a new concept needs a word, add it there.
 - Name a class after what it does. In `Logic/`, the class that holds the rules of a feature ends with `Decision` (`UrgentHaulingDecision`). The class that connects it to the game is named after the feature, without `Rules` (`UrgentHauling`).
-- A text shown to the player says what the problem is and what it can lead to, in one or two short sentences, without explaining how the mod works.
+- A text shown to the player says what happens or what to do, and why, in a few short, straight sentences, without explaining how the mod works or what is obvious on screen.
+  - Not "To reserve a spot, away from anything that can burn, for the animals whose explosion starts fires.", but "Make sure exploding animals are slaughtered in a safe spot."
+  - Start an item's description with what the player uses it for.
+  - Say what a mark, such as a circle, stands for, and where its value comes from.
+  - When a button changes what the player chose, end its tooltip with a line saying so, such as "Replaces your current selection."
+  - Use the game's own names for animals and items, in each language.
+  - Show each new or changed text to the user, in English and French, and use the user's wording when they give one.
 - Apply every change to the texts of `Languages/` to both English and French, in the same commit: a text that is added, reworded or removed in one is also added, reworded or removed in the other.
 - Keep `README.md` short: what the mod does, in a sentence or two for each feature, and what players need to know before installing it. The rules, special cases and settings of each feature go in `Docs/behavior.md`.
 - Leave minor details out of both, such as the version shown in the settings, or a button that is greyed out: when they need checking in game, they belong in `Docs/manual-tests.md`.
