@@ -8,6 +8,18 @@ Makes hunting in RimWorld smarter. Each feature can be turned off in the setting
 - **Slaughter exploding animals safely.** Boomalopes and boomrats explode a few minutes after the handler's cut, so that everyone has time to get away.
 - **Choose where animals are slaughtered.** Place a killing spot, and handlers bring the animals there.
 
+## Philosophy
+
+Smart Hunter improves the quality of life of hunting and handling animals.
+
+- **Vanilla plus**: it should feel like part of the base game. It removes tedious or frustrating moments, without changing the balance or adding a new layer of gameplay.
+- **You stay in control**: colonists make better decisions, but you still choose what to hunt and slaughter, and your orders come first.
+- **Configurable**: each feature can be turned off, and its important choices are settings. The default values suit most colonies.
+- **Simple**: each feature is easy to understand, and a setting is only added when players have a real reason to change it.
+- **Light and compatible**: it must not slow the game down, and works alongside other mods rather than replacing what they do. Apart from Harmony, it does not require any other mod: a feature that relies on one, such as Allow Tool, is simply inactive without it.
+
+It will not add new animals, weapons or items to craft, automate the choice of what to hunt or slaughter, or change combat.
+
 ## Compatibility
 
 Smart Hunter targets RimWorld 1.7. It is designed to work with vanilla combat, Combat Extended and Yayo's Combat 3.
