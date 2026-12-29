@@ -27,13 +27,13 @@ In the vanilla game, a handler who slaughters a boomalope or a boomrat is caught
 With this mod, the handler gives it a fatal cut, then everyone nearby runs away before it dies and explodes. You keep the meat and leather.
 
 [img]https://raw.githubusercontent.com/guillaume-gc/rimworld-smart-hunter/main/Docs/Assets/SmartHunterDemo3.gif[/img]
-[i]A colonist cuts a boomalope, then gets away before it explodes.[/i]
+[i]A pawn cuts a boomalope, then gets away before it explodes.[/i]
 
 [h2]Choose where animals are slaughtered[/h2]
 Place a slaughter spot (Architect > Misc), and handlers bring the animals there. You can choose which animals each spot accepts. It is not the game's butcher spot: animals are killed on a slaughter spot, and their corpses are cut into meat and leather on a butcher spot or table. Place it away from anything that can burn if you use it for exploding animals.
 
 [img]https://raw.githubusercontent.com/guillaume-gc/rimworld-smart-hunter/main/Docs/Assets/SmartHunterDemo4.gif[/img]
-[i]A colonist leads a boomalope to a slaughter spot, cuts it there, then gets away before it explodes.[/i]
+[i]A pawn leads a boomalope to a slaughter spot, cuts it there, then gets away before it explodes.[/i]
 
 [h2]Compatibility[/h2]
 [list]
@@ -46,7 +46,7 @@ Place a slaughter spot (Architect > Misc), and handlers bring the animals there.
 [h2]Known issues[/h2]
 [list]
 [*]A wounded prey can leave the map before it is downed (pretty unlikely according to my tests). Lowering the time in the settings makes this less likely.
-[*]With Allow Tool, undrafted colonists can go and get a corpse in a dangerous place, during a raid for example. Keeping only prey designated for hunting avoids most of these trips.
+[*]With Allow Tool, undrafted pawns can go and get a corpse in a dangerous place, during a raid for example. Keeping only prey designated for hunting avoids most of these trips.
 [/list]
 
 [h2]More[/h2]

@@ -13,11 +13,11 @@ Makes animal hunting and handling in RimWorld smarter. Each feature can be turne
 
 - **Slaughter exploding animals safely.** Boomalopes and boomrats explode a few minutes after the handler's cut, so that everyone has time to get away.
 
-  ![A colonist cuts a boomalope, then gets away before it explodes.](https://raw.githubusercontent.com/guillaume-gc/rimworld-smart-hunter/main/Docs/Assets/SmartHunterDemo3.gif)
+  ![A pawn cuts a boomalope, then gets away before it explodes.](https://raw.githubusercontent.com/guillaume-gc/rimworld-smart-hunter/main/Docs/Assets/SmartHunterDemo3.gif)
 
 - **Choose where animals are slaughtered.** Place a slaughter spot, and handlers bring the animals there to kill them. It is not the game's butcher spot, where corpses are cut into meat and leather.
 
-  ![A colonist leads a boomalope to a slaughter spot, cuts it there, then gets away before it explodes.](https://raw.githubusercontent.com/guillaume-gc/rimworld-smart-hunter/main/Docs/Assets/SmartHunterDemo4.gif)
+  ![A pawn leads a boomalope to a slaughter spot, cuts it there, then gets away before it explodes.](https://raw.githubusercontent.com/guillaume-gc/rimworld-smart-hunter/main/Docs/Assets/SmartHunterDemo4.gif)
 
 [Docs/behavior.md](Docs/behavior.md) describes how each feature works, its special cases and its settings.
 
@@ -26,7 +26,7 @@ Makes animal hunting and handling in RimWorld smarter. Each feature can be turne
 Smart Hunter improves the quality of life of hunting and handling animals.
 
 - **Vanilla plus**: it should feel like part of the base game. It removes tedious or frustrating moments, without changing the balance or adding a new layer of gameplay.
-- **You stay in control**: colonists make better decisions, but you still choose what to hunt and slaughter, and your orders come first.
+- **You stay in control**: pawns make better decisions, but you still choose what to hunt and slaughter, and your orders come first.
 - **Configurable**: each feature can be turned off, and its important choices are settings. The default values suit most colonies.
 - **Simple**: each feature is easy to understand, and a setting is only added when players have a real reason to change it.
 - **Light and compatible**: it must not slow the game down, and works alongside other mods rather than replacing what they do. Apart from Harmony, it does not require any other mod: a feature that relies on one, such as Allow Tool, is simply inactive without it.
@@ -56,7 +56,7 @@ If the game was running, restart it.
 ## Known issues
 
 - A wounded prey can leave the map before it is downed, although this was rare in tests. It is then lost, as in the vanilla game when a wounded animal escapes. A lower threshold makes this less likely, because hunters shoot longer.
-- With Allow Tool, a corpse to haul urgently is also allowed, even far from the colony: undrafted colonists can go and get it in a dangerous place, during a raid or an infestation for example. Keeping only prey designated for hunting avoids most of these trips. Insectoids are off by default to avoid those to an infestation.
+- With Allow Tool, a corpse to haul urgently is also allowed, even far from the colony: undrafted pawns can go and get it in a dangerous place, during a raid or an infestation for example. Keeping only prey designated for hunting avoids most of these trips. Insectoids are off by default to avoid those to an infestation.
 - With Allow Tool, its alert about missing storage is shown when no storage accepts these corpses.
 
 ## Ideas for later
