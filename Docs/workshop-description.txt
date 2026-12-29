@@ -1,4 +1,4 @@
-Makes hunting smarter with configurable quality of life improvements. Compatible with vanilla, Combat Extended or Yayo's Combat 3. 
+Makes animal hunting and handling smarter with configurable quality of life improvements. Compatible with vanilla, Combat Extended or Yayo's Combat 3. 
 
 [h2]Leave a prey that is bleeding out[/h2]
 In the vanilla game, hunters keep shooting a prey even when its wounds are already enough to down it.
@@ -13,7 +13,15 @@ You can still right-click a prey that they leave, and force its hunt.
 Off by default. When it is on, hunters do not come back to kill a downed prey that is bleeding enough to die by itself: haulers bring back its corpse once it is dead. Hunters still kill one that is not bleeding enough.
 
 [h2]Haul corpses urgently[/h2]
-With Allow Tool, the corpses of animals are hauled before other work, so they are less likely to rot if they died without a hunter to pick them up, which is more likely with this mod, since they tend to die more from bleeding. You can choose which animals this applies to.
+With Allow Tool, the corpses of animals are hauled before other work, so they are less likely to rot if they died without a hunter to pick them up, which is more likely with this mod, since they tend to die more from bleeding. You can choose which animals this applies to. By default, rotten corpses are not hauled urgently.
+
+[h2]Slaughter exploding animals safely[/h2]
+In the vanilla game, a handler who slaughters a boomalope or a boomrat is caught in the explosion.
+
+With this mod, the handler gives it a fatal cut, then everyone nearby runs away before it dies and explodes. You keep the meat and leather.
+
+[h2]Choose where animals are slaughtered[/h2]
+Place a slaughter spot (Architect > Misc), and handlers bring the animals there. You can choose which animals each spot accepts. Place it away from anything that can burn if you use it for exploding animals.
 
 [h2]Compatibility[/h2]
 [list]
@@ -26,6 +34,7 @@ With Allow Tool, the corpses of animals are hauled before other work, so they ar
 [h2]Known issues[/h2]
 [list]
 [*]A wounded prey can leave the map before it is downed (pretty unlikely according to my tests). Lowering the time in the settings makes this less likely.
+[*]With Allow Tool, undrafted colonists can go and get a corpse in a dangerous place, during a raid for example. Keeping only prey designated for hunting avoids most of these trips.
 [/list]
 
 [h2]More[/h2]

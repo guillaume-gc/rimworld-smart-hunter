@@ -1,3 +1,14 @@
+1.5.0.
+
+Added
+- Boomalopes, boomrats and other animals that explode are now slaughtered safely: the handler gives them a fatal cut, then everyone nearby runs away before the explosion, about 10 in-game minutes later. This is on by default, so it changes how you slaughter these animals too: uncheck "Slaughter exploding animals safely" in the settings to go back to the vanilla behavior.
+- You can now choose where your animals are slaughtered: place a slaughter spot, from the Misc tab of the Architect menu, and handlers bring the animals there, one at a time. Its Animals tab lets you choose which ones.
+- A new setting, "Wait for an available slaughter spot", off by default: animals wait for a slaughter spot instead of being slaughtered where they stand when none is available.
+- With Allow Tool, a new setting, "Do not haul rotten animals urgently", on by default: colonists no longer hurry to haul the corpse of an animal that is already rotten when it dies.
+- With it, "Also cancel urgent hauling when a corpse rots before it is hauled", also on by default: an animal's corpse that rots before colonists get to it is no longer hauled urgently, even if you marked it yourself.
+- These two settings change how rotten corpses are hauled for you too: uncheck the first one to haul them urgently as before.
+
+
 1.3.1.
 
 Added
