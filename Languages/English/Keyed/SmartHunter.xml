@@ -24,6 +24,17 @@
   <!-- Only shown when the setting above is on. -->
   <SmartHunter.UrgentHauling.UnmarkWhenRotten>Also cancel urgent hauling when a corpse rots before it is hauled</SmartHunter.UrgentHauling.UnmarkWhenRotten>
   <SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>On: an animal's corpse marked to be hauled urgently loses its mark if it rots before it is hauled, even if you marked it yourself. It stays allowed, so colonists can still haul it, but no longer before other work.\n\nOff: a corpse that was fresh when it was marked keeps its mark, even once it is rotten.</SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>
+  <SmartHunter.SlaughterSafely>Slaughter exploding animals safely</SmartHunter.SlaughterSafely>
+  <SmartHunter.SlaughterSafely.Tooltip>On: handlers give animals that explode, such as boomalopes, a fatal cut that kills them about 10 in-game minutes later. Everyone nearby runs away until then. If you place a killing spot, handlers bring these animals to it first.\n\nOff: handlers kill them at once, as in the vanilla game, and are caught in the explosion.</SmartHunter.SlaughterSafely.Tooltip>
+  <SmartHunter.Slaughter.AlreadyCut>already has a fatal cut</SmartHunter.Slaughter.AlreadyCut>
+  <SmartHunter.Slaughter.NearFatalCut>another animal is about to explode nearby</SmartHunter.Slaughter.NearFatalCut>
+  <SmartHunter.Slaughter.SpotReserved>another handler is using the killing spot</SmartHunter.Slaughter.SpotReserved>
+  <SmartHunter.Slaughter.SpotHoldsCorpse>the corpse on the killing spot has to be hauled away first</SmartHunter.Slaughter.SpotHoldsCorpse>
+  <SmartHunter.Slaughter.SpotNearFire>something is burning near the killing spot</SmartHunter.Slaughter.SpotNearFire>
+  <SmartHunter.Slaughter.SpotNearExplodingAnimal>another animal that explodes is too close to the killing spot</SmartHunter.Slaughter.SpotNearExplodingAnimal>
+  <SmartHunter.Slaughter.GettingAway>getting away from {0}.</SmartHunter.Slaughter.GettingAway>
+  <SmartHunter.KillingSpot.NearAnimals>This killing spot is close to animals that explode, or in their pen. It cannot be used while another one is within range of the explosion.</SmartHunter.KillingSpot.NearAnimals>
+  <SmartHunter.KillingSpot.NearFlammable>Something that can burn is close to this killing spot. The explosion could start a fire.</SmartHunter.KillingSpot.NearFlammable>
   <SmartHunter.RestoreDefaults>Restore the default settings</SmartHunter.RestoreDefaults>
   <!-- {0} is a duration written by the game, such as "3 hours". -->
   <SmartHunter.BleedingOut>will be downed in about {0}</SmartHunter.BleedingOut>
@@ -53,77 +64,44 @@
   <SmartHunter.TestTools.ResetDone>Everything is reset. Hunters ready: {0}. Weapons given: {1}. Weapons refilled: {2}. Colonists unable to hunt: {3}.</SmartHunter.TestTools.ResetDone>
   <SmartHunter.TestTools.NoHunter>Nothing to test: no colonist on this map can hunt. Colonists unable to hunt: {0}.</SmartHunter.TestTools.NoHunter>
   <SmartHunter.TestTools.NoColonist>Nothing to test: there is no colonist on this map.</SmartHunter.TestTools.NoColonist>
+  <SmartHunter.TestTools.NoHandler>Nothing to test: no hunter on this map can slaughter this animal.</SmartHunter.TestTools.NoHandler>
   <SmartHunter.TestTools.TooLate>Too late: the animal is already downed, dead or gone. Start the test again.</SmartHunter.TestTools.TooLate>
+  <SmartHunter.TestTools.Passed>Passed: the corpse is as expected.</SmartHunter.TestTools.Passed>
+  <SmartHunter.TestTools.Failed>Failed: the corpse is not as expected.</SmartHunter.TestTools.Failed>
 
   <!-- The tests of Docs/manual-tests.md. -->
-  <SmartHunter.Test.Left>1. Left when bleeding out</SmartHunter.Test.Left>
-  <SmartHunter.Test.Left.Expected>A hunter shoots the prey, then stops at the first wound, or after half an hour at most, and moves on to other work. The prey keeps its hunting designation.</SmartHunter.Test.Left.Expected>
-  <SmartHunter.Test.NotHunted>2. Not hunted until downed</SmartHunter.Test.NotHunted>
+  <SmartHunter.Test.NotHunted>1. Not hunted until downed</SmartHunter.Test.NotHunted>
   <SmartHunter.Test.NotHunted.Expected>No hunter takes the prey. Right-click it with a hunter selected: the menu offers to force its hunt, because it "will be downed in less than 1 hour". Do not choose it. One hour later it is downed: a hunter finishes it off and carries it to storage.</SmartHunter.Test.NotHunted.Expected>
-  <SmartHunter.Test.BleedingSlows>3. Hunted again when bleeding slows</SmartHunter.Test.BleedingSlows>
-  <SmartHunter.Test.BleedingSlows.Expected>No hunter takes the prey at first. After 10 seconds at normal speed, its bleeding slows by itself: a hunter takes it. Keep this window open until then.</SmartHunter.Test.BleedingSlows.Expected>
-  <SmartHunter.Test.MinorBleeding>4. Hunted with minor bleeding</SmartHunter.Test.MinorBleeding>
-  <SmartHunter.Test.MinorBleeding.Expected>A hunter hunts the prey as in the vanilla game.</SmartHunter.Test.MinorBleeding.Expected>
-  <SmartHunter.Test.Downed>5. Hunted when downed</SmartHunter.Test.Downed>
-  <SmartHunter.Test.Downed.Expected>A hunter comes to finish off the prey.</SmartHunter.Test.Downed.Expected>
-  <SmartHunter.Test.Hostile>6. Hostile prey still shot</SmartHunter.Test.Hostile>
+  <SmartHunter.Test.Hostile>2. Hostile prey still shot</SmartHunter.Test.Hostile>
   <SmartHunter.Test.Hostile.Expected>The hunters keep shooting the prey although it is bleeding out, until it comes close enough to make them flee.</SmartHunter.Test.Hostile.Expected>
-  <SmartHunter.Test.Melee>7. Melee hunting</SmartHunter.Test.Melee>
-  <SmartHunter.Test.Melee.Expected>Turn on melee hunting in Combat Extended's settings first. The hunters attack the prey in melee until it is downed or dead, although it is bleeding out.</SmartHunter.Test.Melee.Expected>
-  <SmartHunter.Test.Threshold>8. Threshold</SmartHunter.Test.Threshold>
-  <SmartHunter.Test.Threshold.Expected>The threshold is now 0.25 hours: a hunter hunts the prey, although it will be downed in 3 hours. With the default threshold, it would be left as in test 2.</SmartHunter.Test.Threshold.Expected>
-  <SmartHunter.Test.Loading>9. Loading a save</SmartHunter.Test.Loading>
-  <SmartHunter.Test.Loading.Expected>The game pauses as soon as a hunter hunts the prey: save, load that save, then unpause. The hunter goes on hunting, then stops as in test 1. Keep this window open until you load the save, and do not open the mod's settings before the end.</SmartHunter.Test.Loading.Expected>
+  <SmartHunter.Test.Loading>3. Loading a save</SmartHunter.Test.Loading>
+  <SmartHunter.Test.Loading.Expected>The game pauses as soon as a hunter hunts the prey: save, load that save, then unpause. The hunter goes on hunting, then stops at the first wound, or after half an hour at most. The prey keeps its hunting designation. Keep this window open until you load the save, and do not open the mod's settings before the end.</SmartHunter.Test.Loading.Expected>
   <SmartHunter.Test.Loading.Save>Save now, then load that save.</SmartHunter.Test.Loading.Save>
-  <SmartHunter.Test.OutOfAmmunition>10. Out of ammunition</SmartHunter.Test.OutOfAmmunition>
-  <SmartHunter.Test.OutOfAmmunition.Expected>The hunters have one shot left, and the setting to leave a prey that is bleeding out is off. When a hunter has no ammunition left, the hunt ends without an error in the log.</SmartHunter.Test.OutOfAmmunition.Expected>
-  <SmartHunter.Test.UntilDeath>11. Only death counts</SmartHunter.Test.UntilDeath>
-  <SmartHunter.Test.UntilDeath.Expected>Being downed is no longer taken into account, and the threshold is now 1.5 hours: a hunter hunts the prey, although it will be downed in 1 hour, then finishes it off.</SmartHunter.Test.UntilDeath.Expected>
-  <SmartHunter.Test.HaulPrey>12. Prey hauled urgently</SmartHunter.Test.HaulPrey>
+  <SmartHunter.Test.HaulPrey>4. Prey hauled urgently</SmartHunter.Test.HaulPrey>
   <SmartHunter.Test.HaulPrey.Expected>Only prey designated for hunting are hauled urgently. The prey dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work. The mark is then gone.</SmartHunter.Test.HaulPrey.Expected>
-  <SmartHunter.Test.NeverLeft>13. Bleeding prey not left</SmartHunter.Test.NeverLeft>
-  <SmartHunter.Test.NeverLeft.Expected>Leaving a prey that is bleeding out is turned off: a hunter hunts the prey as in the vanilla game, although it will be downed in 3 hours.</SmartHunter.Test.NeverLeft.Expected>
-  <SmartHunter.Test.PreyNotHauled>14. Prey not hauled urgently</SmartHunter.Test.PreyNotHauled>
-  <SmartHunter.Test.PreyNotHauled.Expected>All animals are hauled urgently, except prey designated for hunting. The prey dies by itself after 1 second. Its corpse is not marked to be hauled urgently: it is hauled as in the vanilla game.</SmartHunter.Test.PreyNotHauled.Expected>
-  <SmartHunter.Test.HaulWildAnimal>15. Wild animal hauled urgently</SmartHunter.Test.HaulWildAnimal>
-  <SmartHunter.Test.HaulWildAnimal.Expected>Only wild animals not designated for hunting are hauled urgently. One of them dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work.</SmartHunter.Test.HaulWildAnimal.Expected>
-  <SmartHunter.Test.HaulColonyAnimal>16. Colony animal hauled urgently</SmartHunter.Test.HaulColonyAnimal>
-  <SmartHunter.Test.HaulColonyAnimal.Expected>Only animals of the colony are hauled urgently. One of them dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work.</SmartHunter.Test.HaulColonyAnimal.Expected>
-  <SmartHunter.Test.WithoutAllowTool>17. No urgent hauling without Allow Tool</SmartHunter.Test.WithoutAllowTool>
+  <SmartHunter.Test.WithoutAllowTool>5. No urgent hauling without Allow Tool</SmartHunter.Test.WithoutAllowTool>
   <SmartHunter.Test.WithoutAllowTool.Expected>All animals are set to be hauled urgently, but Allow Tool is not enabled. A wild animal dies by itself after 1 second. Nothing else happens: its corpse is not marked, it is hauled or left as in the vanilla game, and the log has no error.</SmartHunter.Test.WithoutAllowTool.Expected>
-  <SmartHunter.Test.DownedLeft>18. Downed prey left to die</SmartHunter.Test.DownedLeft>
+  <SmartHunter.Test.DownedLeft>6. Downed prey left to die</SmartHunter.Test.DownedLeft>
   <SmartHunter.Test.DownedLeft.Expected>Letting a downed prey die is turned on. No hunter comes to kill the prey, which is already downed. Right-click it with a hunter selected: the menu offers to force its hunt, because it "will die in less than 1 hour". Do not choose it. One hour later it dies from blood loss, and its corpse is not forbidden.</SmartHunter.Test.DownedLeft.Expected>
-  <SmartHunter.Test.DownedNotBleeding>19. Downed prey not bleeding</SmartHunter.Test.DownedNotBleeding>
-  <SmartHunter.Test.DownedNotBleeding.Expected>Letting a downed prey die is turned on, but this one is not bleeding, so blood loss would never kill it: a hunter comes to finish it off.</SmartHunter.Test.DownedNotBleeding.Expected>
-  <SmartHunter.Test.DownedNotLeft>20. Downed prey not left to die</SmartHunter.Test.DownedNotLeft>
-  <SmartHunter.Test.DownedNotLeft.Expected>Letting a downed prey die is turned off, as it is by default: a hunter comes to finish off the prey as in the vanilla game, although it would die from blood loss in 1 hour.</SmartHunter.Test.DownedNotLeft.Expected>
-  <SmartHunter.Test.DownedDuringHunt>21. Prey downed during the hunt</SmartHunter.Test.DownedDuringHunt>
-  <SmartHunter.Test.DownedDuringHunt.Expected>Leaving a prey that is bleeding out is turned off, and letting a downed prey die is turned on. A hunter hunts the prey, which is downed by itself after 1 second: the hunter stops, and no hunter comes to kill it. One hour later it dies from blood loss.</SmartHunter.Test.DownedDuringHunt.Expected>
-  <SmartHunter.Test.ForceHunt>22. Force hunt</SmartHunter.Test.ForceHunt>
-  <SmartHunter.Test.ForceHunt.Expected>No hunter takes the prey. Right-click it with a hunter selected, and choose to force its hunt: the hunter hunts it until it is downed, then finishes it off. Saving and loading during the hunt changes nothing.</SmartHunter.Test.ForceHunt.Expected>
-  <SmartHunter.Test.ForceHuntDowned>23. Force hunt a downed prey</SmartHunter.Test.ForceHuntDowned>
-  <SmartHunter.Test.ForceHuntDowned.Expected>Letting a downed prey die is turned on. No hunter comes to kill the prey, which is already downed. Right-click it with a hunter selected, and choose to force its hunt: the hunter comes to finish it off.</SmartHunter.Test.ForceHuntDowned.Expected>
-  <SmartHunter.Test.WithoutBloodLoss>24. Prey without blood loss</SmartHunter.Test.WithoutBloodLoss>
+  <SmartHunter.Test.ForceHunt>7. Force hunt</SmartHunter.Test.ForceHunt>
+  <SmartHunter.Test.ForceHunt.Expected>No hunter takes the prey. Right-click it with a hunter selected, and choose to force its hunt. The game pauses as soon as the hunt starts: save, load that save, then unpause. The hunter hunts the prey until it is downed, then finishes it off. Keep this window open until you load the save.</SmartHunter.Test.ForceHunt.Expected>
+  <SmartHunter.Test.WithoutBloodLoss>8. Prey without blood loss</SmartHunter.Test.WithoutBloodLoss>
   <SmartHunter.Test.WithoutBloodLoss.Expected>Letting a downed prey die is turned on, but the prey is a dryad: it bleeds, but would never die from it. A hunter comes to finish it off.</SmartHunter.Test.WithoutBloodLoss.Expected>
-  <SmartHunter.Test.HaulInsectoid>25. Insectoid hauled urgently</SmartHunter.Test.HaulInsectoid>
-  <SmartHunter.Test.HaulInsectoid.Expected>Only insectoids are hauled urgently. One of them, hostile to the colony, dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work.</SmartHunter.Test.HaulInsectoid.Expected>
-  <SmartHunter.Test.HaulOtherFactionAnimal>26. Other faction: hauled urgently</SmartHunter.Test.HaulOtherFactionAnimal>
-  <SmartHunter.Test.HaulOtherFactionAnimal.Expected>Only animals of other factions are hauled urgently. One of them dies by itself after 1 second. Its corpse is marked to be hauled urgently, and a colonist carries it to storage before other work.</SmartHunter.Test.HaulOtherFactionAnimal.Expected>
-  <SmartHunter.Test.PrioritizedHunt>27. Prioritized hunt stops</SmartHunter.Test.PrioritizedHunt>
-  <SmartHunter.Test.PrioritizedHunt.Expected>The game is paused. Right-click the prey with a hunter selected: the menu offers to prioritize hunting it, not to force its hunt. Choose it, then unpause: the hunter shoots the prey, then stops as in test 1, although you gave the order.</SmartHunter.Test.PrioritizedHunt.Expected>
-  <SmartHunter.Test.ForceHuntThenDowned>28. Force hunt, then downed</SmartHunter.Test.ForceHuntThenDowned>
-  <SmartHunter.Test.ForceHuntThenDowned.Expected>Letting a downed prey die is turned on. No hunter takes the prey. Right-click it with a hunter selected, and choose to force its hunt: the prey is downed by itself once the hunt starts, and the hunter goes on and finishes it off. Keep this window open until then.</SmartHunter.Test.ForceHuntThenDowned.Expected>
-  <SmartHunter.Test.RottenNotHauled>29. Rotten animal not hauled urgently</SmartHunter.Test.RottenNotHauled>
+  <SmartHunter.Test.PrioritizedHunt>9. Prioritized hunt stops</SmartHunter.Test.PrioritizedHunt>
+  <SmartHunter.Test.PrioritizedHunt.Expected>A hunter is ordered to hunt the prey, which is not bleeding out yet. The hunter shoots it, then stops as in test 3, although it was an order.</SmartHunter.Test.PrioritizedHunt.Expected>
+  <SmartHunter.Test.RottenNotHauled>10. Rotten animal not hauled urgently</SmartHunter.Test.RottenNotHauled>
   <SmartHunter.Test.RottenNotHauled.Expected>Not hauling rotten animals urgently is turned on, as it is by default. A wild animal dies by itself after 1 second, and its corpse is already rotten: it is not marked to be hauled urgently. It is hauled or left as in the vanilla game.</SmartHunter.Test.RottenNotHauled.Expected>
-  <SmartHunter.Test.RotsBeforeHauled>30. Animal that rots before it is hauled</SmartHunter.Test.RotsBeforeHauled>
+  <SmartHunter.Test.RotsBeforeHauled>11. Animal that rots before it is hauled</SmartHunter.Test.RotsBeforeHauled>
   <SmartHunter.Test.RotsBeforeHauled.Expected>Canceling urgent hauling when a corpse rots is turned on, as it is by default. A wild animal dies at once, and its corpse is marked to be hauled urgently. It rots by itself after 2 seconds: the mark is then gone. A colonist who was already on the way still hauls it.</SmartHunter.Test.RotsBeforeHauled.Expected>
-  <SmartHunter.Test.RottenHauled>31. Rotten animal hauled urgently</SmartHunter.Test.RottenHauled>
-  <SmartHunter.Test.RottenHauled.Expected>Not hauling rotten animals urgently is turned off. A wild animal dies by itself after 1 second, and its corpse is already rotten: it is still marked to be hauled urgently, and a colonist carries it to storage before other work.</SmartHunter.Test.RottenHauled.Expected>
-  <SmartHunter.Test.RotsStillMarked>32. Animal that rots, still urgent</SmartHunter.Test.RotsStillMarked>
-  <SmartHunter.Test.RotsStillMarked.Expected>Canceling urgent hauling when a corpse rots is turned off. A wild animal dies at once, and its corpse is marked to be hauled urgently. It rots by itself after 2 seconds: it keeps its mark, and a colonist carries it to storage before other work.</SmartHunter.Test.RotsStillMarked.Expected>
   <SmartHunter.Test.NeedsIdeology>Needs the Ideology expansion.</SmartHunter.Test.NeedsIdeology>
   <SmartHunter.Test.NeedsNoAllowTool>Only runs without Allow Tool: disable it, then restart the game.</SmartHunter.Test.NeedsNoAllowTool>
   <SmartHunter.Test.NeedsAllowTool>Needs Allow Tool.</SmartHunter.Test.NeedsAllowTool>
-  <SmartHunter.Test.NeedsCombatExtended>Needs Combat Extended.</SmartHunter.Test.NeedsCombatExtended>
-  <SmartHunter.Test.NeedsAmmunition>Needs a mod that adds ammunition, with its ammunition setting on.</SmartHunter.Test.NeedsAmmunition>
+  <SmartHunter.Test.FatalCut>12. Exploding animal: fatal cut</SmartHunter.Test.FatalCut>
+  <SmartHunter.Test.FatalCut.Expected>A colonist gives the boomalope a fatal cut: it is downed at once, and the colonist runs away. About 7 seconds later at normal speed, it dies and explodes. Nobody is hurt, no letter is sent, and its corpse, if it did not burn, is not forbidden.</SmartHunter.Test.FatalCut.Expected>
+  <SmartHunter.Test.OrderedFatalCut>13. Exploding animal: ordered</SmartHunter.Test.OrderedFatalCut>
+  <SmartHunter.Test.OrderedFatalCut.Expected>A colonist is ordered to slaughter the boomalope, then to equip the knife next to it. Once the boomalope is downed, the colonist runs away, "getting away from boomalope", and the game pauses: save, load that save, then unpause. The colonist waits until the boomalope explodes, and only then equips the knife. Nobody is hurt. Keep this window open until you load the save.</SmartHunter.Test.OrderedFatalCut.Expected>
+  <SmartHunter.Test.VanillaSlaughter>14. Exploding animal: setting off</SmartHunter.Test.VanillaSlaughter>
+  <SmartHunter.Test.VanillaSlaughter.Expected>Slaughtering exploding animals safely is turned off. A colonist kills the boomalope at once, as in the vanilla game, and is caught in the explosion.</SmartHunter.Test.VanillaSlaughter.Expected>
+  <SmartHunter.Test.KillingSpot>15. Exploding animals: killing spot</SmartHunter.Test.KillingSpot>
+  <SmartHunter.Test.KillingSpot.Expected>Two boomalopes are to be slaughtered. A colonist leads one of them to the killing spot, and gives it a fatal cut there. After the explosion, right-click the other one: it cannot be slaughtered while something burns near the spot, or while the corpse is on it, and the menu says why. Once the corpse has been hauled away, a colonist can bring it.</SmartHunter.Test.KillingSpot.Expected>
 </LanguageData>

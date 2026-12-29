@@ -24,6 +24,17 @@
   <!-- Only shown when the setting above is on. -->
   <SmartHunter.UrgentHauling.UnmarkWhenRotten>Annuler aussi le transport urgent d'un cadavre qui pourrit avant d'être transporté</SmartHunter.UrgentHauling.UnmarkWhenRotten>
   <SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>Coché : le cadavre d'un animal marqué à transporter en urgence perd sa marque s'il pourrit avant d'être transporté, même si vous l'avez marqué vous-même. Il reste autorisé : les colons peuvent toujours le transporter, mais plus avant tout autre travail.\n\nDécoché : un cadavre marqué quand il était frais garde sa marque, même une fois pourri.</SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>
+  <SmartHunter.SlaughterSafely>Abattre sans danger les animaux qui explosent</SmartHunter.SlaughterSafely>
+  <SmartHunter.SlaughterSafely.Tooltip>Coché : les dresseurs font aux animaux qui explosent, comme les boomalopes, une entaille mortelle qui les tue environ 10 minutes de jeu plus tard. D'ici là, tous ceux qui sont proches s'enfuient. Si vous placez un emplacement d'abattage, les dresseurs y amènent d'abord ces animaux.\n\nDécoché : les dresseurs les tuent aussitôt, comme dans le jeu de base, et sont pris dans l'explosion.</SmartHunter.SlaughterSafely.Tooltip>
+  <SmartHunter.Slaughter.AlreadyCut>a déjà une entaille mortelle</SmartHunter.Slaughter.AlreadyCut>
+  <SmartHunter.Slaughter.NearFatalCut>un autre animal va exploser à proximité</SmartHunter.Slaughter.NearFatalCut>
+  <SmartHunter.Slaughter.SpotReserved>un autre dresseur utilise l'emplacement d'abattage</SmartHunter.Slaughter.SpotReserved>
+  <SmartHunter.Slaughter.SpotHoldsCorpse>le corps sur l'emplacement d'abattage doit d'abord être transporté</SmartHunter.Slaughter.SpotHoldsCorpse>
+  <SmartHunter.Slaughter.SpotNearFire>quelque chose brûle près de l'emplacement d'abattage</SmartHunter.Slaughter.SpotNearFire>
+  <SmartHunter.Slaughter.SpotNearExplodingAnimal>un autre animal qui explose est trop près de l'emplacement d'abattage</SmartHunter.Slaughter.SpotNearExplodingAnimal>
+  <SmartHunter.Slaughter.GettingAway>se met à l'abri de l'explosion ({0}).</SmartHunter.Slaughter.GettingAway>
+  <SmartHunter.KillingSpot.NearAnimals>Cet emplacement d'abattage est près d'animaux qui explosent, ou dans leur enclos. Il ne peut pas servir tant qu'un autre est à portée de l'explosion.</SmartHunter.KillingSpot.NearAnimals>
+  <SmartHunter.KillingSpot.NearFlammable>Quelque chose qui peut brûler est près de cet emplacement d'abattage. L'explosion pourrait déclencher un incendie.</SmartHunter.KillingSpot.NearFlammable>
   <SmartHunter.RestoreDefaults>Rétablir les réglages par défaut</SmartHunter.RestoreDefaults>
   <!-- {0} is a duration written by the game, such as "3 hours". -->
   <SmartHunter.BleedingOut>sera à terre dans environ {0}</SmartHunter.BleedingOut>
@@ -53,77 +64,44 @@
   <SmartHunter.TestTools.ResetDone>Tout est réinitialisé. Chasseurs prêts : {0}. Armes données : {1}. Armes rechargées : {2}. Colons incapables de chasser : {3}.</SmartHunter.TestTools.ResetDone>
   <SmartHunter.TestTools.NoHunter>Rien à tester : aucun colon sur cette carte ne peut chasser. Colons incapables de chasser : {0}.</SmartHunter.TestTools.NoHunter>
   <SmartHunter.TestTools.NoColonist>Rien à tester : il n'y a aucun colon sur cette carte.</SmartHunter.TestTools.NoColonist>
+  <SmartHunter.TestTools.NoHandler>Rien à tester : aucun chasseur sur cette carte ne peut abattre cet animal.</SmartHunter.TestTools.NoHandler>
   <SmartHunter.TestTools.TooLate>Trop tard : l'animal est déjà à terre, mort ou parti. Relancez le test.</SmartHunter.TestTools.TooLate>
+  <SmartHunter.TestTools.Passed>Réussi : le corps est comme prévu.</SmartHunter.TestTools.Passed>
+  <SmartHunter.TestTools.Failed>Échoué : le corps n'est pas comme prévu.</SmartHunter.TestTools.Failed>
 
   <!-- The tests of Docs/manual-tests.md. -->
-  <SmartHunter.Test.Left>1. Laissée quand elle se vide de son sang</SmartHunter.Test.Left>
-  <SmartHunter.Test.Left.Expected>Un chasseur tire sur la proie, puis s'arrête à la première blessure, ou après une demi-heure au plus, et passe à autre chose. La proie garde sa désignation de chasse.</SmartHunter.Test.Left.Expected>
-  <SmartHunter.Test.NotHunted>2. Pas chassée avant d'être à terre</SmartHunter.Test.NotHunted>
+  <SmartHunter.Test.NotHunted>1. Pas chassée avant d'être à terre</SmartHunter.Test.NotHunted>
   <SmartHunter.Test.NotHunted.Expected>Aucun chasseur ne prend la proie. Clic droit dessus avec un chasseur sélectionné : le menu propose de forcer sa chasse, car elle « sera à terre dans moins d'une heure ». Ne le choisissez pas. Une heure plus tard, elle est à terre : un chasseur l'achève et la rapporte au stockage.</SmartHunter.Test.NotHunted.Expected>
-  <SmartHunter.Test.BleedingSlows>3. Chassée à nouveau si elle saigne moins</SmartHunter.Test.BleedingSlows>
-  <SmartHunter.Test.BleedingSlows.Expected>Aucun chasseur ne prend la proie au début. Après 10 secondes en vitesse normale, son saignement ralentit tout seul : un chasseur la prend. Gardez cette fenêtre ouverte jusque-là.</SmartHunter.Test.BleedingSlows.Expected>
-  <SmartHunter.Test.MinorBleeding>4. Chassée avec un saignement mineur</SmartHunter.Test.MinorBleeding>
-  <SmartHunter.Test.MinorBleeding.Expected>Un chasseur chasse la proie comme dans le jeu de base.</SmartHunter.Test.MinorBleeding.Expected>
-  <SmartHunter.Test.Downed>5. Chassée quand elle est à terre</SmartHunter.Test.Downed>
-  <SmartHunter.Test.Downed.Expected>Un chasseur vient achever la proie.</SmartHunter.Test.Downed.Expected>
-  <SmartHunter.Test.Hostile>6. Hostile : toujours visée</SmartHunter.Test.Hostile>
+  <SmartHunter.Test.Hostile>2. Hostile : toujours visée</SmartHunter.Test.Hostile>
   <SmartHunter.Test.Hostile.Expected>Les chasseurs continuent de tirer sur la proie, même si elle se vide de son sang, jusqu'à ce qu'elle soit assez proche pour les faire fuir.</SmartHunter.Test.Hostile.Expected>
-  <SmartHunter.Test.Melee>7. Chasse en mêlée</SmartHunter.Test.Melee>
-  <SmartHunter.Test.Melee.Expected>Activez d'abord la chasse en mêlée dans les réglages de Combat Extended. Les chasseurs attaquent la proie en mêlée jusqu'à ce qu'elle soit à terre ou morte, même si elle se vide de son sang.</SmartHunter.Test.Melee.Expected>
-  <SmartHunter.Test.Threshold>8. Seuil</SmartHunter.Test.Threshold>
-  <SmartHunter.Test.Threshold.Expected>Le seuil est maintenant de 0,25 heure : un chasseur chasse la proie, même si elle sera à terre dans 3 heures. Avec le seuil par défaut, elle serait laissée comme dans le test 2.</SmartHunter.Test.Threshold.Expected>
-  <SmartHunter.Test.Loading>9. Chargement d'une sauvegarde</SmartHunter.Test.Loading>
-  <SmartHunter.Test.Loading.Expected>Le jeu se met en pause dès qu'un chasseur chasse la proie : sauvegardez, chargez cette sauvegarde, puis enlevez la pause. Le chasseur continue la chasse, puis s'arrête comme dans le test 1. Gardez cette fenêtre ouverte jusqu'au chargement, et n'ouvrez pas les réglages du mod avant la fin.</SmartHunter.Test.Loading.Expected>
+  <SmartHunter.Test.Loading>3. Chargement d'une sauvegarde</SmartHunter.Test.Loading>
+  <SmartHunter.Test.Loading.Expected>Le jeu se met en pause dès qu'un chasseur chasse la proie : sauvegardez, chargez cette sauvegarde, puis enlevez la pause. Le chasseur continue la chasse, puis s'arrête à la première blessure, ou après une demi-heure au plus. La proie reste désignée pour la chasse. Gardez cette fenêtre ouverte jusqu'au chargement, et n'ouvrez pas les réglages du mod avant la fin.</SmartHunter.Test.Loading.Expected>
   <SmartHunter.Test.Loading.Save>Sauvegardez maintenant, puis chargez cette sauvegarde.</SmartHunter.Test.Loading.Save>
-  <SmartHunter.Test.OutOfAmmunition>10. Plus de munitions</SmartHunter.Test.OutOfAmmunition>
-  <SmartHunter.Test.OutOfAmmunition.Expected>Il reste un seul tir aux chasseurs, et le réglage pour laisser une proie qui se vide de son sang est désactivé. Quand un chasseur n'a plus de munitions, la chasse se termine sans erreur dans le journal.</SmartHunter.Test.OutOfAmmunition.Expected>
-  <SmartHunter.Test.UntilDeath>11. Seule la mort compte</SmartHunter.Test.UntilDeath>
-  <SmartHunter.Test.UntilDeath.Expected>La mise à terre n'est plus prise en compte, et le seuil est maintenant de 1,5 heure : un chasseur chasse la proie, même si elle sera à terre dans 1 heure, puis l'achève.</SmartHunter.Test.UntilDeath.Expected>
-  <SmartHunter.Test.HaulPrey>12. Proie : en urgence</SmartHunter.Test.HaulPrey>
+  <SmartHunter.Test.HaulPrey>4. Proie : en urgence</SmartHunter.Test.HaulPrey>
   <SmartHunter.Test.HaulPrey.Expected>Seules les proies désignées pour la chasse sont transportées en urgence. La proie meurt toute seule après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail. La marque disparaît ensuite.</SmartHunter.Test.HaulPrey.Expected>
-  <SmartHunter.Test.NeverLeft>13. Proie qui saigne non laissée</SmartHunter.Test.NeverLeft>
-  <SmartHunter.Test.NeverLeft.Expected>Laisser une proie qui se vide de son sang est désactivé : un chasseur chasse la proie comme dans le jeu de base, même si elle sera à terre dans 3 heures.</SmartHunter.Test.NeverLeft.Expected>
-  <SmartHunter.Test.PreyNotHauled>14. Proie : sans urgence</SmartHunter.Test.PreyNotHauled>
-  <SmartHunter.Test.PreyNotHauled.Expected>Tous les animaux sont transportés en urgence, sauf les proies désignées pour la chasse. La proie meurt toute seule après 1 seconde. Son corps n'est pas marqué à transporter en urgence : il est transporté comme dans le jeu de base.</SmartHunter.Test.PreyNotHauled.Expected>
-  <SmartHunter.Test.HaulWildAnimal>15. Animal sauvage : en urgence</SmartHunter.Test.HaulWildAnimal>
-  <SmartHunter.Test.HaulWildAnimal.Expected>Seuls les animaux sauvages non désignés pour la chasse sont transportés en urgence. L'un d'eux meurt tout seul après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.HaulWildAnimal.Expected>
-  <SmartHunter.Test.HaulColonyAnimal>16. Animal de la colonie : en urgence</SmartHunter.Test.HaulColonyAnimal>
-  <SmartHunter.Test.HaulColonyAnimal.Expected>Seuls les animaux de la colonie sont transportés en urgence. L'un d'eux meurt tout seul après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.HaulColonyAnimal.Expected>
-  <SmartHunter.Test.WithoutAllowTool>17. Pas d'urgence sans Allow Tool</SmartHunter.Test.WithoutAllowTool>
+  <SmartHunter.Test.WithoutAllowTool>5. Pas d'urgence sans Allow Tool</SmartHunter.Test.WithoutAllowTool>
   <SmartHunter.Test.WithoutAllowTool.Expected>Tous les animaux sont réglés pour être transportés en urgence, mais Allow Tool n'est pas activé. Un animal sauvage meurt tout seul après 1 seconde. Rien d'autre ne se passe : son corps n'est pas marqué, il est transporté ou laissé comme dans le jeu de base, et le journal ne contient aucune erreur.</SmartHunter.Test.WithoutAllowTool.Expected>
-  <SmartHunter.Test.DownedLeft>18. Proie à terre laissée mourir</SmartHunter.Test.DownedLeft>
+  <SmartHunter.Test.DownedLeft>6. Proie à terre laissée mourir</SmartHunter.Test.DownedLeft>
   <SmartHunter.Test.DownedLeft.Expected>Laisser mourir une proie à terre est activé. Aucun chasseur ne vient achever la proie, qui est déjà à terre. Clic droit dessus avec un chasseur sélectionné : le menu propose de forcer sa chasse, car elle « mourra dans moins d'une heure ». Ne le choisissez pas. Une heure plus tard, elle meurt de sa perte de sang, et son corps n'est pas interdit.</SmartHunter.Test.DownedLeft.Expected>
-  <SmartHunter.Test.DownedNotBleeding>19. Proie à terre qui ne saigne pas</SmartHunter.Test.DownedNotBleeding>
-  <SmartHunter.Test.DownedNotBleeding.Expected>Laisser mourir une proie à terre est activé, mais celle-ci ne saigne pas, donc sa perte de sang ne la tuerait jamais : un chasseur vient l'achever.</SmartHunter.Test.DownedNotBleeding.Expected>
-  <SmartHunter.Test.DownedNotLeft>20. Proie à terre non laissée mourir</SmartHunter.Test.DownedNotLeft>
-  <SmartHunter.Test.DownedNotLeft.Expected>Laisser mourir une proie à terre est désactivé, comme par défaut : un chasseur vient achever la proie comme dans le jeu de base, même si elle mourrait de sa perte de sang dans 1 heure.</SmartHunter.Test.DownedNotLeft.Expected>
-  <SmartHunter.Test.DownedDuringHunt>21. Proie à terre pendant la chasse</SmartHunter.Test.DownedDuringHunt>
-  <SmartHunter.Test.DownedDuringHunt.Expected>Laisser une proie qui se vide de son sang est désactivé, et laisser mourir une proie à terre est activé. Un chasseur chasse la proie, qui se retrouve à terre toute seule après 1 seconde : le chasseur s'arrête, et aucun chasseur ne vient l'achever. Une heure plus tard, elle meurt de sa perte de sang.</SmartHunter.Test.DownedDuringHunt.Expected>
-  <SmartHunter.Test.ForceHunt>22. Forcer la chasse</SmartHunter.Test.ForceHunt>
-  <SmartHunter.Test.ForceHunt.Expected>Aucun chasseur ne prend la proie. Clic droit dessus avec un chasseur sélectionné, puis choisissez de forcer sa chasse : le chasseur la chasse jusqu'à ce qu'elle soit à terre, puis l'achève. Sauvegarder et charger pendant la chasse ne change rien.</SmartHunter.Test.ForceHunt.Expected>
-  <SmartHunter.Test.ForceHuntDowned>23. Forcer la chasse : à terre</SmartHunter.Test.ForceHuntDowned>
-  <SmartHunter.Test.ForceHuntDowned.Expected>Laisser mourir une proie à terre est activé. Aucun chasseur ne vient achever la proie, qui est déjà à terre. Clic droit dessus avec un chasseur sélectionné, puis choisissez de forcer sa chasse : le chasseur vient l'achever.</SmartHunter.Test.ForceHuntDowned.Expected>
-  <SmartHunter.Test.WithoutBloodLoss>24. Proie sans perte de sang</SmartHunter.Test.WithoutBloodLoss>
+  <SmartHunter.Test.ForceHunt>7. Forcer la chasse</SmartHunter.Test.ForceHunt>
+  <SmartHunter.Test.ForceHunt.Expected>Aucun chasseur ne prend la proie. Clic droit dessus avec un chasseur sélectionné, puis choisissez de forcer sa chasse. Le jeu se met en pause dès que la chasse commence : sauvegardez, chargez cette sauvegarde, puis enlevez la pause. Le chasseur chasse la proie jusqu'à ce qu'elle soit à terre, puis l'achève. Gardez cette fenêtre ouverte jusqu'au chargement.</SmartHunter.Test.ForceHunt.Expected>
+  <SmartHunter.Test.WithoutBloodLoss>8. Proie sans perte de sang</SmartHunter.Test.WithoutBloodLoss>
   <SmartHunter.Test.WithoutBloodLoss.Expected>Laisser mourir une proie à terre est activé, mais la proie est une dryade : elle saigne, mais n'en mourrait jamais. Un chasseur vient l'achever.</SmartHunter.Test.WithoutBloodLoss.Expected>
-  <SmartHunter.Test.HaulInsectoid>25. Insectoïde : en urgence</SmartHunter.Test.HaulInsectoid>
-  <SmartHunter.Test.HaulInsectoid.Expected>Seuls les insectoïdes sont transportés en urgence. L'un d'eux, hostile à la colonie, meurt tout seul après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.HaulInsectoid.Expected>
-  <SmartHunter.Test.HaulOtherFactionAnimal>26. Autre faction : en urgence</SmartHunter.Test.HaulOtherFactionAnimal>
-  <SmartHunter.Test.HaulOtherFactionAnimal.Expected>Seuls les animaux des autres factions sont transportés en urgence. L'un d'eux meurt tout seul après 1 seconde. Son corps est marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.HaulOtherFactionAnimal.Expected>
-  <SmartHunter.Test.PrioritizedHunt>27. Chasse prioritaire arrêtée</SmartHunter.Test.PrioritizedHunt>
-  <SmartHunter.Test.PrioritizedHunt.Expected>Le jeu est en pause. Clic droit sur la proie avec un chasseur sélectionné : le menu propose de la chasser en priorité, et non de forcer sa chasse. Choisissez-le, puis enlevez la pause : le chasseur tire sur la proie, puis s'arrête comme dans le test 1, même si vous avez donné l'ordre.</SmartHunter.Test.PrioritizedHunt.Expected>
-  <SmartHunter.Test.ForceHuntThenDowned>28. Forcer la chasse, puis à terre</SmartHunter.Test.ForceHuntThenDowned>
-  <SmartHunter.Test.ForceHuntThenDowned.Expected>Laisser mourir une proie à terre est activé. Aucun chasseur ne prend la proie. Clic droit dessus avec un chasseur sélectionné, puis choisissez de forcer sa chasse : la proie se retrouve à terre toute seule une fois la chasse commencée, et le chasseur continue et l'achève. Gardez cette fenêtre ouverte jusque-là.</SmartHunter.Test.ForceHuntThenDowned.Expected>
-  <SmartHunter.Test.RottenNotHauled>29. Animal pourri : sans urgence</SmartHunter.Test.RottenNotHauled>
+  <SmartHunter.Test.PrioritizedHunt>9. Chasse prioritaire arrêtée</SmartHunter.Test.PrioritizedHunt>
+  <SmartHunter.Test.PrioritizedHunt.Expected>Un chasseur reçoit l'ordre de chasser la proie, qui ne se vide pas encore de son sang. Il tire dessus, puis s'arrête comme dans le test 3, même si c'était un ordre.</SmartHunter.Test.PrioritizedHunt.Expected>
+  <SmartHunter.Test.RottenNotHauled>10. Animal pourri : sans urgence</SmartHunter.Test.RottenNotHauled>
   <SmartHunter.Test.RottenNotHauled.Expected>Ne pas transporter en urgence les animaux pourris est activé, comme par défaut. Un animal sauvage meurt tout seul après 1 seconde, et son corps est déjà pourri : il n'est pas marqué à transporter en urgence. Il est transporté ou laissé comme dans le jeu de base.</SmartHunter.Test.RottenNotHauled.Expected>
-  <SmartHunter.Test.RotsBeforeHauled>30. Animal qui pourrit avant transport</SmartHunter.Test.RotsBeforeHauled>
+  <SmartHunter.Test.RotsBeforeHauled>11. Animal qui pourrit avant transport</SmartHunter.Test.RotsBeforeHauled>
   <SmartHunter.Test.RotsBeforeHauled.Expected>Annuler le transport urgent d'un cadavre qui pourrit est activé, comme par défaut. Un animal sauvage meurt aussitôt, et son corps est marqué à transporter en urgence. Il pourrit tout seul après 2 secondes : la marque disparaît alors. Un colon déjà en route le transporte quand même.</SmartHunter.Test.RotsBeforeHauled.Expected>
-  <SmartHunter.Test.RottenHauled>31. Animal pourri : en urgence</SmartHunter.Test.RottenHauled>
-  <SmartHunter.Test.RottenHauled.Expected>Ne pas transporter en urgence les animaux pourris est désactivé. Un animal sauvage meurt tout seul après 1 seconde, et son corps est déjà pourri : il est quand même marqué à transporter en urgence, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.RottenHauled.Expected>
-  <SmartHunter.Test.RotsStillMarked>32. Animal qui pourrit : en urgence</SmartHunter.Test.RotsStillMarked>
-  <SmartHunter.Test.RotsStillMarked.Expected>Annuler le transport urgent d'un cadavre qui pourrit est désactivé. Un animal sauvage meurt aussitôt, et son corps est marqué à transporter en urgence. Il pourrit tout seul après 2 secondes : il garde sa marque, et un colon le porte au stockage avant tout autre travail.</SmartHunter.Test.RotsStillMarked.Expected>
   <SmartHunter.Test.NeedsIdeology>Nécessite l'extension Ideology.</SmartHunter.Test.NeedsIdeology>
   <SmartHunter.Test.NeedsNoAllowTool>Fonctionne seulement sans Allow Tool : désactivez-le, puis relancez le jeu.</SmartHunter.Test.NeedsNoAllowTool>
   <SmartHunter.Test.NeedsAllowTool>Nécessite Allow Tool.</SmartHunter.Test.NeedsAllowTool>
-  <SmartHunter.Test.NeedsCombatExtended>Nécessite Combat Extended.</SmartHunter.Test.NeedsCombatExtended>
-  <SmartHunter.Test.NeedsAmmunition>Nécessite un mod qui ajoute des munitions, avec son réglage de munitions activé.</SmartHunter.Test.NeedsAmmunition>
+  <SmartHunter.Test.FatalCut>12. Animal explosif : entaille mortelle</SmartHunter.Test.FatalCut>
+  <SmartHunter.Test.FatalCut.Expected>Un colon fait une entaille mortelle au boomalope : l'animal est aussitôt à terre, et le colon s'enfuit. Environ 7 secondes plus tard à vitesse normale, il meurt et explose. Personne n'est blessé, aucune lettre n'est envoyée, et son corps, s'il n'a pas brûlé, n'est pas interdit.</SmartHunter.Test.FatalCut.Expected>
+  <SmartHunter.Test.OrderedFatalCut>13. Animal explosif : sur ordre</SmartHunter.Test.OrderedFatalCut>
+  <SmartHunter.Test.OrderedFatalCut.Expected>Un colon reçoit l'ordre d'abattre le boomalope, puis de s'équiper du couteau à côté. Une fois le boomalope à terre, le colon s'enfuit, « se met à l'abri de l'explosion », et le jeu se met en pause : sauvegardez, chargez cette sauvegarde, puis enlevez la pause. Le colon attend que le boomalope explose, et ne s'équipe du couteau qu'ensuite. Personne n'est blessé. Gardez cette fenêtre ouverte jusqu'au chargement.</SmartHunter.Test.OrderedFatalCut.Expected>
+  <SmartHunter.Test.VanillaSlaughter>14. Animal explosif : réglage désactivé</SmartHunter.Test.VanillaSlaughter>
+  <SmartHunter.Test.VanillaSlaughter.Expected>Abattre sans danger les animaux qui explosent est désactivé. Un colon tue aussitôt le boomalope, comme dans le jeu de base, et est pris dans l'explosion.</SmartHunter.Test.VanillaSlaughter.Expected>
+  <SmartHunter.Test.KillingSpot>15. Animaux explosifs : emplacement</SmartHunter.Test.KillingSpot>
+  <SmartHunter.Test.KillingSpot.Expected>Deux boomalopes sont à abattre. Un colon en mène un à l'emplacement d'abattage, et lui fait une entaille mortelle. Après l'explosion, clic droit sur l'autre : il ne peut pas être abattu tant que quelque chose brûle près de l'emplacement, ou que le corps est dessus, et le menu dit pourquoi. Une fois le corps transporté, un colon peut l'amener.</SmartHunter.Test.KillingSpot.Expected>
 </LanguageData>

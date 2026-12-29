@@ -9,8 +9,8 @@ using Verse;
 
 namespace SmartHunter;
 
-// Warns in the log, once at startup, when a value that BloodLossCalculator copies from the game is no longer the
-// game's. It is only a warning: the mod still works, but its estimates may be wrong.
+// Warns in the log, once at startup, when a value that the mod copies from the game is no longer the game's. It is
+// only a warning: the mod still works, but its estimates and distances may be wrong.
 [StaticConstructorOnStartup]
 public static class GameValueCheck
 {
@@ -19,7 +19,7 @@ public static class GameValueCheck
         foreach (string value in FindChangedValues())
         {
             Log.Warning($"[Smart Hunter] RimWorld may have changed a value this mod relies on: {value}. " +
-                        "Hunters may leave a prey too early or too late.");
+                        "Hunters may leave a prey too early or too late, or handlers may stay too close to an explosion.");
         }
     }
 
@@ -60,13 +60,26 @@ public static class GameValueCheck
         {
             yield return $"ticks between two updates of blood loss, expected {BloodLossCalculator.BloodLossIntervalTicks}";
         }
+
+        if (!HasConstant(typeof(JobGiver_FleePotentialExplosion), nameof(JobGiver_FleePotentialExplosion.FleeDist),
+                SlaughterDecision.SafeDistance))
+        {
+            yield return $"distance to run from an explosion, expected {SlaughterDecision.SafeDistance}";
+        }
+
+        MethodInfo explode = AccessTools.Method(
+            typeof(DeathActionWorker_BigExplosion), nameof(DeathActionWorker_BigExplosion.PawnDied));
+        if (!UsesNumber(explode, KillingSpotDecision.BlastRadius))
+        {
+            yield return $"radius of the largest explosion of an animal, expected {KillingSpotDecision.BlastRadius}";
+        }
     }
 
     // Read by reflection: the compiler would copy the constant into this mod, and the check would never fail.
     // A field that is no longer a constant counts as changed: reading its constant value would throw.
-    private static bool HasConstant(Type type, string name, int expected) =>
+    private static bool HasConstant<T>(Type type, string name, T expected) =>
         type.GetField(name) is { IsLiteral: true } field
-        && field.GetRawConstantValue() is int value && value == expected;
+        && field.GetRawConstantValue() is T value && value.Equals(expected);
 
     // The game writes some numbers directly in its methods, without a name: look for them in the instructions.
     private static bool UsesNumber(MethodInfo method, float expected) =>

@@ -14,13 +14,11 @@ public static class HuntingTestTools
     // A muffalo can turn manhunter when hurt. An elk never does, and is about as large and as tough.
     private const string DangerousPreyKind = "Muffalo";
     private const string PeacefulPreyKind = "Elk";
-    private const string InsectoidKind = "Spelopede";
 
-    public const string Rifle = "Gun_BoltActionRifle";
+    private const string Rifle = "Gun_BoltActionRifle";
 
-    // Bleed rates, in blood loss gained per day.
+    // In blood loss gained per day.
     private const float FastBleedRate = 0.6f;
-    private const float MinorBleedRate = BloodLossCalculator.MinBleedRateForBloodLoss / 2f;
 
     // An injury never takes more than this share of the torso's health, so that it cannot destroy it.
     private const float MaxTorsoDamageShare = 0.6f;
@@ -28,6 +26,9 @@ public static class HuntingTestTools
     // Prey are spawned at this distance from a hunter, in cells: near enough to be shot soon.
     private const float MinPreyDistance = 15f;
     private const int MaxPreyDistance = 30;
+
+    // From a hunter too: the animals are then out of range of an explosion on the spot.
+    private const int MaxSpotDistance = 8;
 
     // The animals spawned and the weapons given since the last reset. Not saved: after loading a save, the weapons and the
     // corpses of the animals stay in the game.
@@ -41,8 +42,6 @@ public static class HuntingTestTools
     {
         Healthy,
         BleedingOut,
-        MinorBleeding,
-        Downed,
         DownedBleedingOut,
     }
 
@@ -67,17 +66,15 @@ public static class HuntingTestTools
     {
         DesignatedPrey,
         WildAnimal,
-        ColonyAnimal,
 
-        // Of the faction of the hives, hostile to the colony.
-        Insectoid,
-        OtherFactionAnimal,
+        // Of the colony, and marked for slaughter.
+        SlaughteredAnimal,
     }
 
-    // Removes what could keep a test from running: what the tools added, the wild animals, the time of day, and the wounds,
-    // mental states and schedules of the colonists. Then applies the mod's default settings, without changing the
+    // Removes what could keep a test from running: what the tools added, the wild animals, the killing spots, the fires, the
+    // time of day, and the wounds, mental states and schedules of the colonists. Then applies the mod's default settings, without changing the
     // player's, and sets up the hunters. Returns false, after telling the player why, when there is no hunter.
-    public static bool Reset(Map map, string weaponForAll = null, bool showResult = false)
+    public static bool Reset(Map map, bool showResult = false)
     {
         foreach (Pawn animal in SpawnedAnimals)
         {
@@ -93,6 +90,10 @@ public static class HuntingTestTools
         GivenWeapons.Clear();
         NeutralizedPrey.Clear();
         RemoveWildAnimals(map);
+        DestroyAll(map, SmartHunterDefOf.SmartHunter_KillingSpot);
+
+        // The explosion of an animal can start some. This includes the fires on creatures.
+        DestroyAll(map, ThingDefOf.Fire);
         SetClockToMorning(map);
         foreach (Pawn colonist in map.mapPawns.FreeColonistsSpawned.ToList())
         {
@@ -105,11 +106,38 @@ public static class HuntingTestTools
         }
 
         SmartHunterMod.UseTestSettings();
-        return SetUpHunters(map, weaponForAll, showResult);
+        return SetUpHunters(map, showResult);
     }
 
     public static IEnumerable<Pawn> Hunters(Map map) =>
         map.mapPawns.FreeColonistsSpawned.Where(colonist => !colonist.WorkTypeIsDisabled(WorkTypeDefOf.Hunting));
+
+    // Places a killing spot between the hunters and the animals, and removes the plants around it, so that the fire is soon
+    // out.
+    public static void PlaceKillingSpot(Map map)
+    {
+        IntVec3 root = Hunters(map).FirstOrDefault()?.Position ?? map.Center;
+        if (!CellFinder.TryFindRandomCellNear(root, map, MaxSpotDistance,
+                cell => cell.DistanceTo(root) <= MaxSpotDistance
+                        && cell.Standable(map) && !cell.Fogged(map) && cell.GetEdifice(map) == null
+                        && map.reachability.CanReach(root, cell, PathEndMode.OnCell, TraverseMode.PassDoors, Danger.Deadly),
+                out IntVec3 spotCell))
+        {
+            spotCell = root;
+        }
+
+        foreach (IntVec3 cell in GenRadial.RadialCellsAround(spotCell, KillingSpotDecision.BlastRadius, useCenter: true))
+        {
+            if (cell.InBounds(map))
+            {
+                cell.GetPlant(map)?.Destroy();
+            }
+        }
+
+        Thing spot = ThingMaker.MakeThing(SmartHunterDefOf.SmartHunter_KillingSpot);
+        spot.SetFactionDirect(Faction.OfPlayer);
+        GenSpawn.Spawn(spot, spotCell, map);
+    }
 
     // Spawns an animal near a hunter.
     public static void SpawnAnimalNearHunters(
@@ -128,7 +156,69 @@ public static class HuntingTestTools
         SpawnAnimal(map, cellNearHunter, state, temper, hoursLeft, role, kindName);
     }
 
-    // Spawns an animal of the given kind, or else an insectoid for this role, an elk when peaceful, or a muffalo.
+    // Whether a hunter can slaughter the last animal spawned: some cannot handle animals, or refuse because of their
+    // ideology. Tells the player when none can.
+    public static bool CanBeSlaughtered(Map map)
+    {
+        Pawn animal = SpawnedAnimals.LastOrDefault();
+        if (IsInCurrentGame(animal) && Hunters(map).Any(hunter => JobAllowedByTheGame(hunter, animal) != null))
+        {
+            return true;
+        }
+
+        Messages.Message("SmartHunter.TestTools.NoHandler".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+        return false;
+    }
+
+    // Orders a colonist to hunt or slaughter the last animal spawned, as the player does with the right-click menu, then
+    // unpauses the game. Returns the colonist, or null when none can do it.
+    public static Pawn OrderWorkOnAnimal(Map map)
+    {
+        Pawn animal = SpawnedAnimals.LastOrDefault();
+        if (!IsInCurrentGame(animal) || !animal.Spawned)
+        {
+            return null;
+        }
+
+        foreach (Pawn colonist in Hunters(map).ToList())
+        {
+            Job job = JobAllowedByTheGame(colonist, animal, forced: true);
+            if (job != null && colonist.jobs.TryTakeOrderedJobPrioritizedWork(job, job.workGiverDef.Worker, animal.Position))
+            {
+                Find.TickManager.CurTimeSpeed = TimeSpeed.Normal;
+                return colonist;
+            }
+        }
+
+        return null;
+    }
+
+    // As OrderWorkOnAnimal, then queues an order to equip a knife placed next to the animal, as the player does with Shift.
+    public static bool OrderSlaughterThenKnife(Map map)
+    {
+        ThingDef knifeDef = DefDatabase<ThingDef>.GetNamedSilentFail("MeleeWeapon_Knife");
+        Pawn handler = knifeDef == null ? null : OrderWorkOnAnimal(map);
+        if (handler == null)
+        {
+            return false;
+        }
+
+        Thing knife = ThingMaker.MakeThing(knifeDef, GenStuff.DefaultStuffFor(knifeDef));
+        GivenWeapons.Add(knife);
+        GenPlace.TryPlaceThing(knife, SpawnedAnimals.Last().Position, map, ThingPlaceMode.Near);
+        handler.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.Equip, knife), requestQueueing: true);
+        return true;
+    }
+
+    // Whether a colonist gave a fatal cut to the last animal spawned, and gets away before following a queued order.
+    public static bool HandlerIsGettingAway()
+    {
+        Pawn animal = SpawnedAnimals.LastOrDefault();
+        return IsInCurrentGame(animal) && animal.Spawned
+            && Hunters(animal.Map).Any(handler => JobDriver_SlaughterByFatalCut.IsGettingAwayFrom(animal, handler));
+    }
+
+    // Spawns an animal of the given kind, or else an elk when peaceful, or a muffalo.
     // hoursLeft is only used for an animal that is bleeding out: the time until it is downed, or until it dies when it is
     // already downed.
     public static void SpawnAnimal(
@@ -145,9 +235,7 @@ public static class HuntingTestTools
             return;
         }
 
-        kindName ??= role == AnimalRole.Insectoid ? InsectoidKind
-            : temper == PreyTemper.Peaceful ? PeacefulPreyKind
-            : DangerousPreyKind;
+        kindName ??= temper == PreyTemper.Peaceful ? PeacefulPreyKind : DangerousPreyKind;
         PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail(kindName)
                            ?? DefDatabase<PawnKindDef>.AllDefs.First(def => def.RaceProps.Animal);
         Pawn animal = PawnGenerator.GeneratePawn(kind, FactionOf(role));
@@ -158,12 +246,6 @@ public static class HuntingTestTools
         {
             case PreyState.BleedingOut:
                 MakeBleedOut(animal, HuntingRules.MinBloodLossToDown, hoursLeft);
-                break;
-            case PreyState.MinorBleeding:
-                Bleed(animal, MinorBleedRate);
-                break;
-            case PreyState.Downed:
-                HealthUtility.DamageUntilDowned(animal, allowBleedingWounds: false);
                 break;
             case PreyState.DownedBleedingOut:
                 // Downed by its blood loss alone. An animal can die at random when it is downed: this flag of the game
@@ -189,18 +271,17 @@ public static class HuntingTestTools
             map.designationManager.AddDesignation(new Designation(animal, DesignationDefOf.Hunt));
         }
 
+        if (role == AnimalRole.SlaughteredAnimal)
+        {
+            map.designationManager.AddDesignation(new Designation(animal, DesignationDefOf.Slaughter));
+        }
+
         Report(animal, role, state);
     }
 
-    // Null for a wild animal. The ancients are a hidden faction, in every game: the death of their animal changes no
-    // relation with the colony.
-    private static Faction FactionOf(AnimalRole role) => role switch
-    {
-        AnimalRole.ColonyAnimal => Faction.OfPlayer,
-        AnimalRole.Insectoid => Faction.OfInsects,
-        AnimalRole.OtherFactionAnimal => Faction.OfAncients,
-        _ => null,
-    };
+    // Null for a wild animal.
+    private static Faction FactionOf(AnimalRole role) =>
+        role == AnimalRole.SlaughteredAnimal ? Faction.OfPlayer : null;
 
     // Removes the blood on the ground of the whole map, old or new, and tells the player how much there was.
     public static void CleanUpBlood(Map map)
@@ -228,52 +309,26 @@ public static class HuntingTestTools
             .Where(def => def != null)
             .ToHashSet();
 
-    // Reduces the injuries of the last spawned prey until its blood loss no longer grows.
-    public static void SlowBleeding()
-    {
-        Pawn prey = SpawnedAnimals.LastOrDefault();
-        if (!IsInCurrentGame(prey) || prey.Dead || prey.Downed)
-        {
-            Messages.Message("SmartHunter.TestTools.TooLate".Translate(), MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-
-        HediffSet hediffSet = prey.health.hediffSet;
-        float bleedRate = hediffSet.BleedRateTotal;
-        if (bleedRate <= MinorBleedRate)
-        {
-            return;
-        }
-
-        // The bleed rate grows linearly with the severity of the injuries.
-        float severityFactor = MinorBleedRate / bleedRate;
-        foreach (Hediff_Injury injury in hediffSet.hediffs.OfType<Hediff_Injury>())
-        {
-            injury.Severity *= severityFactor;
-        }
-
-        hediffSet.DirtyCache();
-        SendHunters(prey.Map);
-    }
-
     // Kills the last spawned animal without a killer, and makes the hunters look for work.
-    public static void KillAnimal()
+    // Returns false when it is too late.
+    public static bool KillAnimal()
     {
         Pawn animal = SpawnedAnimals.LastOrDefault();
         if (!IsInCurrentGame(animal) || animal.Dead)
         {
             Messages.Message("SmartHunter.TestTools.TooLate".Translate(), MessageTypeDefOf.RejectInput, historical: false);
-            return;
+            return false;
         }
 
         Map map = animal.Map;
         animal.Kill(null);
         SendHunters(map);
+        return true;
     }
 
     // As KillAnimal, but the corpse is rotten at once, as the game does after toxic buildup: the higher it is, the more
     // likely, and always at its highest.
-    public static void KillAnimalByToxicBuildup()
+    public static bool KillAnimalByToxicBuildup()
     {
         Pawn animal = SpawnedAnimals.LastOrDefault();
         if (IsInCurrentGame(animal) && !animal.Dead)
@@ -284,43 +339,33 @@ public static class HuntingTestTools
             animal.health.hediffSet.AddDirect(toxicBuildup);
         }
 
-        KillAnimal();
+        return KillAnimal();
     }
 
     // Rots the corpse of the last spawned animal at once, wherever it is, whatever the temperature.
-    public static void RotCorpse()
+    public static bool RotCorpse()
     {
         Corpse corpse = SpawnedAnimals.LastOrDefault()?.Corpse;
         if (!IsInCurrentGame(corpse))
         {
             Messages.Message("SmartHunter.TestTools.TooLate".Translate(), MessageTypeDefOf.RejectInput, historical: false);
-            return;
+            return false;
         }
 
         corpse.GetComp<CompRottable>()?.RotImmediately();
+        return true;
     }
 
-    // Downs the last spawned prey by blood loss alone, whatever its hunter is doing, so that it dies in the given time.
-    public static void DownPrey(float hoursLeft)
-    {
-        Pawn prey = SpawnedAnimals.LastOrDefault();
-        if (!IsInCurrentGame(prey) || prey.Dead || prey.Downed)
-        {
-            Messages.Message("SmartHunter.TestTools.TooLate".Translate(), MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
+    // Whether the corpse of the last spawned animal is marked to be hauled urgently.
+    public static bool CorpseIsMarked() =>
+        SpawnedAnimals.LastOrDefault()?.Corpse is { } corpse && UrgentHauling.IsMarked(corpse);
 
-        HediffSet hediffSet = prey.health.hediffSet;
-        float daysLeft = hoursLeft / GenDate.HoursPerDay;
-        float bloodLossLeft = hediffSet.BleedRateTotal * daysLeft;
-        float targetBloodLoss = HuntingRules.LethalBloodLoss - bloodLossLeft;
-        float currentBloodLoss = hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss)?.Severity ?? 0f;
+    // Whether there is a corpse that nothing marks, whatever the mark.
+    public static bool CorpseHasNoMarkAtAll() =>
+        SpawnedAnimals.LastOrDefault()?.Corpse is { MapHeld: { } map } corpse
+        && !map.designationManager.AllDesignationsOn(corpse).Any();
 
-        // An animal can die at random when it is downed: this flag of the game prevents it.
-        prey.health.forceDowned = true;
-        HealthUtility.AdjustSeverity(prey, HediffDefOf.BloodLoss, targetBloodLoss - currentBloodLoss);
-        prey.health.forceDowned = false;
-    }
+    public static bool CorpseIsRotten() => SpawnedAnimals.LastOrDefault()?.Corpse?.GetRotStage() == RotStage.Rotting;
 
     // Whether a hunter has started to hunt the last spawned prey.
     public static bool PreyIsBeingHunted()
@@ -366,7 +411,7 @@ public static class HuntingTestTools
                 hunter.drafter.Drafted = false;
             }
 
-            Job hunt = IsInCurrentGame(prey) && prey.Spawned ? HuntAllowedByTheGame(hunter, prey) : null;
+            Job hunt = IsInCurrentGame(prey) && prey.Spawned ? JobAllowedByTheGame(hunter, prey) : null;
             if (hunt != null)
             {
                 hunter.jobs.StartJob(hunt, JobCondition.InterruptForced);
@@ -379,16 +424,31 @@ public static class HuntingTestTools
     }
 
     // Asks the game's own work giver, which this mod patches: null for a prey that has to be left, or that another hunter
-    // already hunts.
-    private static Job HuntAllowedByTheGame(Pawn hunter, Pawn prey)
+    // already hunts. An animal marked for slaughter is slaughtered instead.
+    // forced tells whether the player gives the order.
+    private static Job JobAllowedByTheGame(Pawn colonist, Pawn animal, bool forced = false)
     {
-        foreach (WorkGiverDef workGiverDef in WorkTypeDefOf.Hunting.workGiversByPriority)
+        bool isSlaughter = animal.ShouldBeSlaughtered();
+        WorkTypeDef workType = isSlaughter ? WorkTypeDefOf.Handling : WorkTypeDefOf.Hunting;
+        if (colonist.WorkTypeIsDisabled(workType))
+        {
+            return null;
+        }
+
+        foreach (WorkGiverDef workGiverDef in workType.workGiversByPriority)
         {
             if (workGiverDef.Worker is WorkGiver_Scanner workGiver
-                && !workGiver.ShouldSkip(hunter)
-                && workGiver.HasJobOnThing(hunter, prey))
+                && (!isSlaughter || workGiver is WorkGiver_Slaughter)
+                && !workGiver.ShouldSkip(colonist, forced)
+                && workGiver.HasJobOnThing(colonist, animal, forced))
             {
-                return workGiver.JobOnThing(hunter, prey);
+                Job job = workGiver.JobOnThing(colonist, animal, forced);
+                if (job != null)
+                {
+                    job.workGiverDef = workGiverDef;
+                }
+
+                return job;
             }
         }
 
@@ -397,9 +457,8 @@ public static class HuntingTestTools
 
     // Every hunter gets hunting enabled, the best shooting and melee skills so that they rarely miss, a weapon, ammunition
     // if an ammunition mod is used, and all their needs filled, so that they hunt instead of eating or sleeping.
-    // The weapon is weaponForAll when given, or else a rifle for those without a ranged weapon. Any other weapon they hold
-    // is dropped.
-    private static bool SetUpHunters(Map map, string weaponForAll, bool showResult)
+    // Those without a ranged weapon get a rifle, and drop any other weapon they hold.
+    private static bool SetUpHunters(Map map, bool showResult)
     {
         List<Pawn> hunters = Hunters(map).ToList();
         int unableToHunt = map.mapPawns.FreeColonistsSpawned.Count - hunters.Count;
@@ -421,8 +480,8 @@ public static class HuntingTestTools
             MaximizeSkill(hunter, SkillDefOf.Shooting);
             MaximizeSkill(hunter, SkillDefOf.Melee);
 
-            bool needsWeapon = weaponForAll != null || hunter.equipment?.Primary?.def.IsRangedWeapon != true;
-            if (needsWeapon && GiveWeapon(hunter, weaponForAll ?? Rifle))
+            bool needsWeapon = hunter.equipment?.Primary?.def.IsRangedWeapon != true;
+            if (needsWeapon && GiveWeapon(hunter, Rifle))
             {
                 weaponsGiven++;
             }
@@ -537,6 +596,15 @@ public static class HuntingTestTools
             {
                 DestroyIfPresent(pawn);
             }
+        }
+    }
+
+    private static void DestroyAll(Map map, ThingDef def)
+    {
+        // A copy, because destroying a thing removes it from the game's list.
+        foreach (Thing thing in map.listerThings.ThingsOfDef(def).ToList())
+        {
+            thing.Destroy();
         }
     }
 

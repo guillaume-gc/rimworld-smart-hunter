@@ -60,6 +60,10 @@ public class SmartHunterMod : Mod
         DoUrgentHaulingSettings(listing);
         listing.GapLine();
 
+        listing.CheckboxLabeled("SmartHunter.SlaughterSafely".Translate(), ref Settings.SlaughterSafely,
+            "SmartHunter.SlaughterSafely.Tooltip".Translate());
+        listing.GapLine();
+
         if (listing.ButtonText("SmartHunter.RestoreDefaults".Translate()))
         {
             Settings.RestoreDefaults();

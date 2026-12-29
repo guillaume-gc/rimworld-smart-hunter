@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>SmartHunter_FatalCut</defName>
+    <label>fatal cut</label>
+    <description>A cut made to slaughter an animal that explodes when it dies. It downs the animal at once, and kills it a few minutes later, so that everyone has time to get away.</description>
+    <hediffClass>SmartHunter.Hediff_FatalCut</hediffClass>
+    <defaultLabelColor>(0.8, 0.2, 0.2)</defaultLabelColor>
+    <initialSeverity>1</initialSeverity>
+    <!-- Otherwise a resurrected animal would die again at once. -->
+    <forceRemoveOnResurrection>true</forceRemoveOnResurrection>
+    <stages>
+      <li>
+        <capMods>
+          <!-- Downs the animal: it needs 0.3 to stay awake. -->
+          <li>
+            <capacity>Consciousness</capacity>
+            <setMax>0.1</setMax>
+          </li>
+          <!-- Also downs an animal that the game always keeps awake. -->
+          <li>
+            <capacity>Moving</capacity>
+            <setMax>0</setMax>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <JobDef>
+    <defName>SmartHunter_SlaughterByFatalCut</defName>
+    <driverClass>SmartHunter.JobDriver_SlaughterByFatalCut</driverClass>
+    <reportString>slaughtering TargetA.</reportString>
+    <!-- As the game's jobs that lead an animal. -->
+    <casualInterruptible>false</casualInterruptible>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+</Defs>

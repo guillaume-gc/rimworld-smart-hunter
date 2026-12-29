@@ -132,6 +132,23 @@ A creature is downed when it is in pain shock, cannot stay awake, or cannot move
 - The `BloodLoss` hediff lowers consciousness by stages: from 0.15, 0.30 and 0.45 blood loss by offsets, and from 0.60 it caps consciousness at 0.1. Every creature that can lose consciousness is downed by blood loss at 0.60 at the latest; it dies at 1.0. Pain, damaged legs or a damaged brain can down it earlier.
 - When a wild animal is downed by an attack, or by a hediff marked `canApplyDodChanceForCapacityChanges`, it has by default one chance in two of dying at once instead. `Pawn_HealthTracker.forceDowned` prevents this: the game sets it while it downs a creature on purpose, and the test tools do the same.
 
+## Slaughter and explosions
+
+Checked against RimWorld 1.7.5041, December 2026.
+
+- `WorkGiver_Slaughter` gives the `Slaughter` job for the animals marked by the player or by the automatic slaughter. `JobDriver_Slaughter` walks up to the animal, waits 3 seconds and kills it with `ExecutionUtility.DoExecutionByCut`, whatever the animal. A colonist in a slaughtering mental break does not go through the work giver.
+- An animal whose death is dangerous has a `DeathActionWorker` with `DangerousInMelee`: boomalopes, boomrats and toxalopes. An adult boomalope burns everything within 4.9 cells, and walls stop the explosion. It only happens when the animal is on the map when it dies, not when it is carried.
+- The game does not tend or rescue an animal that has to be slaughtered (`HealthAIUtility`). A death by `ExecutionCut` of such an animal sends no letter.
+- A resurrection removes injuries and lethal hediffs, but keeps the other ones, unless their def has `forceRemoveOnResurrection`.
+- Only injuries reduce the meat and leather, except `ExecutionCut`: a hediff that is not a `Hediff_Injury` does not.
+- `TaleUtility.Notify_PawnDied` records deaths in the history that art descriptions use. It leaves out a slaughter only if the killer's current job driver is a `JobDriver_Slaughter` when the animal dies.
+- An animal of the colony never dies at random when it is downed.
+- `Pawn_MindState.Notify_DangerousExploderAboutToExplode` is the reaction to a grenade. It sets `knownExploder`, for humanlike creatures that are not drafted. `JobGiver_FleePotentialExplosion`, in the constant think tree, then makes them run 9 cells away for as long as this thing is on the map, but not while they follow an order from the player, sleep or are in a mental break. The method is internal: this mod sets `knownExploder`, which the constant think tree reads every 30 ticks. `GenExplosion.NotifyNearbyPawnsOfDangerousExplosive` only warns within 4.5 cells.
+- An animal on a rope follows the colonist who leads it, until the target B of their job. The game unties it as soon as this colonist's job is not a `JobDriver_RopeToDestination`, or when the animal is downed, burning, asleep or cannot follow (`Pawn_RopeTracker.RopingTick`). Any animal can be led, even those that never need a pen, such as boomrats.
+- An animal that is being carried keeps its designations, but `ShouldBeSlaughtered` is false until it is put down.
+- A building with no work to build is placed at once. `PlaceWorker.PostPlace` is then called, after it is on the map.
+- `FireUtility.ChanceToStartFireIn` tells whether a fire can start in a cell: it counts the terrain, the plants and the things, but not the creatures.
+
 ## Mod startup and settings
 
 Checked against RimWorld 1.7 (Steam build 27448281), December 2026.

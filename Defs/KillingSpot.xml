@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Modelled on the game's caravan hitching spot. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>SmartHunter_KillingSpot</defName>
+    <label>killing spot</label>
+    <description>Handlers bring animals that explode, such as boomalopes, to this spot to slaughter them, one at a time. The circle shows how far the explosion reaches: keep other animals, and anything that can burn, out of it.</description>
+    <graphicData>
+      <texPath>SmartHunter/KillingSpot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <statBases>
+      <WorkToBuild>0</WorkToBuild>
+    </statBases>
+    <useHitPoints>false</useHitPoints>
+    <rotatable>false</rotatable>
+    <scatterableOnMapGen>false</scatterableOnMapGen>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2011</uiOrder>
+    <passability>Standable</passability>
+    <!-- The largest explosion of an animal: KillingSpotDecision.BlastRadius. -->
+    <specialDisplayRadius>4.9</specialDisplayRadius>
+    <placeWorkers>
+      <li>SmartHunter.PlaceWorker_KillingSpot</li>
+    </placeWorkers>
+    <building>
+      <sowTag>SupportPlantsOnly</sowTag>
+      <canPlaceOverImpassablePlant>false</canPlaceOverImpassablePlant>
+      <ai_chillDestination>false</ai_chillDestination>
+      <wakeDormantPawnsOnConstruction>false</wakeDormantPawnsOnConstruction>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+    </building>
+  </ThingDef>
+</Defs>

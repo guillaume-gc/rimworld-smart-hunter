@@ -19,7 +19,7 @@ public class TestToolsWindow : Window
     // a game that is no longer played can be freed from memory.
     private static readonly System.WeakReference<Game> WarnedGame = new(null);
 
-    public override Vector2 InitialSize => new(640f, 898f);
+    public override Vector2 InitialSize => new(640f, 670f);
 
     // Null outside a game with a map.
     private static Map CurrentMap => Current.ProgramState == ProgramState.Playing ? Find.CurrentMap : null;
@@ -114,6 +114,12 @@ public class TestToolsWindow : Window
             listing.GapLine();
             listing.Label(currentTest.LabelKey.Translate());
             listing.Label(currentTest.ExpectedKey.Translate());
+            if (HuntingTests.HasPassed is { } hasPassed)
+            {
+                listing.Label(hasPassed
+                    ? "SmartHunter.TestTools.Passed".Translate().Colorize(ColorLibrary.Green)
+                    : "SmartHunter.TestTools.Failed".Translate().Colorize(ColorLibrary.RedReadable));
+            }
         }
 
         listing.End();
@@ -175,8 +181,7 @@ public class TestToolsWindow : Window
 
         if (Button(rect, test.LabelKey, canRun ? map : null))
         {
-            currentTest = test;
-            HuntingTests.Start(test, map);
+            currentTest = HuntingTests.Start(test, map) ? test : null;
         }
     }
 

@@ -52,6 +52,18 @@ Names that belong to the game, such as `Severity`, `lethalSeverity` or `setMax`,
 | haul urgently | Haul before other work. This is Allow Tool's word: a corpse is "marked to be hauled urgently" when it has Allow Tool's designation. | priority hauling |
 | rotten | Said of a corpse that is no longer fresh, even dried out: the game's "rotting" and "dessicated" stages. In UI text, "rotten animals" are the corpses of animals that are rotten. | spoiled |
 
+## Slaughter
+
+| Word | Meaning | Do not use |
+|---|---|---|
+| handler | The colonist who slaughters an animal of the colony. | hunter, for a slaughter |
+| exploding animal | An animal that explodes when it dies, such as a boomalope or a boomrat. | explosive animal |
+| fatal cut | The wound that the handler gives to an exploding animal: it downs the animal at once, and kills it a little later. | lethal wound |
+| killing spot | The place, chosen by the player, where handlers bring exploding animals to kill them. | slaughter spot, safe spot |
+| blast radius | How far the largest explosion of an animal reaches: 4.9 cells. In UI text: "within range of the explosion". | |
+| safe distance | How far everyone runs from an animal that is about to explode: 9 cells. | |
+| available | Said of a killing spot where an animal can be brought and killed now. | free |
+
 ## Groups of animals
 
 The groups of the setting for hauling urgently. A creature belongs to the first one that matches, in this order.
