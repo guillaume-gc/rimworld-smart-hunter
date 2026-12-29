@@ -36,6 +36,7 @@
   <SmartHunter.SlaughterSpot.InPen>There are other animals that explode in the same pen as this slaughter spot. This could lead to a chain of explosions.</SmartHunter.SlaughterSpot.InPen>
   <SmartHunter.SlaughterSpot.NearFlammable>There are burnable materials near this slaughter spot. An animal that explodes here could start a fire.</SmartHunter.SlaughterSpot.NearFlammable>
   <SmartHunter.SlaughterSpot.OnlyExploding>Only exploding animals</SmartHunter.SlaughterSpot.OnlyExploding>
+  <SmartHunter.SlaughterSpot.OnlyExploding.Tooltip>Make sure exploding animals are slaughtered in a safe spot.\n\nReplaces your current selection.</SmartHunter.SlaughterSpot.OnlyExploding.Tooltip>
   <SmartHunter.RestoreDefaults>Restore the default settings</SmartHunter.RestoreDefaults>
   <!-- {0} is a duration written by the game, such as "3 hours". -->
   <SmartHunter.BleedingOut>will be downed in about {0}</SmartHunter.BleedingOut>

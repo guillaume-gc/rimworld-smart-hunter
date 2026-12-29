@@ -36,6 +36,7 @@
   <SmartHunter.SlaughterSpot.InPen>Il y a d'autres animaux qui explosent dans le même enclos que cet emplacement d'abattage. Cela pourrait provoquer des explosions en chaîne.</SmartHunter.SlaughterSpot.InPen>
   <SmartHunter.SlaughterSpot.NearFlammable>Il y a des matériaux inflammables près de cet emplacement d'abattage. Un animal qui explose ici pourrait déclencher un incendie.</SmartHunter.SlaughterSpot.NearFlammable>
   <SmartHunter.SlaughterSpot.OnlyExploding>Seulement les animaux explosifs</SmartHunter.SlaughterSpot.OnlyExploding>
+  <SmartHunter.SlaughterSpot.OnlyExploding.Tooltip>Assurez-vous que les animaux qui explosent sont abattus à un emplacement sûr.\n\nRemplace votre sélection actuelle.</SmartHunter.SlaughterSpot.OnlyExploding.Tooltip>
   <SmartHunter.RestoreDefaults>Rétablir les réglages par défaut</SmartHunter.RestoreDefaults>
   <!-- {0} is a duration written by the game, such as "3 hours". -->
   <SmartHunter.BleedingOut>sera à terre dans environ {0}</SmartHunter.BleedingOut>

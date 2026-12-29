@@ -41,6 +41,7 @@ public class ITab_SlaughterSpot : ITab
         Rect rect = new Rect(Vector2.zero, size).ContractedBy(Padding);
         rect.yMin += TopMargin;
         var button = new Rect(rect.x, rect.y, rect.width, ButtonHeight);
+        TooltipHandler.TipRegion(button, "SmartHunter.SlaughterSpot.OnlyExploding.Tooltip".Translate());
         if (Widgets.ButtonText(button, "SmartHunter.SlaughterSpot.OnlyExploding".Translate()))
         {
             spot.AcceptOnlyFireAnimals();
