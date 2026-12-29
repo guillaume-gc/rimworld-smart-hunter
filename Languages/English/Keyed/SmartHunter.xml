@@ -25,16 +25,17 @@
   <SmartHunter.UrgentHauling.UnmarkWhenRotten>Also cancel urgent hauling when a corpse rots before it is hauled</SmartHunter.UrgentHauling.UnmarkWhenRotten>
   <SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>On: an animal's corpse marked to be hauled urgently loses its mark if it rots before it is hauled, even if you marked it yourself. It stays allowed, so colonists can still haul it, but no longer before other work.\n\nOff: a corpse that was fresh when it was marked keeps its mark, even once it is rotten.</SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>
   <SmartHunter.SlaughterSafely>Slaughter exploding animals safely</SmartHunter.SlaughterSafely>
-  <SmartHunter.SlaughterSafely.Tooltip>On: handlers give animals that explode, such as boomalopes, a fatal cut that kills them about 10 in-game minutes later. Everyone nearby runs away until then. If you place a killing spot, handlers bring these animals to it first.\n\nOff: handlers kill them at once, as in the vanilla game, and are caught in the explosion.</SmartHunter.SlaughterSafely.Tooltip>
+  <SmartHunter.SlaughterSafely.Tooltip>On: handlers give animals that explode, such as boomalopes, a fatal cut that kills them about 10 in-game minutes later. Everyone nearby runs away until then.\n\nOff: handlers kill them at once, as in the vanilla game, and are caught in the explosion.</SmartHunter.SlaughterSafely.Tooltip>
+  <SmartHunter.WaitForKillingSpot>Wait for an available killing spot</SmartHunter.WaitForKillingSpot>
+  <SmartHunter.WaitForKillingSpot.Tooltip>On: an animal waits while no killing spot that accepts it is available.\n\nOff: it is slaughtered where it stands. Exploding animals could then make others explode.</SmartHunter.WaitForKillingSpot.Tooltip>
   <SmartHunter.Slaughter.AlreadyCut>already has a fatal cut</SmartHunter.Slaughter.AlreadyCut>
-  <SmartHunter.Slaughter.NearFatalCut>another animal is about to explode nearby</SmartHunter.Slaughter.NearFatalCut>
   <SmartHunter.Slaughter.SpotReserved>another handler is using the killing spot</SmartHunter.Slaughter.SpotReserved>
   <SmartHunter.Slaughter.SpotHoldsCorpse>the corpse on the killing spot has to be hauled away first</SmartHunter.Slaughter.SpotHoldsCorpse>
   <SmartHunter.Slaughter.SpotNearFire>something is burning near the killing spot</SmartHunter.Slaughter.SpotNearFire>
-  <SmartHunter.Slaughter.SpotNearExplodingAnimal>another animal that explodes is too close to the killing spot</SmartHunter.Slaughter.SpotNearExplodingAnimal>
   <SmartHunter.Slaughter.GettingAway>getting away from {0}.</SmartHunter.Slaughter.GettingAway>
-  <SmartHunter.KillingSpot.NearAnimals>This killing spot is close to animals that explode, or in their pen. It cannot be used while another one is within range of the explosion.</SmartHunter.KillingSpot.NearAnimals>
-  <SmartHunter.KillingSpot.NearFlammable>Something that can burn is close to this killing spot. The explosion could start a fire.</SmartHunter.KillingSpot.NearFlammable>
+  <SmartHunter.KillingSpot.InPen>There are other animals that explode in the same pen as this killing spot. This could lead to a chain of explosions.</SmartHunter.KillingSpot.InPen>
+  <SmartHunter.KillingSpot.NearFlammable>There are burnable materials near this killing spot. An animal that explodes here could start a fire.</SmartHunter.KillingSpot.NearFlammable>
+  <SmartHunter.KillingSpot.OnlyExploding>Only exploding animals</SmartHunter.KillingSpot.OnlyExploding>
   <SmartHunter.RestoreDefaults>Restore the default settings</SmartHunter.RestoreDefaults>
   <!-- {0} is a duration written by the game, such as "3 hours". -->
   <SmartHunter.BleedingOut>will be downed in about {0}</SmartHunter.BleedingOut>
@@ -102,6 +103,8 @@
   <SmartHunter.Test.OrderedFatalCut.Expected>A colonist is ordered to slaughter the boomalope, then to equip the knife next to it. Once the boomalope is downed, the colonist runs away, "getting away from boomalope", and the game pauses: save, load that save, then unpause. The colonist waits until the boomalope explodes, and only then equips the knife. Nobody is hurt. Keep this window open until you load the save.</SmartHunter.Test.OrderedFatalCut.Expected>
   <SmartHunter.Test.VanillaSlaughter>14. Exploding animal: setting off</SmartHunter.Test.VanillaSlaughter>
   <SmartHunter.Test.VanillaSlaughter.Expected>Slaughtering exploding animals safely is turned off. A colonist kills the boomalope at once, as in the vanilla game, and is caught in the explosion.</SmartHunter.Test.VanillaSlaughter.Expected>
-  <SmartHunter.Test.KillingSpot>15. Exploding animals: killing spot</SmartHunter.Test.KillingSpot>
-  <SmartHunter.Test.KillingSpot.Expected>Two boomalopes are to be slaughtered. A colonist leads one of them to the killing spot, and gives it a fatal cut there. After the explosion, right-click the other one: it cannot be slaughtered while something burns near the spot, or while the corpse is on it, and the menu says why. Once the corpse has been hauled away, a colonist can bring it.</SmartHunter.Test.KillingSpot.Expected>
+  <SmartHunter.Test.KillingSpot>15. Killing spot</SmartHunter.Test.KillingSpot>
+  <SmartHunter.Test.KillingSpot.Expected>Two boomalopes are to be slaughtered, and waiting for a killing spot is turned on. A colonist leads one of them to the killing spot, and gives it a fatal cut there. After the explosion, right-click the other one: it cannot be slaughtered while something burns near the spot, or while the corpse is on it, and the menu says why. Once the corpse has been hauled away, a colonist can bring it.</SmartHunter.Test.KillingSpot.Expected>
+  <SmartHunter.Test.OrdinaryKillingSpot>16. Killing spot: ordinary animal</SmartHunter.Test.OrdinaryKillingSpot>
+  <SmartHunter.Test.OrdinaryKillingSpot.Expected>A colonist leads the elk to the killing spot and kills it at once, as in the vanilla game, without running away. No letter is sent.</SmartHunter.Test.OrdinaryKillingSpot.Expected>
 </LanguageData>

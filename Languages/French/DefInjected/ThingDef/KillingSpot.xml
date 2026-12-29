@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <SmartHunter_KillingSpot.label>emplacement d'abattage</SmartHunter_KillingSpot.label>
-  <SmartHunter_KillingSpot.description>Les dresseurs amènent les animaux qui explosent, comme les boomalopes, à cet emplacement pour les abattre, un par un. Le cercle montre la portée de l'explosion : gardez-en à l'écart les autres animaux et tout ce qui peut brûler.</SmartHunter_KillingSpot.description>
+  <SmartHunter_KillingSpot.description>Les dresseurs amènent les animaux à abattre à cet emplacement. Choisissez lesquels dans son onglet Animaux. Le cercle montre la portée de l'explosion d'un boomalope : si vous tuez ici des animaux qui explosent, gardez-en à l'écart tout ce qui peut brûler.</SmartHunter_KillingSpot.description>
 </LanguageData>

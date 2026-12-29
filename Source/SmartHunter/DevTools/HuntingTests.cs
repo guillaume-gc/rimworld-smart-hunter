@@ -163,7 +163,11 @@ public static class HuntingTests
 
         new("SmartHunter.Test.KillingSpot", "SmartHunter.Test.KillingSpot.Expected",
             map => Begin(map, PreyState.Healthy, role: AnimalRole.SlaughteredAnimal, kindName: ExplodingAnimal,
-                withKillingSpot: true)),
+                withKillingSpot: true, waitForKillingSpot: true)),
+
+        // The handler leads the animal as in KillingSpot, but kills it as in the vanilla game.
+        new("SmartHunter.Test.OrdinaryKillingSpot", "SmartHunter.Test.OrdinaryKillingSpot.Expected",
+            map => Begin(map, PreyState.Healthy, role: AnimalRole.SlaughteredAnimal, withKillingSpot: true)),
     ];
 
     private static HuntingTest pendingTest;
@@ -248,7 +252,8 @@ public static class HuntingTests
         bool slaughterSafely = SmartHunterSettings.DefaultSlaughterSafely,
         string kindName = null,
         bool waitForOrder = false,
-        bool withKillingSpot = false)
+        bool withKillingSpot = false,
+        bool waitForKillingSpot = SmartHunterSettings.DefaultWaitForKillingSpot)
     {
         if (!Reset(map))
         {
@@ -258,6 +263,7 @@ public static class HuntingTests
         SmartHunterMod.Settings.LeaveDownedPrey = leaveDownedPrey;
         SmartHunterMod.Settings.UrgentHaulingGroups = urgentHaulingGroups;
         SmartHunterMod.Settings.SlaughterSafely = slaughterSafely;
+        SmartHunterMod.Settings.WaitForKillingSpot = waitForKillingSpot;
         if (waitForOrder)
         {
             // Before the prey is there: a hunter who is no longer drafted looks for work at once, and would hunt it.
@@ -267,8 +273,12 @@ public static class HuntingTests
 
         if (withKillingSpot)
         {
-            // With a second animal, which has to wait.
             PlaceKillingSpot(map);
+        }
+
+        if (withKillingSpot && kindName == ExplodingAnimal)
+        {
+            // A second one, which has to wait.
             SpawnAnimalNearHunters(map, state, temper, hoursLeft, role, kindName);
         }
 

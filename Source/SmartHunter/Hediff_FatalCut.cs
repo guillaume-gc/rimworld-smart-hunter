@@ -87,7 +87,7 @@ public class Hediff_FatalCut : Hediff
                 && SlaughterDecision.ShouldWarn(
                     other.Position.DistanceTo(pawn.Position),
                     KnownDangerDistance(other),
-                    JobDriver_SlaughterByFatalCut.IsGettingAwayFrom(pawn, other))
+                    JobDriver_SmartSlaughter.IsGettingAwayFrom(pawn, other))
                 && !other.HostileTo(Faction.OfPlayer)
                 && GenSight.LineOfSight(pawn.Position, other.Position, pawn.Map, skipFirstCell: true))
             {

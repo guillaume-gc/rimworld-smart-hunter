@@ -6,15 +6,12 @@ namespace SmartHunter.Logic;
 // decision needs it, the cheapest first.
 public interface IKillingSpotSituation
 {
-    // By another handler.
+    // By another handler, or for an animal that is about to explode on it.
     bool IsReserved { get; }
 
     bool HoldsCorpse { get; }
 
     bool IsNearFire { get; }
-
-    // Another animal than the one to kill. See KillingSpotDecision.IsTooClose.
-    bool IsNearExplodingAnimal { get; }
 }
 
 public static class KillingSpotDecision
@@ -22,11 +19,9 @@ public static class KillingSpotDecision
     // In cells. Copied from the game: the largest explosion of an animal.
     public const float BlastRadius = 4.9f;
 
-    // Toxic gas starts no fire, and does not make other animals explode: a spot would not help.
-    public static bool UsesKillingSpot(bool usesFatalCut, bool releasesGas) => usesFatalCut && !releasesGas;
-
-    // Why the spot is not available, if there is a reason. Generic so that a struct situation is not boxed.
-    public static SlaughterRefusal Refusal<TSituation>(TSituation situation)
+    // Why the spot is not available, if there is a reason. isExploding is about the animal to kill. Generic so that a struct
+    // situation is not boxed.
+    public static SlaughterRefusal Refusal<TSituation>(TSituation situation, bool isExploding)
         where TSituation : IKillingSpotSituation
     {
         if (situation.IsReserved)
@@ -35,23 +30,13 @@ public static class KillingSpotDecision
         }
 
         // The explosion would destroy it.
-        if (situation.HoldsCorpse)
+        if (isExploding && situation.HoldsCorpse)
         {
             return SlaughterRefusal.SpotHoldsCorpse;
         }
 
-        if (situation.IsNearFire)
-        {
-            return SlaughterRefusal.SpotNearFire;
-        }
-
-        return situation.IsNearExplodingAnimal ? SlaughterRefusal.SpotNearExplodingAnimal : SlaughterRefusal.None;
+        return situation.IsNearFire ? SlaughterRefusal.SpotNearFire : SlaughterRefusal.None;
     }
-
-    // Whether another animal keeps a spot from being used: it would explode too, or it is about to explode and would make
-    // the handler run away.
-    public static bool IsTooClose(float distance, bool isExploding, bool hasFatalCut) =>
-        (isExploding && distance <= BlastRadius) || (hasFatalCut && distance <= SlaughterDecision.SafeDistance);
 }
 
 // Finds the closest available spot among those that the handler can reach. A struct, so that a search allocates nothing.
@@ -65,9 +50,10 @@ public struct KillingSpotSearch<TSpot>
     // Null when no spot is available.
     public TSpot? Spot { get; private set; }
 
-    // Why the closest spot is not available. None when a spot is available, or when there is no spot at all: the animal is
-    // then killed where it stands.
-    public readonly SlaughterRefusal Refusal => Spot == null && hasSpot ? closestRefusal : SlaughterRefusal.None;
+    // Why the closest spot is not available, when the animal waits for one. None when a spot is available, when the setting
+    // is off, or when there is no spot to wait for.
+    public readonly SlaughterRefusal ReasonToWait(bool waitsForSpot) =>
+        waitsForSpot && hasSpot && Spot == null ? closestRefusal : SlaughterRefusal.None;
 
     public void Add(TSpot spot, float distance, SlaughterRefusal refusal)
     {

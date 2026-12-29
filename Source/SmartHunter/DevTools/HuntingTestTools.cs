@@ -215,7 +215,7 @@ public static class HuntingTestTools
     {
         Pawn animal = SpawnedAnimals.LastOrDefault();
         return IsInCurrentGame(animal) && animal.Spawned
-            && Hunters(animal.Map).Any(handler => JobDriver_SlaughterByFatalCut.IsGettingAwayFrom(animal, handler));
+            && Hunters(animal.Map).Any(handler => JobDriver_SmartSlaughter.IsGettingAwayFrom(animal, handler));
     }
 
     // Spawns an animal of the given kind, or else an elk when peaceful, or a muffalo.

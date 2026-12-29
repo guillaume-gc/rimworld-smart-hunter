@@ -26,13 +26,4 @@
       </li>
     </stages>
   </HediffDef>
-
-  <JobDef>
-    <defName>SmartHunter_SlaughterByFatalCut</defName>
-    <driverClass>SmartHunter.JobDriver_SlaughterByFatalCut</driverClass>
-    <reportString>slaughtering TargetA.</reportString>
-    <!-- As the game's jobs that lead an animal. -->
-    <casualInterruptible>false</casualInterruptible>
-    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
-  </JobDef>
 </Defs>

@@ -33,4 +33,5 @@ Tested with RimWorld 1.7.5041, Yayo's Combat 3 1.7.1 and Combat Extended.
 | 12. Exploding animal: fatal cut | not run | n/a |
 | 13. Exploding animal: ordered | not run | n/a |
 | 14. Exploding animal: setting off | not run | n/a |
-| 15. Exploding animals: killing spot | not run | n/a |
+| 15. Killing spot | not run | n/a |
+| 16. Killing spot: ordinary animal | not run | n/a |

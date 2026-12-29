@@ -25,16 +25,17 @@
   <SmartHunter.UrgentHauling.UnmarkWhenRotten>Annuler aussi le transport urgent d'un cadavre qui pourrit avant d'être transporté</SmartHunter.UrgentHauling.UnmarkWhenRotten>
   <SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>Coché : le cadavre d'un animal marqué à transporter en urgence perd sa marque s'il pourrit avant d'être transporté, même si vous l'avez marqué vous-même. Il reste autorisé : les colons peuvent toujours le transporter, mais plus avant tout autre travail.\n\nDécoché : un cadavre marqué quand il était frais garde sa marque, même une fois pourri.</SmartHunter.UrgentHauling.UnmarkWhenRotten.Tooltip>
   <SmartHunter.SlaughterSafely>Abattre sans danger les animaux qui explosent</SmartHunter.SlaughterSafely>
-  <SmartHunter.SlaughterSafely.Tooltip>Coché : les dresseurs font aux animaux qui explosent, comme les boomalopes, une entaille mortelle qui les tue environ 10 minutes de jeu plus tard. D'ici là, tous ceux qui sont proches s'enfuient. Si vous placez un emplacement d'abattage, les dresseurs y amènent d'abord ces animaux.\n\nDécoché : les dresseurs les tuent aussitôt, comme dans le jeu de base, et sont pris dans l'explosion.</SmartHunter.SlaughterSafely.Tooltip>
+  <SmartHunter.SlaughterSafely.Tooltip>Coché : les dresseurs font aux animaux qui explosent, comme les boomalopes, une entaille mortelle qui les tue environ 10 minutes de jeu plus tard. D'ici là, tous ceux qui sont proches s'enfuient.\n\nDécoché : les dresseurs les tuent aussitôt, comme dans le jeu de base, et sont pris dans l'explosion.</SmartHunter.SlaughterSafely.Tooltip>
+  <SmartHunter.WaitForKillingSpot>Attendre qu'un emplacement d'abattage soit disponible</SmartHunter.WaitForKillingSpot>
+  <SmartHunter.WaitForKillingSpot.Tooltip>Coché : un animal attend tant qu'aucun emplacement d'abattage qui l'accepte n'est disponible.\n\nDécoché : il est abattu là où il se trouve. Les animaux qui explosent pourraient alors en faire exploser d'autres.</SmartHunter.WaitForKillingSpot.Tooltip>
   <SmartHunter.Slaughter.AlreadyCut>a déjà une entaille mortelle</SmartHunter.Slaughter.AlreadyCut>
-  <SmartHunter.Slaughter.NearFatalCut>un autre animal va exploser à proximité</SmartHunter.Slaughter.NearFatalCut>
   <SmartHunter.Slaughter.SpotReserved>un autre dresseur utilise l'emplacement d'abattage</SmartHunter.Slaughter.SpotReserved>
   <SmartHunter.Slaughter.SpotHoldsCorpse>le corps sur l'emplacement d'abattage doit d'abord être transporté</SmartHunter.Slaughter.SpotHoldsCorpse>
   <SmartHunter.Slaughter.SpotNearFire>quelque chose brûle près de l'emplacement d'abattage</SmartHunter.Slaughter.SpotNearFire>
-  <SmartHunter.Slaughter.SpotNearExplodingAnimal>un autre animal qui explose est trop près de l'emplacement d'abattage</SmartHunter.Slaughter.SpotNearExplodingAnimal>
   <SmartHunter.Slaughter.GettingAway>se met à l'abri de l'explosion ({0}).</SmartHunter.Slaughter.GettingAway>
-  <SmartHunter.KillingSpot.NearAnimals>Cet emplacement d'abattage est près d'animaux qui explosent, ou dans leur enclos. Il ne peut pas servir tant qu'un autre est à portée de l'explosion.</SmartHunter.KillingSpot.NearAnimals>
-  <SmartHunter.KillingSpot.NearFlammable>Quelque chose qui peut brûler est près de cet emplacement d'abattage. L'explosion pourrait déclencher un incendie.</SmartHunter.KillingSpot.NearFlammable>
+  <SmartHunter.KillingSpot.InPen>Il y a d'autres animaux qui explosent dans le même enclos que cet emplacement d'abattage. Cela pourrait provoquer des explosions en chaîne.</SmartHunter.KillingSpot.InPen>
+  <SmartHunter.KillingSpot.NearFlammable>Il y a des matériaux inflammables près de cet emplacement d'abattage. Un animal qui explose ici pourrait déclencher un incendie.</SmartHunter.KillingSpot.NearFlammable>
+  <SmartHunter.KillingSpot.OnlyExploding>Seulement les animaux explosifs</SmartHunter.KillingSpot.OnlyExploding>
   <SmartHunter.RestoreDefaults>Rétablir les réglages par défaut</SmartHunter.RestoreDefaults>
   <!-- {0} is a duration written by the game, such as "3 hours". -->
   <SmartHunter.BleedingOut>sera à terre dans environ {0}</SmartHunter.BleedingOut>
@@ -102,6 +103,8 @@
   <SmartHunter.Test.OrderedFatalCut.Expected>Un colon reçoit l'ordre d'abattre le boomalope, puis de s'équiper du couteau à côté. Une fois le boomalope à terre, le colon s'enfuit, « se met à l'abri de l'explosion », et le jeu se met en pause : sauvegardez, chargez cette sauvegarde, puis enlevez la pause. Le colon attend que le boomalope explose, et ne s'équipe du couteau qu'ensuite. Personne n'est blessé. Gardez cette fenêtre ouverte jusqu'au chargement.</SmartHunter.Test.OrderedFatalCut.Expected>
   <SmartHunter.Test.VanillaSlaughter>14. Animal explosif : réglage désactivé</SmartHunter.Test.VanillaSlaughter>
   <SmartHunter.Test.VanillaSlaughter.Expected>Abattre sans danger les animaux qui explosent est désactivé. Un colon tue aussitôt le boomalope, comme dans le jeu de base, et est pris dans l'explosion.</SmartHunter.Test.VanillaSlaughter.Expected>
-  <SmartHunter.Test.KillingSpot>15. Animaux explosifs : emplacement</SmartHunter.Test.KillingSpot>
-  <SmartHunter.Test.KillingSpot.Expected>Deux boomalopes sont à abattre. Un colon en mène un à l'emplacement d'abattage, et lui fait une entaille mortelle. Après l'explosion, clic droit sur l'autre : il ne peut pas être abattu tant que quelque chose brûle près de l'emplacement, ou que le corps est dessus, et le menu dit pourquoi. Une fois le corps transporté, un colon peut l'amener.</SmartHunter.Test.KillingSpot.Expected>
+  <SmartHunter.Test.KillingSpot>15. Emplacement d'abattage</SmartHunter.Test.KillingSpot>
+  <SmartHunter.Test.KillingSpot.Expected>Deux boomalopes sont à abattre, et attendre un emplacement est activé. Un colon en mène un à l'emplacement d'abattage, et lui fait une entaille mortelle. Après l'explosion, clic droit sur l'autre : il ne peut pas être abattu tant que quelque chose brûle près de l'emplacement, ou que le corps est dessus, et le menu dit pourquoi. Une fois le corps transporté, un colon peut l'amener.</SmartHunter.Test.KillingSpot.Expected>
+  <SmartHunter.Test.OrdinaryKillingSpot>16. Emplacement : animal ordinaire</SmartHunter.Test.OrdinaryKillingSpot>
+  <SmartHunter.Test.OrdinaryKillingSpot.Expected>Un colon mène le wapiti à l'emplacement d'abattage et le tue aussitôt, comme dans le jeu de base, sans s'enfuir. Aucune lettre n'est envoyée.</SmartHunter.Test.OrdinaryKillingSpot.Expected>
 </LanguageData>

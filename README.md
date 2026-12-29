@@ -5,7 +5,8 @@ Makes hunting in RimWorld smarter. Each feature can be turned off in the setting
 - **Leave a prey that is bleeding out.** In the vanilla game, a hunter keeps shooting a prey until it is downed or dead, even when its wounds are already enough to down it. With this mod, hunters stop shooting a prey once it is losing enough blood to be downed soon, and move on to another prey or to other work. This saves time, and ammunition with a mod such as Combat Extended or Yayo's Combat 3.
 - **Let a downed prey die from blood loss.** Off by default. Hunters do not come back to kill a downed prey when its wounds are enough to kill it.
 - **Haul corpses urgently.** With the [Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485) mod, the corpses of animals are hauled before other work, so they are less likely to rot where they died. This is more useful with this mod, since more animals die from bleeding, without a hunter to pick them up.
-- **Slaughter exploding animals safely.** Boomalopes and boomrats explode a few minutes after the handler's cut, so that everyone has time to get away. You can also choose where they are slaughtered, to avoid fires.
+- **Slaughter exploding animals safely.** Boomalopes and boomrats explode a few minutes after the handler's cut, so that everyone has time to get away.
+- **Choose where animals are slaughtered.** Place a killing spot, and handlers bring the animals there.
 
 ## Compatibility
 
@@ -111,31 +112,41 @@ In the vanilla game, a handler slaughters a boomalope or a boomrat like any othe
 
 #### How a slaughter goes
 
-1. If there is a [killing spot](#killing-spot) that the handler can bring the animal to, they lead it there, or carry it if it is downed. Otherwise, the animal is killed where it stands.
+1. If a [killing spot](#killing-spot) is available, the handler brings the animal there. Otherwise, the animal is killed where it stands.
 2. The handler gives the animal a fatal cut, which downs it immediately.
 3. The handler and everyone nearby run away, and stay away until the animal is dead. A handler with queued orders also gets away first, and continues with them once the animal is dead.
 4. The animal dies from the cut about 10 in-game minutes later, and explodes.
 
 The fatal cut does not reduce the meat and leather. It is final: cancelling the slaughter afterwards does not save the animal.
 
-#### Killing spot
-
-The killing spot is optional, free, and placed like a building, from the Misc tab of the Architect menu. Place it away from anything that can burn, on bare stone or concrete for example. There can be several: the handler uses the closest one that is available.
-
-Only one animal is killed at a time on each spot. The next one is brought once the explosion is over, the fire is out and the corpse has been hauled away. While no spot is available, exploding animals wait, even when the player orders their slaughter, and the right-click menu says why.
-
-A message warns you when you place a spot:
-
-- **close to animals that explode, or in their pen**: the spot cannot be used while another one is within range of the explosion;
-- **close to something that can burn**: the explosion could start a fire.
-
 #### Special cases
 
 - **Animals kept close together**: without a killing spot, the explosion can burn the animals nearby, and make others explode. Animals do not run away, only people do. Use a killing spot to avoid this.
-- **Any animal close to one that is about to explode**: not slaughtered until the explosion, to keep the handler away.
 - **Colonist who is drafted, or following another order from the player**: does not run away.
-- **Corpse that no storage accepts**: keeps the killing spot unavailable until it is moved.
-- **Toxalope**, which releases toxic gas instead of exploding: also given a fatal cut, but where it stands, even if there is a killing spot.
+- **Toxalope**, which releases toxic gas instead of exploding: slaughtered in the same way.
+
+### Killing spot
+
+The killing spot is where handlers bring animals to slaughter them. It is optional, free, and placed like a building, from the Misc tab of the Architect menu.
+
+A new spot accepts every animal. Its Animals tab lists them, to choose which ones are killed there. A button selects only the exploding animals.
+
+The handler leads the animal to the closest available spot that accepts it, or carries it if it is downed. Only one animal is killed at a time on each spot: place several to go faster. A spot is not available either while something is burning nearby.
+
+When no spot is available, the animal is slaughtered where it stands. A setting makes it wait for a spot instead: the right-click menu then says why it waits.
+
+#### Exploding animals
+
+Place the spot away from anything that can burn, on bare stone or concrete for example. The circle around it shows how far the explosion of a boomalope reaches.
+
+For exploding animals and toxalopes, a spot is not available either while a corpse is on it, because the explosion would destroy it. Keep the other animals away from the spot: the explosion could make them explode too.
+
+If the spot accepts exploding animals, a message warns you when others are in the same pen, or when there are burnable materials near the spot. It is shown when you place the spot, or when you change its animals so that it accepts them.
+
+#### Special cases
+
+- **"Slaughter exploding animals safely" turned off**: exploding animals are still brought to the spot, but killed at once.
+- **Animals added by a mod after the spot was placed**: not accepted until you select them in its tab.
 
 ### Settings
 
@@ -150,7 +161,8 @@ They are in Options > Mod options > Smart Hunter.
 | Haul urgently, when they die | All on, except insectoids | One checkbox for each group of animals whose corpses are hauled urgently: prey designated for hunting, other wild animals, animals of the colony, insectoids, and animals of other factions. |
 | Do not haul rotten animals urgently | On | When off, corpses are hauled urgently even when they are rotten. |
 | Also cancel urgent hauling when a corpse rots before it is hauled | On | When off, a corpse that was fresh when it was marked is hauled urgently even once it is rotten. |
-| Slaughter exploding animals safely | On | When off, exploding animals are slaughtered as in the vanilla game, and killing spots are not used. |
+| Slaughter exploding animals safely | On | When off, exploding animals are killed at once, as in the vanilla game. |
+| Wait for an available killing spot | Off | When on, an animal waits while no killing spot that accepts it is available, instead of being slaughtered where it stands. |
 
 ## Known issues
 

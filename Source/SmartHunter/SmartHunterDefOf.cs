@@ -8,7 +8,7 @@ namespace SmartHunter;
 public static class SmartHunterDefOf
 {
     public static HediffDef SmartHunter_FatalCut;
-    public static JobDef SmartHunter_SlaughterByFatalCut;
+    public static JobDef SmartHunter_SmartSlaughter;
     public static ThingDef SmartHunter_KillingSpot;
 
     static SmartHunterDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(SmartHunterDefOf));

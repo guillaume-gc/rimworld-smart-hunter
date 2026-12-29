@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>SmartHunter_SmartSlaughter</defName>
+    <driverClass>SmartHunter.JobDriver_SmartSlaughter</driverClass>
+    <reportString>slaughtering TargetA.</reportString>
+    <!-- As the game's jobs that lead an animal. -->
+    <casualInterruptible>false</casualInterruptible>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+</Defs>

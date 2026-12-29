@@ -7,13 +7,13 @@ using Verse.Sound;
 
 namespace SmartHunter;
 
-// Slaughters an animal as the vanilla game does, with two differences. If there is a killing spot, the handler brings the
-// animal to it first. The last step gives a fatal cut instead of killing the animal. A handler with queued orders then gets
-// away before following them, because colonists do not run away while they follow an order.
+// Slaughters an animal as the vanilla game does, with two differences. If a killing spot accepts the animal, the handler
+// brings it there first. An exploding animal gets a fatal cut instead of being killed. A handler with queued orders then
+// gets away before following them, because colonists do not run away while they follow an order.
 //
 // The game unties at once an animal led by a colonist whose job is not a JobDriver_RopeToDestination: this is why this class
 // is one, although it replaces all its steps, which are made to lead several animals and to leave them there.
-public class JobDriver_SlaughterByFatalCut : JobDriver_RopeToDestination
+public class JobDriver_SmartSlaughter : JobDriver_RopeToDestination
 {
     private const TargetIndex Animal = TargetIndex.A;
 
@@ -31,7 +31,7 @@ public class JobDriver_SlaughterByFatalCut : JobDriver_RopeToDestination
 
     private bool IsGettingAway => job.GetTarget(SafeCell).IsValid;
 
-    public static void UseSpot(Job job, Thing spot)
+    public static void UseSpot(Job job, Building_KillingSpot spot)
     {
         job.SetTarget(Spot, spot);
 
@@ -41,7 +41,7 @@ public class JobDriver_SlaughterByFatalCut : JobDriver_RopeToDestination
 
     // Whether this creature is already running or staying away from this animal, as the last steps of its slaughter.
     public static bool IsGettingAwayFrom(Pawn animal, Pawn handler) =>
-        handler.jobs?.curDriver is JobDriver_SlaughterByFatalCut { IsGettingAway: true } driver && driver.Victim == animal;
+        handler.jobs?.curDriver is JobDriver_SmartSlaughter { IsGettingAway: true } driver && driver.Victim == animal;
 
     // Otherwise, a handler who waits with queued orders would seem stuck.
     public override string GetReport() =>
@@ -79,7 +79,7 @@ public class JobDriver_SlaughterByFatalCut : JobDriver_RopeToDestination
 
         yield return goToAnimal;
         yield return Toils_General.WaitWith(Animal, JobDriver_Slaughter.SlaughterDuration, useProgressBar: true);
-        yield return Toils_General.Do(GiveFatalCut);
+        yield return Toils_General.Do(CutAnimal);
         yield return GetAway();
         yield return StayAway();
     }
@@ -90,7 +90,7 @@ public class JobDriver_SlaughterByFatalCut : JobDriver_RopeToDestination
             ? !job.ignoreDesignations && !Victim.ShouldBeSlaughtered()
             : pawn.carryTracker.CarriedThing != Victim;
 
-    private bool IsSpotLost() => UsesSpot && job.GetTarget(Spot).Thing is not { Spawned: true };
+    private bool IsSpotLost() => UsesSpot && !(job.GetTarget(Spot).Thing is Building_KillingSpot { Spawned: true } spot && spot.Accepts(Victim));
 
     // At the animal's pace, as the game does. The rope breaks when the animal cannot follow: the job then ends.
     private Toil LeadToSpot()
@@ -149,14 +149,13 @@ public class JobDriver_SlaughterByFatalCut : JobDriver_RopeToDestination
         }
     }
 
-    private void GiveFatalCut()
+    private void CutAnimal()
     {
-        // Since this job started, another handler can have given a fatal cut nearby, or the spot can have become
-        // unavailable.
-        if (SafeSlaughter.Refusal(Victim) != SlaughterRefusal.None
-            || (UsesSpot && KillingSpot.Refusal(job.GetTarget(Spot).Thing, pawn, Victim) != SlaughterRefusal.None))
+        pawn.records.Increment(RecordDefOf.AnimalsSlaughtered);
+        if (!SafeSlaughter.UsesFatalCut(Victim))
         {
-            EndJobWith(JobCondition.Incompletable);
+            ExecutionUtility.DoExecutionByCut(pawn, Victim);
+            EndJobWith(JobCondition.Succeeded);
             return;
         }
 
@@ -164,7 +163,6 @@ public class JobDriver_SlaughterByFatalCut : JobDriver_RopeToDestination
         SoundDefOf.Execute_Cut.PlayOneShot(Victim);
         Hediff_FatalCut.Give(Victim, pawn);
         pawn.roping?.DropRopes();
-        pawn.records.Increment(RecordDefOf.AnimalsSlaughtered);
     }
 
     private Toil GetAway()

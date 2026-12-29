@@ -1,25 +1,15 @@
 namespace SmartHunter.Logic;
 
-// What the slaughter decision needs to know about an animal. Each member is only read when the decision needs it.
-public interface ISlaughterSituation
-{
-    bool HasFatalCut { get; }
-
-    // Another animal with a fatal cut is within the safe distance. The most expensive member: read last.
-    bool IsNearFatalCut { get; }
-}
-
+// Why no handler can slaughter an animal now.
 public enum SlaughterRefusal
 {
     None,
     AlreadyCut,
-    NearFatalCut,
 
     // The killing spot is not available.
     SpotReserved,
     SpotHoldsCorpse,
     SpotNearFire,
-    SpotNearExplodingAnimal,
 }
 
 public static class SlaughterDecision
@@ -29,23 +19,6 @@ public static class SlaughterDecision
     public const float SafeDistance = 9f;
 
     public static bool UsesFatalCut(bool isEnabled, bool isExploding) => isEnabled && isExploding;
-
-    // Why no handler can slaughter the animal now, if there is a reason. An animal that already has a fatal cut is refused
-    // even when the setting is off: it was turned off in the meantime, and the vanilla slaughter would be dangerous.
-    // Generic so that a struct situation is not boxed.
-    public static SlaughterRefusal Refusal<TSituation>(TSituation situation, bool isEnabled)
-        where TSituation : ISlaughterSituation
-    {
-        if (situation.HasFatalCut)
-        {
-            return SlaughterRefusal.AlreadyCut;
-        }
-
-        // Whatever the animal: its handler would be caught in the explosion of the other one.
-        return isEnabled && situation.IsNearFatalCut
-            ? SlaughterRefusal.NearFatalCut
-            : SlaughterRefusal.None;
-    }
 
     // Whether to warn a creature about an animal with a fatal cut. knownDangerDistance is the distance of what it already
     // runs away from, or infinity: the closest danger comes first, and it is not warned again about the same one.

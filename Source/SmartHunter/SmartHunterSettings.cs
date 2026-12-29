@@ -17,6 +17,7 @@ public class SmartHunterSettings : ModSettings
     public const bool DefaultDoNotHaulRottenUrgently = true;
     public const bool DefaultUnmarkWhenRotten = true;
     public const bool DefaultSlaughterSafely = true;
+    public const bool DefaultWaitForKillingSpot = false;
 
     // Leave a prey that is bleeding out. When off, prey are hunted as in the vanilla game, and the next two settings have no
     // effect.
@@ -44,6 +45,9 @@ public class SmartHunterSettings : ModSettings
     // Slaughter exploding animals with a fatal cut, which leaves time to get away.
     public bool SlaughterSafely = DefaultSlaughterSafely;
 
+    // Wait while every killing spot that accepts the animal is unavailable. When off, it is killed where it stands.
+    public bool WaitForKillingSpot = DefaultWaitForKillingSpot;
+
     public void RestoreDefaults()
     {
         LeaveBleedingPrey = DefaultLeaveBleedingPrey;
@@ -54,6 +58,7 @@ public class SmartHunterSettings : ModSettings
         DoNotHaulRottenUrgently = DefaultDoNotHaulRottenUrgently;
         UnmarkWhenRotten = DefaultUnmarkWhenRotten;
         SlaughterSafely = DefaultSlaughterSafely;
+        WaitForKillingSpot = DefaultWaitForKillingSpot;
     }
 
     public override void ExposeData()
@@ -67,6 +72,7 @@ public class SmartHunterSettings : ModSettings
         Scribe_Values.Look(ref DoNotHaulRottenUrgently, "doNotHaulRottenUrgently", DefaultDoNotHaulRottenUrgently);
         Scribe_Values.Look(ref UnmarkWhenRotten, "unmarkWhenRotten", DefaultUnmarkWhenRotten);
         Scribe_Values.Look(ref SlaughterSafely, "slaughterSafely", DefaultSlaughterSafely);
+        Scribe_Values.Look(ref WaitForKillingSpot, "waitForKillingSpot", DefaultWaitForKillingSpot);
 
         // The settings file can be edited by hand: keep the loaded value within the slider range.
         if (Scribe.mode == LoadSaveMode.LoadingVars)

@@ -1,4 +1,3 @@
-using System;
 using SmartHunter.Logic;
 using Xunit;
 
@@ -12,55 +11,34 @@ public class KillingSpotDecisionTests
         public bool IsReserved { get; init; }
         public bool HoldsCorpse { get; init; }
         public bool IsNearFire { get; init; }
-        public bool NearExplodingAnimal { get; init; }
-        public bool FailsWhenSearchingAnimals { get; init; }
-
-        public bool IsNearExplodingAnimal =>
-            FailsWhenSearchingAnimals ? throw new InvalidOperationException() : NearExplodingAnimal;
     }
 
     [Theory]
-    [InlineData(true, false, true)]
-    [InlineData(true, true, false)] // A toxalope.
-    [InlineData(false, false, false)] // An ordinary animal, or the setting is off.
-    [InlineData(false, true, false)]
-    public void Spot_IsOnlyForAnimalsThatBurnWhatIsAroundThem(bool usesFatalCut, bool releasesGas, bool expected)
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Spot_IsAvailable_WhenNothingPreventsIt(bool isExploding)
     {
-        Assert.Equal(expected, KillingSpotDecision.UsesKillingSpot(usesFatalCut, releasesGas));
-    }
-
-    [Fact]
-    public void Spot_IsAvailable_WhenNothingPreventsIt()
-    {
-        Assert.Equal(SlaughterRefusal.None, KillingSpotDecision.Refusal(new FakeSituation()));
-    }
-
-    [Fact]
-    public void Spot_IsNotAvailable_ForEachReason()
-    {
-        Assert.Equal(SlaughterRefusal.SpotReserved, KillingSpotDecision.Refusal(new FakeSituation { IsReserved = true }));
-        Assert.Equal(SlaughterRefusal.SpotHoldsCorpse, KillingSpotDecision.Refusal(new FakeSituation { HoldsCorpse = true }));
-        Assert.Equal(SlaughterRefusal.SpotNearFire, KillingSpotDecision.Refusal(new FakeSituation { IsNearFire = true }));
-        Assert.Equal(SlaughterRefusal.SpotNearExplodingAnimal,
-            KillingSpotDecision.Refusal(new FakeSituation { NearExplodingAnimal = true }));
-    }
-
-    [Fact]
-    public void Animals_AreOnlySearched_WhenNothingElsePreventsIt()
-    {
-        var situation = new FakeSituation { IsNearFire = true, FailsWhenSearchingAnimals = true };
-        Assert.Equal(SlaughterRefusal.SpotNearFire, KillingSpotDecision.Refusal(situation));
+        Assert.Equal(SlaughterRefusal.None, KillingSpotDecision.Refusal(new FakeSituation(), isExploding));
     }
 
     [Theory]
-    [InlineData(KillingSpotDecision.BlastRadius, true, false, true)]
-    [InlineData(KillingSpotDecision.BlastRadius + 0.1f, true, false, false)]
-    [InlineData(SlaughterDecision.SafeDistance, true, true, true)] // Its explosion would make the handler run away.
-    [InlineData(SlaughterDecision.SafeDistance + 0.1f, true, true, false)]
-    [InlineData(0f, false, false, false)] // An ordinary animal.
-    public void OtherAnimal_IsTooClose(float distance, bool isExploding, bool hasFatalCut, bool expected)
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Spot_IsNotAvailable_WhenReservedOrDangerous(bool isExploding)
     {
-        Assert.Equal(expected, KillingSpotDecision.IsTooClose(distance, isExploding, hasFatalCut));
+        Assert.Equal(SlaughterRefusal.SpotReserved,
+            KillingSpotDecision.Refusal(new FakeSituation { IsReserved = true }, isExploding));
+        Assert.Equal(SlaughterRefusal.SpotNearFire,
+            KillingSpotDecision.Refusal(new FakeSituation { IsNearFire = true }, isExploding));
+    }
+
+    // Only an explosion would destroy it.
+    [Theory]
+    [InlineData(true, SlaughterRefusal.SpotHoldsCorpse)]
+    [InlineData(false, SlaughterRefusal.None)]
+    public void Corpse_OnlyDelaysExplodingAnimals(bool isExploding, SlaughterRefusal expected)
+    {
+        Assert.Equal(expected, KillingSpotDecision.Refusal(new FakeSituation { HoldsCorpse = true }, isExploding));
     }
 
     [Fact]
@@ -68,7 +46,7 @@ public class KillingSpotDecisionTests
     {
         var search = new KillingSpotSearch<string>();
         Assert.Null(search.Spot);
-        Assert.Equal(SlaughterRefusal.None, search.Refusal);
+        Assert.Equal(SlaughterRefusal.None, search.ReasonToWait(waitsForSpot: true));
     }
 
     [Theory]
@@ -80,7 +58,7 @@ public class KillingSpotDecisionTests
         search.Add("first", firstDistance, SlaughterRefusal.None);
         search.Add("second", secondDistance, SlaughterRefusal.None);
         Assert.Equal(expected, search.Spot);
-        Assert.Equal(SlaughterRefusal.None, search.Refusal);
+        Assert.Equal(SlaughterRefusal.None, search.ReasonToWait(waitsForSpot: true));
     }
 
     [Theory]
@@ -101,17 +79,19 @@ public class KillingSpotDecisionTests
         }
 
         Assert.Equal("available", search.Spot);
-        Assert.Equal(SlaughterRefusal.None, search.Refusal);
+        Assert.Equal(SlaughterRefusal.None, search.ReasonToWait(waitsForSpot: true));
     }
 
-    [Fact]
-    public void WhenEverySpotIsUnavailable_AnimalWaits_WithTheReasonOfTheClosest()
+    [Theory]
+    [InlineData(true, SlaughterRefusal.SpotHoldsCorpse)] // The reason of the closest one.
+    [InlineData(false, SlaughterRefusal.None)] // The animal is killed where it stands.
+    public void WhenEverySpotIsUnavailable_AnimalOnlyWaits_IfTheSettingIsOn(bool waitsForSpot, SlaughterRefusal expected)
     {
         var search = new KillingSpotSearch<string>();
         search.Add("far", 9f, SlaughterRefusal.SpotNearFire);
         search.Add("close", 1f, SlaughterRefusal.SpotHoldsCorpse);
         search.Add("farther", 20f, SlaughterRefusal.SpotReserved);
         Assert.Null(search.Spot);
-        Assert.Equal(SlaughterRefusal.SpotHoldsCorpse, search.Refusal);
+        Assert.Equal(expected, search.ReasonToWait(waitsForSpot));
     }
 }

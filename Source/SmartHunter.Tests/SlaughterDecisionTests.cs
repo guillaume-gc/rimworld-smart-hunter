@@ -1,4 +1,3 @@
-using System;
 using SmartHunter.Logic;
 using Xunit;
 
@@ -6,17 +5,6 @@ namespace SmartHunter.Tests;
 
 public class SlaughterDecisionTests
 {
-    // An animal that can be slaughtered now.
-    private sealed class FakeSituation : ISlaughterSituation
-    {
-        public bool HasFatalCut { get; init; }
-        public bool NearFatalCut { get; init; }
-        public bool FailsWhenSearchingNearby { get; init; }
-
-        public bool IsNearFatalCut =>
-            FailsWhenSearchingNearby ? throw new InvalidOperationException() : NearFatalCut;
-    }
-
     [Theory]
     [InlineData(true, true, true)]
     [InlineData(true, false, false)] // An ordinary animal.
@@ -25,36 +13,6 @@ public class SlaughterDecisionTests
     public void FatalCut_IsOnlyForExplodingAnimals_WhenEnabled(bool isEnabled, bool isExploding, bool expected)
     {
         Assert.Equal(expected, SlaughterDecision.UsesFatalCut(isEnabled, isExploding));
-    }
-
-    [Fact]
-    public void AnimalWithoutFatalCutNearby_IsSlaughtered()
-    {
-        Assert.Equal(SlaughterRefusal.None, SlaughterDecision.Refusal(new FakeSituation(), isEnabled: true));
-    }
-
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void AnimalWithFatalCut_IsNeverCutAgain(bool isEnabled)
-    {
-        var situation = new FakeSituation { HasFatalCut = true, FailsWhenSearchingNearby = true };
-        Assert.Equal(SlaughterRefusal.AlreadyCut, SlaughterDecision.Refusal(situation, isEnabled));
-    }
-
-    [Fact]
-    public void AnimalNearFatalCut_Waits()
-    {
-        var situation = new FakeSituation { NearFatalCut = true };
-        Assert.Equal(SlaughterRefusal.NearFatalCut, SlaughterDecision.Refusal(situation, isEnabled: true));
-    }
-
-    // The vanilla behaviour, without the cost of searching nearby.
-    [Fact]
-    public void SettingOff_DoesNotSearchNearby()
-    {
-        var situation = new FakeSituation { FailsWhenSearchingNearby = true };
-        Assert.Equal(SlaughterRefusal.None, SlaughterDecision.Refusal(situation, isEnabled: false));
     }
 
     [Theory]

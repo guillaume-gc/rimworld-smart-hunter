@@ -7,8 +7,8 @@ using Verse.AI;
 
 namespace SmartHunter;
 
-// Keeps handlers away from an animal that has a fatal cut, and from those next to it. Makes exploding animals wait while no
-// killing spot is available.
+// Keeps handlers away from an animal that already has a fatal cut. Makes an animal wait for a killing
+// spot, when the setting is on.
 [HarmonyPatch(typeof(WorkGiver_Slaughter), nameof(WorkGiver_Slaughter.HasJobOnThing))]
 public static class WorkGiver_Slaughter_HasJobOnThing_Patch
 {
@@ -20,8 +20,9 @@ public static class WorkGiver_Slaughter_HasJobOnThing_Patch
             return;
         }
 
-        SlaughterRefusal refusal = SafeSlaughter.Refusal(animal);
-        if (refusal == SlaughterRefusal.None)
+        // Even when the setting is off: it was turned off in the meantime.
+        SlaughterRefusal refusal = SlaughterRefusal.AlreadyCut;
+        if (!SafeSlaughter.HasFatalCut(animal))
         {
             KillingSpot.Find(pawn, animal, out refusal);
         }
@@ -43,28 +44,27 @@ public static class WorkGiver_Slaughter_HasJobOnThing_Patch
     private static string ReasonKey(SlaughterRefusal refusal) => refusal switch
     {
         SlaughterRefusal.AlreadyCut => "SmartHunter.Slaughter.AlreadyCut",
-        SlaughterRefusal.NearFatalCut => "SmartHunter.Slaughter.NearFatalCut",
         SlaughterRefusal.SpotReserved => "SmartHunter.Slaughter.SpotReserved",
         SlaughterRefusal.SpotHoldsCorpse => "SmartHunter.Slaughter.SpotHoldsCorpse",
         SlaughterRefusal.SpotNearFire => "SmartHunter.Slaughter.SpotNearFire",
-        SlaughterRefusal.SpotNearExplodingAnimal => "SmartHunter.Slaughter.SpotNearExplodingAnimal",
         _ => throw new ArgumentOutOfRangeException(nameof(refusal), refusal, null),
     };
 }
 
-// Slaughters exploding animals with a fatal cut, on a killing spot if there is one.
+// Slaughters exploding animals with a fatal cut, and brings animals to a killing spot if one accepts them. Any other
+// slaughter stays the vanilla one.
 [HarmonyPatch(typeof(WorkGiver_Slaughter), nameof(WorkGiver_Slaughter.JobOnThing))]
 public static class WorkGiver_Slaughter_JobOnThing_Patch
 {
     public static void Postfix(Pawn pawn, Thing t, ref Job __result)
     {
         // Another mod can have replaced the job: leave it alone then.
-        if (__result?.def != JobDefOf.Slaughter || t is not Pawn animal || !SafeSlaughter.UsesFatalCut(animal))
+        if (__result?.def != JobDefOf.Slaughter || t is not Pawn animal)
         {
             return;
         }
 
-        Thing spot = KillingSpot.Find(pawn, animal, out SlaughterRefusal refusal);
+        Building_KillingSpot spot = KillingSpot.Find(pawn, animal, out SlaughterRefusal refusal);
         if (refusal != SlaughterRefusal.None)
         {
             // Only when another mod asks for the job without checking first that there is one.
@@ -72,10 +72,15 @@ public static class WorkGiver_Slaughter_JobOnThing_Patch
             return;
         }
 
-        __result.def = SmartHunterDefOf.SmartHunter_SlaughterByFatalCut;
+        if (spot == null && !SafeSlaughter.UsesFatalCut(animal))
+        {
+            return;
+        }
+
+        __result.def = SmartHunterDefOf.SmartHunter_SmartSlaughter;
         if (spot != null)
         {
-            JobDriver_SlaughterByFatalCut.UseSpot(__result, spot);
+            JobDriver_SmartSlaughter.UseSpot(__result, spot);
         }
     }
 }
