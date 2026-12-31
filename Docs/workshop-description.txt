@@ -41,6 +41,7 @@ Place a slaughter spot (Architect > Misc), and handlers bring the animals there.
 [*]Works with vanilla combat, Combat Extended and Yayo's Combat 3.
 [*]Allow Tool is optional, but needed for urgent hauling. On RimWorld 1.7, the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3858930592]unofficial 1.7 version[/url] is the safer choice.
 [*]Not tested, and could cause problems: Automatic Hunting, Hunting Squad, Just A Flesh Wound, More Injuries.
+[*]With Zoology: Realistic Animal Overhaul, a prey that hunters leave can lick its wounds and recover. To avoid this, turn off "Enable wound licking" in Zoology's settings.
 [/list]
 
 [h2]Known issues[/h2]

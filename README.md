@@ -44,6 +44,8 @@ These mods have not been tested, and could cause problems:
 - [Automatic Hunting](https://steamcommunity.com/sharedfiles/filedetails/?id=3340648302) and [Hunting Squad](https://steamcommunity.com/sharedfiles/filedetails/?id=1771088625) give hunts by themselves: a hunter could start hunting a prey that is left again and again.
 - [Just A Flesh Wound](https://steamcommunity.com/sharedfiles/filedetails/?id=2260055393) and [More Injuries](https://steamcommunity.com/sharedfiles/filedetails/?id=3348840185) change bleeding or its effects: the estimated time could be less accurate.
 
+With **Zoology: Realistic Animal Overhaul**, a prey that hunters leave can lick its wounds and recover. Hunters then hunt it again. To avoid this, turn off "Enable wound licking" in Zoology's settings.
+
 ## Installation
 
 1. Install [Harmony](https://github.com/pardeike/HarmonyRimWorld), and optionally a version of Allow Tool (see [Compatibility](#compatibility)).
