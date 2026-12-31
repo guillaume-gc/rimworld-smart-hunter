@@ -9,6 +9,8 @@
   <SmartHunter.ThresholdUntilDeath>Ne plus chasser une proie qui devrait mourir de sa perte de sang en moins de {0} heures de jeu</SmartHunter.ThresholdUntilDeath>
   <SmartHunter.CountDowned>Prendre aussi en compte la mise à terre de la proie</SmartHunter.CountDowned>
   <SmartHunter.CountDowned.Tooltip>Coché : les chasseurs s'arrêtent quand la perte de sang devrait mettre la proie à terre dans le délai ci-dessus. Ils reviennent l'achever une fois à terre, sauf si vous la laissez mourir (voir plus bas).\n\nDécoché : seule la mort de la proie compte. Les chasseurs tirent plus longtemps et utilisent plus de munitions, car une proie est à terre bien avant de mourir.</SmartHunter.CountDowned.Tooltip>
+  <!-- Only shown with the mod Zoology: Realistic Animal Overhaul. -->
+  <SmartHunter.ZoologyWarning>Avec Zoology, une proie laissée par les chasseurs peut lécher ses plaies et se rétablir. Vous pouvez désactiver cela dans les réglages de Zoology.</SmartHunter.ZoologyWarning>
   <SmartHunter.LeaveDownedPrey>Laisser une proie à terre mourir de sa perte de sang</SmartHunter.LeaveDownedPrey>
   <SmartHunter.LeaveDownedPrey.Tooltip>Coché : les chasseurs n'achèvent pas une proie à terre qui devrait mourir de sa perte de sang. Ils achèvent quand même celle qui ne saigne pas assez pour en mourir.\n\nDécoché : les chasseurs viennent achever toutes les proies à terre, comme dans le jeu de base.</SmartHunter.LeaveDownedPrey.Tooltip>
   <!-- Greyed out without Allow Tool. -->

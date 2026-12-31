@@ -29,6 +29,7 @@ A hunt that the player prioritizes before the prey is left is a normal hunt: the
 - **Hostile prey**, such as an animal that turned on the hunter after being wounded: never left. The hunter keeps shooting it until it comes close enough for the hunter's hostility response to make them flee.
 - **Hunter without a ranged weapon**, such as a melee hunter with Combat Extended: hunts as in the vanilla game, since no ammunition is used.
 - **Burst**: when the hunter stops, the aimed shot is cancelled, but a burst already being fired is not interrupted. Some ammunition can therefore still be wasted.
+- **Prey that licks its wounds**, with the mod Zoology: Realistic Animal Overhaul: its bleeding can stop before it is downed. It is then hunted again. The settings show a warning when Zoology is enabled.
 
 ## Let a downed prey die from blood loss
 

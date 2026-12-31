@@ -13,6 +13,10 @@ public class SmartHunterMod : Mod
     private const float ThresholdHoursStep = 0.25f;
     private const float SubSettingIndent = 12f;
 
+    // Its animals can lick their wounds, which stops the bleeding: see Docs/behavior.md.
+    private static readonly bool ZoologyIsActive =
+        ModLister.GetActiveModWithIdentifier("com.abobashark.zoologymod", ignorePostfix: true) != null;
+
     // The player's settings, which the game saves.
     private static SmartHunterSettings playerSettings;
 
@@ -118,6 +122,11 @@ public class SmartHunterMod : Mod
 
         listing.CheckboxLabeled("SmartHunter.CountDowned".Translate(), ref Settings.CountDowned,
             "SmartHunter.CountDowned.Tooltip".Translate());
+
+        if (ZoologyIsActive)
+        {
+            listing.Label("SmartHunter.ZoologyWarning".Translate());
+        }
     }
 
     // Greyed out without Allow Tool, with the reason: these settings then have no effect.
